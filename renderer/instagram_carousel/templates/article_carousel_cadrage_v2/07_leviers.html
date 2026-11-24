@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<style>
+{% include 'base.css' %}
+{% include 'article_carousel_cadrage_v1/_argument.css' %}
+{% include 'article_carousel_cadrage_v2/_reflex.css' %}
+.hd { height: 268px; margin-top: 8px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+.hd .mt { display: block; max-width: 920px; }
+.hd h1 { font-size: 66px; line-height: 1.08; font-weight: 800; letter-spacing: -0.02em; color: #fff; text-wrap: balance; }
+.hd h1 strong { color: #d4aa00; font-weight: 900; }
+.hd p { margin-top: 20px; font-size: 32px; line-height: 1.25; font-weight: 500; color: #bdbdbd; text-wrap: pretty; }
+.hd p strong { color: #d4aa00; font-weight: 700; }
+
+.lever { display: flex; flex-direction: row; gap: 24px; align-items: baseline; padding: 18px 30px 20px; margin-top: 18px; }
+.lever .n { flex: none; width: 60px; font-size: 36px; font-weight: 900; color: #d4aa00; font-variant-numeric: tabular-nums; }
+.lever .t { font-size: 38px; font-weight: 900; line-height: 1.1; color: #fff; }
+.lever .t small { display: block; margin-top: 10px; font-size: 30px; font-weight: 500; line-height: 1.3; color: #ececec; }
+.lever .t small strong, .lever .t strong { color: #d4aa00; font-weight: 700; }
+.lever .look { margin-top: 12px; padding-top: 0; border-top: none; }
+</style>
+</head>
+<body>
+{% from 'article_carousel_cadrage_v2/_look.html' import look %}
+<div class="slide" style="justify-content: flex-start;">
+  <div class="slide-watermark">{{ '%02d'|format(slide_n) }}</div>
+  {% include '_brand.html' %}
+  <div class="stage">
+    <span class="kick"><svg viewBox="0 0 24 24">{{ ICONS.widen | safe }}</svg>{{ kicker }}</span>
+    <div class="hd"><div class="mt"><h1>{{ title | md_bold }}</h1><p>{{ lead | md_bold }}</p></div></div>
+    {% for lv in levers %}<div class="card lever">
+      <span class="n">{{ '%02d'|format(loop.index) }}</span><span class="t">{{ lv.title | md_bold }}<small>{{ lv.detail | md_bold }}</small>
+      {% if lv.note %}{{ look(lv.note.text, lv.note.kind, verify=(lv.note.kind == 'source')) }}{% endif %}
+      </span></div>{% endfor %}
+  </div>
+  {% include 'article_carousel_cadrage_v2/_reflex.html' %}
+  <div class="slide-num">{{ slide_n }} / {{ slide_total }}</div>
+  <div class="progress-track"><div class="progress-bar" style="width: {{ progress }}%;"></div></div>
+</div>
+</body>
+</html>

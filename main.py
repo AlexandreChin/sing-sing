@@ -560,6 +560,32 @@ async def cmd_check(args: argparse.Namespace) -> None:
         sys.exit(1)
 
 
+async def cmd_review(args: argparse.Namespace) -> None:
+    """Review a finished carousel (any archetype, or slides mixed from several): report only."""
+    from tools.deck_critic import review, to_markdown
+    from tools.deck_manifest import ManifestError, load, to_markdown as manifest_md
+
+    target = Path(args.deck)
+    try:
+        if target.is_dir() and args.write_manifest:
+            manifest = load(target, Path(args.source) if args.source else None)
+            (target / "deck.md").write_text(manifest_md(manifest), encoding="utf-8")
+            print(f"manifest written to {target / 'deck.md'} — edit it (source, purposes, slide order), then review it")
+            return
+        report = await asyncio.to_thread(review, target, Path(args.source) if args.source else None,
+                                         args.no_api, args.rules_only)
+    except ManifestError as e:
+        print(f"review: {e}", file=sys.stderr)
+        sys.exit(2)
+    text = to_markdown(report)
+    out_dir = Path(args.out) if args.out else (target if target.is_dir() else target.parent)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "review.md").write_text(text, encoding="utf-8")
+    (out_dir / "review.json").write_text(report.model_dump_json(indent=2), encoding="utf-8")
+    print(text)
+    print(f"report: {out_dir / 'review.md'}", file=sys.stderr)
+
+
 # ── Argument parser ───────────────────────────────────────────────────────────
 
 def _add_source_args(p: argparse.ArgumentParser) -> None:
@@ -577,7 +603,7 @@ def _add_source_args(p: argparse.ArgumentParser) -> None:
 
 # the guided steps of the 9-slide deck, then those of the cadrage, temps_long, anatomie_chiffre and trois_regards cascades
 _STEP_CHOICES = ["question", "enjeu", "idees", "moments", "contexte", "socle", "hook",
-                 "axe", "constat", "these", "angle_mort", "depassement", "boussole",
+                 "axe", "resume", "logique", "moment", "solution", "limites", "leviers", "boussole", "angle_mort",
                  "tournants", "episodes", "lecture", "pieges", "position",
                  "chiffres", "recit", "lectures", "prismes", "tensions"]
 
@@ -718,6 +744,16 @@ def _build_parser() -> argparse.ArgumentParser:
     p.add_argument("--no-api", action="store_true",
                    help="--reader: use the local claude CLI instead of the API")
     p.set_defaults(func=cmd_check)
+
+    p = sub.add_parser("review", help="review a finished carousel of any archetype: value, flow, relevance, language, "
+                                      "accuracy, repetition (report only)")
+    p.add_argument("deck", help="a deck folder (holding html/NN_*.html) or a manifest .md (see tools/deck_manifest.py)")
+    p.add_argument("--source", help="the source article .txt (default: the manifest's, or found beside the deck)")
+    p.add_argument("--rules-only", action="store_true", help="only the checks that need no model")
+    p.add_argument("--no-api", action="store_true", help="use the local claude CLI instead of the API")
+    p.add_argument("--out", help="where review.md and review.json go (default: beside the deck)")
+    p.add_argument("--write-manifest", action="store_true", help="write deck.md for a deck folder and stop")
+    p.set_defaults(func=cmd_review)
 
     return parser
 

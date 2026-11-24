@@ -255,8 +255,9 @@ def test_stop_after_accepts_tensions():
         assert build_parser().parse_args(["choose", "d", step, "--pick", "x"]).step == step
 
 
-def test_limites_and_arbitrage_are_no_step_choices(capsys):
-    for gone in ("limites", "arbitrage"):
+def test_arbitrage_is_no_step_choice(capsys):
+    """« limites » is a step again, of the nine-slide cadrage_logique; trois_regards retired its own."""
+    for gone in ("arbitrage",):
         for argv in (["adapt", "a.json", "--format", "trois_regards", "--stop-after", gone], ["choose", "d", gone, "--pick", "x"]):
             with pytest.raises(SystemExit) as e:
                 build_parser().parse_args(argv)

@@ -1,0 +1,9 @@
+ÉTAPE 5 — LA SOLUTION (slide 5)
+
+Les étapes 1 à 4 sont FIXÉES. La slide expose ce que le média PROPOSE, dans son cadre, un axe par ligne. Tu proposes 3 ou 4 options.
+- `title` (≤{{cap:solution.title}} caractères) : le nombre d'axes et leur but (ex. « Cinq axes pour **orienter l'IA** »).
+- `lead` (≤{{cap:solution.lead}} caractères) : à qui s'adresse la solution, et ce qu'elle n'est pas seulement (ex. « Les auteurs s'adressent aux **pouvoirs publics** : l'impôt n'en est qu'un. »).
+- `row1` à `row5` au format `libellé | texte` (libellé ≤{{cap:solution.row.label}}, texte ≤{{cap:solution.row.text}} caractères) : 4 ou 5 axes de la solution (`row5` vide `""` s'il n'y en a que quatre), chacun d'une nature différente, fidèle au média ; la solution de l'axe est parmi eux ; un ou deux mots en or par texte. Ne regroupe pas deux idées dans une ligne.
+- `lens`, `question`, `here` : le réflexe. Ici, une question de causalité sur la solution (ex. « Orienter l'IA suffit-il à partager les gains ? »), `here` dit quels axes agissent sur quoi. `question` ≤{{cap:solution.question}}, `here` ≤{{cap:solution.here}}.
+- `reason` : ce que l'option met en avant de la solution.
+Chaque option est un regroupement différent des axes ; rien n'est ajouté au média.

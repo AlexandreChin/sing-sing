@@ -1,0 +1,2 @@
+{# a clue under a card: a magnifier (a source) or a bookmark (a remark), and « à vérifier » when it comes from outside the article #}
+{% macro look(text, kind='source', verify=False) %}<div class="look"><span class="src"><svg viewBox="0 0 24 24">{% if kind == 'remark' %}{{ ICONS.bookmark | safe }}{% else %}<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/>{% endif %}</svg><span>{{ text | md_bold }}{% if verify %} <em class="ver">à vérifier</em>{% endif %}</span></span></div>{% endmacro %}

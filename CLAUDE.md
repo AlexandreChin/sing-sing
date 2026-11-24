@@ -49,6 +49,10 @@ python main.py fetch --list-sources        # the 13 feed slugs
 python main.py fetch -s lapresse -s reporterre --limit 10
 python main.py fetch <article-url>         # scrape into samples/articles/<slug>.txt
 
+# Review a finished carousel — any archetype, or slides mixed from several (report only, nothing is changed)
+python main.py review <deck folder | deck.md> [--source <article.txt>] [--rules-only] [--no-api] [--out <dir>]
+python main.py review <deck folder> --write-manifest      # writes deck.md: edit it, then review it
+
 # Utilities
 python main.py simplify <analysis.json>              # reduce an existing carousel
 python main.py validate <analysis.json>              # node-graph integrity checks
@@ -78,6 +82,7 @@ agent/
   trois_regards_prisms.py              PRISMS: the 7 prisms (name, definition, lens icon)
   trois_regards_verify.py              web check of the sources named in the clues (indices) of the picked tensions grid
   media_trend_agent.py
+  prompts/deck_critic/             slide.md / deck.md: the prompts of the carousel reviewer
 extractors/
   registry.py                      FORMATS: format name → (adapt agent, extractor, renderer) modules
   instagram_carousel.py            extract(): trim to the 3 most-decisive review dimensions + 1 go_further (both carousel formats)
@@ -106,6 +111,9 @@ models/
   anatomie_chiffre_presentation.py AnatomieChiffrePresentation / AnatomieChiffreDocument
   trois_regards_presentation.py    TroisRegardsPresentation / TroisRegardsDocument
 tools/
+  deck_manifest.py                 the Markdown manifest of a deck to review (deck.md) and the default one for a folder
+  deck_view.py                     a rendered HTML slide as its elements in reading order (Playwright, no archetype knowledge)
+  deck_critic.py                   `review`: rules + one model pass per slide + one for the deck → review.md / review.json
   scrape.py, search.py, validate.py, verify.py, graph_generator.py
   feeds.py                         curated free FR news feeds → candidates / fetch
 ```
@@ -137,6 +145,19 @@ input hash: a hand-edited or chosen step is kept and the later ones rerun.
   model-driven reader and fidelity passes. The skill `.claude/skills/carousel-guided/` drives the loop.
 Fields no slide shows (watch_out, strengths, distill_points, payoff, interest, the
 *_next_slide_hook…) are no longer produced; they stay in the model as empty defaults so older decks load.
+
+**Reviewing a carousel (`review`, `tools/deck_critic.py`):** archetype-agnostic. It reads the rendered slides
+(`html/NN_*.html`) through `tools/deck_view.py`, never the presentation JSON, so it works on any archetype and on decks
+mixed from several. A deck folder gets a default manifest; `deck.md` (`# Deck: …`, `source: <article.txt>`, `language: fr`,
+then `## 1. path/to/slide.html` each with an optional `purpose:` line and free notes) lets you order slides, pull them from
+other decks and state each slide's job (otherwise the model infers it and the report says so). Checks without a model:
+empty slide, leftover placeholder, a text repeated verbatim, a long « » passage absent from the source (`--rules-only`
+runs only these). The model reads each slide (relevance to its purpose, accuracy against the source, language, clarity,
+repetition inside the slide, tone) and then the whole deck (value, flow, repetition across slides, a verdict per criterion,
+ranked recommendations). Every finding quotes the text it is about, and a quote that is not on the slide is sent back for
+repair. The report (`review.md` + `review.json`, in French) has an overview, a verdict per criterion in words (never a
+score), recommendations, and per slide what works / what can be improved / what is wrong. Report only. `--no-api` means
+the local `claude` CLI, as everywhere else. Roughly one call per slide plus one.
 
 **Instructions (editorial angle):** `--instructions`/`--instructions-file` on `analyze` or `produce`
 reach every analysis step and are kept in `analysis.json` (`article_metadata.extra_instructions`),

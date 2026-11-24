@@ -1,0 +1,11 @@
+/* The reflex box at the foot of a content slide: a lens, the question to ask of what was just read,
+   and where to look for it on this slide. The bird perches on it. This deck draws no wire. */
+.reflex { position: absolute; left: 90px; bottom: 44px; width: 840px; display: block; background: rgba(212,170,0,.09); border: 1px solid rgba(212,170,0,.28); border-left: 5px solid #d4aa00; border-radius: 12px; padding: 14px 26px 16px 24px; }
+.reflex .rl { display: flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #d4aa00; }
+.reflex .rl svg { width: 26px; height: 26px; flex: none; stroke: #d4aa00; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.reflex .rq { margin-top: 3px; font-size: 25px; font-weight: 800; line-height: 1.2; color: #fff; }
+.reflex .rc { margin-top: 3px; font-size: 22px; font-weight: 500; line-height: 1.25; color: #c4c4c4; }
+.reflex strong { color: #fff; }
+.ss-wire { display: none !important; }
+/* an unverified pointer, outside the article: kept honest on the slide */
+.ver { font-style: normal; font-size: .8em; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #8c8c8c; margin-left: 6px; white-space: nowrap; }

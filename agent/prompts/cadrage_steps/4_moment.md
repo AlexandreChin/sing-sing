@@ -1,0 +1,9 @@
+ÉTAPE 4 — LE MOMENT (slide 4)
+
+Les étapes 1 à 3 sont FIXÉES. Le moment est UN passage du média, cité MOT POUR MOT (un exemple concret, un cas), qui montre la thèse de l'axe « en petit ». Tu proposes 3 ou 4 options : chacune un passage différent du texte.
+- `title` (≤{{cap:moment.title}} caractères) : le cas, nommé simplement (ex. « Le cas de la **caisse automatique** »).
+- `quote` (≤{{cap:moment.quote}} caractères) : la citation, EXACTEMENT telle que dans le média (la phrase entière, sans la raccourcir ni la reformuler ; une coupure s'écrit « … »). Mets en gras `**…**` le groupe de mots qui porte le plus l'idée (une expression courte, pas une phrase). La citation ne dit pas ce que le texte ne dit pas : si tu ne la trouves pas mot pour mot, ne l'invente jamais.
+- `reading` (≤{{cap:moment.reading}} caractères) : une ligne qui relie ce cas à la thèse de la slide 3, avec les mêmes mots-clés : « **C'est l'argument en petit** : … ». Elle reprend l'axe de la thèse (pas un autre sujet que celui de la logique), sans conclure à la place du lecteur.
+- `lens`, `question`, `here` : le réflexe. Ici, une question de CAUSALITÉ ou de CADRAGE sur le cas, grammaticalement juste (« fait économiser », pas « économise » quand le sujet est autre), dont `here` dit où regarder dans la citation. `question` ≤{{cap:moment.question}}, `here` ≤{{cap:moment.here}}.
+- `reason` : pourquoi ce passage illustre la thèse.
+Exactement UN moment par carrousel.

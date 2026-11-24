@@ -1,11 +1,12 @@
-"""Adapt agent for the CADRAGE & LOGIQUE carousel (7 slides).
+"""Adapt agent for the CADRAGE & LOGIQUE carousel (9 slides, the article made visible).
 
 A guided cascade: first the axe (the arbitrage the deck leads to, never rendered),
-then in slide order the facts the speaker leans on (constat), his
-thesis and solution (these), the blind spot of that solution (angle_mort), the
-levers that answer it (depassement), the arbitrage left to the reader
-(boussole), then the hook; `writing` finishes with the caption, without
-pausing. Each step proposes options with a reason and a ★, the author picks,
+then in slide order what the article says (resume), its reasoning (logique), one
+moment quoted word for word (moment), its solution (solution), the limits of that
+solution (limites), the levers that go beyond it (leviers), the arbitrage left to
+the reader with the premise it rests on (boussole), then the hook; `writing`
+finishes with the caption, without pausing. Every content slide ends on a reflex
+(a lens, a question, where to look on the slide). Each step proposes options with a reason and a ★, the author picks,
 edits or asks for others (`choose`), and a pick feeds the later steps. Steps
 are cached in `<format>/adapt_steps/` with a stamp of the inputs and the
 earlier picks.
@@ -33,6 +34,7 @@ from agent._base import _call_with_retry, _j, medium_directive
 from agent.carousel_steps.steps import Option
 from agent.carousel_steps.store import digest, log_choice, stamp_for
 from agent.instagram_carousel_adapt_agent import _full_analysis_context, _plain, _stems
+from agent.lenses import CANONICAL_LENSES
 from models.cadrage_presentation import CadragePresentation
 from models.full_analysis import ArticleFullAnalysis
 
@@ -53,68 +55,105 @@ class AwaitingChoice(Exception):
 
 class AxeOption(BaseModel):
     title: str       # « A ou B »: the arbitrage, in neutral words of equal weight
-    variable: str    # the one variable being set
+    variable: str    # the one variable being set, which the article's solution and the later levers do not both set
     position1: str   # the speaker's way
     position2: str   # the opposite setting
     thesis: str      # the speaker's thesis, in his frame
+    premise: str     # what the thesis takes for granted, which the last slide questions (empty = none)
 
 
-class ConstatOption(BaseModel):
+class ResumeOption(BaseModel):
     title: str
-    fig1: str    # « valeur | libellé | comparaison »
-    fig2: str
-    fig3: str    # empty when the source gives only two figures
-    fig4: str
-    claim: str
-    detail: str
+    lead: str
+    row1: str    # « libellé | texte »: the constat
+    row2: str    # the explanation
+    row3: str    # the solution
+    row4: str    # what is at stake
+    lens: str
+    question: str
+    here: str
 
 
-class TheseOption(BaseModel):
+class LogiqueOption(BaseModel):
     title: str
-    these_claim: str
-    these_detail: str
-    solution_claim: str
-    solution_detail: str
-    note1: str   # « source | texte » or « remarque | texte »
-    note2: str
-    note3: str
+    lead: str
+    card1: str   # « tag | claim | clue »: the starting point
+    card2: str   # why
+    card3: str   # what follows
+    lens: str
+    question: str
+    here: str
 
 
-class AngleMortOption(BaseModel):
+class MomentOption(BaseModel):
     title: str
-    claim: str
-    detail: str
-    note1: str
-    note2: str
-    note3: str
-    second_claim: str   # the second card: another blind spot
-    second_detail: str
-    second_note1: str
-    second_note2: str
+    quote: str     # verbatim from the source, `**x**` on the key words
+    reading: str
+    lens: str
+    question: str
+    here: str
 
 
-class DepassementOption(BaseModel):
+class SolutionOption(BaseModel):
+    title: str
+    lead: str
+    row1: str    # « libellé | texte »
+    row2: str
+    row3: str
+    row4: str
+    row5: str    # optional
+    lens: str
+    question: str
+    here: str
+
+
+class LimitesOption(BaseModel):
+    title: str
+    lead: str
+    card1: str   # « claim | detail | clue »
+    card2: str
+    lens: str
+    question: str
+    here: str
+
+
+class LeviersOption(BaseModel):
     title: str
     lead: str
     lever1: str  # « titre | détail »
     lever2: str
     lever3: str
-    lever1_note: str   # optional « remarque | texte » or « source | texte » under the first lever (empty = none)
+    lever1_note: str   # optional « source | texte » or « remarque | texte »; one note on the three levers at most
+    lever2_note: str
+    lever3_note: str
+    lens: str
+    question: str
+    here: str
 
 
 class BoussoleOption(BaseModel):
     title: str
+    lead: str
+    pole1: str
+    pole2: str
     question1: str
     pro1: str
     con1: str
     question2: str
     pro2: str
     con2: str
+    premise_title: str     # « Et pourquoi donc **partager** ? » (empty = no premise block)
+    premise_text: str
+    premise_reading: str   # optional pointers to read, `*x*` in italics
+    premise_label: str     # optional: the line above the title (empty = « La question qui départage vraiment »)
 
 
 class HookOption(BaseModel):
-    title: str
-    promise: str
+    title: str          # the author's central claim, word for word (no « »: the renderer adds them)
+    signature: str      # who said it
+    article_title: str
+    article_ref: str    # publisher · publication · date
+    tagline: str        # two lines, `\n` between, the second with the gold bold
 
 
 class WritingCopy(BaseModel):
@@ -133,13 +172,15 @@ class Step:
 
 STEPS: tuple[Step, ...] = (
     Step(1, "axe", AxeOption, "title", 3),
-    Step(2, "constat", ConstatOption, "title", 3),
-    Step(3, "these", TheseOption, "title", 3),
-    Step(4, "angle_mort", AngleMortOption, "title", 3),
-    Step(5, "depassement", DepassementOption, "title", 3),
-    Step(6, "boussole", BoussoleOption, "title", 3),
-    Step(7, "hook", HookOption, "title", 3),
-    Step(8, "writing", None, "", 3, (1, 1)),
+    Step(2, "resume", ResumeOption, "title", 3),
+    Step(3, "logique", LogiqueOption, "title", 3),
+    Step(4, "moment", MomentOption, "title", 3),
+    Step(5, "solution", SolutionOption, "title", 3),
+    Step(6, "limites", LimitesOption, "title", 3),
+    Step(7, "leviers", LeviersOption, "title", 3),
+    Step(8, "boussole", BoussoleOption, "title", 3),
+    Step(9, "hook", HookOption, "title", 3),
+    Step(10, "writing", None, "", 3, (1, 1)),
 )
 STEP_BY_NAME: dict[str, Step] = {s.name: s for s in STEPS}
 STEP_NAMES = [s.name for s in STEPS[:-1]]
@@ -186,18 +227,25 @@ def _retire(steps_dir: Path, step: Step, stamp: str) -> None:
 
 
 _LEGACY = ("constat", "these", "angle_mort", "depassement", "boussole", "hook", "writing")   # numbered 1…7 before the axe
+_SEVEN = ("1_axe", "2_constat", "3_these", "4_angle_mort", "5_depassement", "6_boussole", "7_hook", "8_writing")   # the 7-slide cascade
 
 
 def _retire_legacy(steps_dir: Path) -> None:
-    """Move the step files of a folder written before the axe (1_constat … 7_writing) to
-    `stale_legacy/`: their numbers now mean other steps."""
-    if not (steps_dir / "1_constat.json").exists():
-        return
-    dest = steps_dir / "stale_legacy"
-    dest.mkdir(exist_ok=True)
-    for n, name in enumerate(_LEGACY, 1):
-        for p in steps_dir.glob(f"{n}_{name}.*"):
-            p.replace(dest / p.name)
+    """Move aside the step files of a folder written by an older cascade: before the axe
+    (1_constat … 7_writing) to `stale_legacy/`, the seven-slide one (2_constat … 8_writing) to
+    `stale_v1/`. Their numbers and fields now mean other steps; the deck is rewritten from the axe."""
+    if (steps_dir / "1_constat.json").exists():
+        dest = steps_dir / "stale_legacy"
+        dest.mkdir(exist_ok=True)
+        for n, name in enumerate(_LEGACY, 1):
+            for p in steps_dir.glob(f"{n}_{name}.*"):
+                p.replace(dest / p.name)
+    if (steps_dir / "2_constat.json").exists():
+        dest = steps_dir / "stale_v1"
+        dest.mkdir(exist_ok=True)
+        for stem in _SEVEN:
+            for p in steps_dir.glob(f"{stem}.*"):
+                p.replace(dest / p.name)
 
 
 def base_inputs(full: ArticleFullAnalysis, article_text: str | None) -> str:
@@ -207,43 +255,84 @@ def base_inputs(full: ArticleFullAnalysis, article_text: str | None) -> str:
 # ── Rules ───────────────────────────────────────────────────────────────────
 # Hard: a generated option repairs itself; on the author's own pick they come
 # back as warnings. Flags are advisory.
+# Every cap is in characters (`**` and `*` not counted), the longest text of the validated deck plus a margin;
+# `tests/test_cadrage_v2.py` renders every field at its cap and refuses an overflow. A prompt never types a number:
+# it writes `{{cap:step.field}}` (see `prompt_caps`).
 
-# (step, field) → ("words" | "chars", cap)
-_CAPS: dict[tuple[str, str], tuple[str, int]] = {
-    ("axe", "title"): ("words", 14), ("axe", "variable"): ("words", 16),
-    ("axe", "position1"): ("words", 12), ("axe", "position2"): ("words", 12), ("axe", "thesis"): ("words", 20),
-    ("constat", "title"): ("words", 10), ("constat", "claim"): ("chars", 80), ("constat", "detail"): ("words", 30),
-    ("constat", "fig1"): ("words", 14), ("constat", "fig2"): ("words", 14),
-    ("constat", "fig3"): ("words", 14), ("constat", "fig4"): ("words", 14),
-    ("these", "title"): ("words", 12), ("these", "these_claim"): ("chars", 80), ("these", "these_detail"): ("words", 30),
-    ("these", "solution_claim"): ("chars", 80), ("these", "solution_detail"): ("words", 30),
-    ("these", "note1"): ("words", 30), ("these", "note2"): ("words", 30), ("these", "note3"): ("words", 30),
-    ("angle_mort", "title"): ("words", 10),
-    ("angle_mort", "claim"): ("chars", 72), ("angle_mort", "detail"): ("words", 24),
-    ("angle_mort", "second_claim"): ("chars", 72), ("angle_mort", "second_detail"): ("words", 24),
-    ("angle_mort", "second_note1"): ("words", 30), ("angle_mort", "second_note2"): ("words", 30),
-    ("angle_mort", "note1"): ("words", 30), ("angle_mort", "note2"): ("words", 30), ("angle_mort", "note3"): ("words", 30),
-    ("depassement", "title"): ("words", 14), ("depassement", "lead"): ("words", 28),
-    ("depassement", "lever1"): ("words", 30), ("depassement", "lever2"): ("words", 30), ("depassement", "lever3"): ("words", 30),
-    ("boussole", "title"): ("words", 14),
-    ("boussole", "question1"): ("words", 22), ("boussole", "question2"): ("words", 22),
-    ("boussole", "pro1"): ("words", 16), ("boussole", "con1"): ("words", 16),
-    ("boussole", "pro2"): ("words", 16), ("boussole", "con2"): ("words", 16),
-    ("hook", "title"): ("chars", 64), ("hook", "promise"): ("chars", 100),
+_REFLEX_CAPS = {"question": 58, "here": 68}      # one line each, on the reflex box
+# (step, field) → cap; a field of several parts « a | b | c » has one cap per part in _PART_CAPS instead
+_CAPS: dict[tuple[str, str], int] = {
+    ("axe", "title"): 60, ("axe", "variable"): 60, ("axe", "position1"): 40, ("axe", "position2"): 40,
+    ("axe", "thesis"): 100, ("axe", "premise"): 70,
+    ("resume", "title"): 30, ("resume", "lead"): 88,
+    ("logique", "title"): 20, ("logique", "lead"): 56,
+    ("moment", "title"): 32, ("moment", "quote"): 190, ("moment", "reading"): 115,
+    ("solution", "title"): 30, ("solution", "lead"): 72,
+    ("limites", "title"): 28, ("limites", "lead"): 62,
+    ("leviers", "title"): 22, ("leviers", "lead"): 68,
+    ("boussole", "title"): 50, ("boussole", "lead"): 68, ("boussole", "pole1"): 24, ("boussole", "pole2"): 24,
+    ("boussole", "question1"): 18, ("boussole", "question2"): 18,
+    ("boussole", "pro1"): 46, ("boussole", "con1"): 40, ("boussole", "pro2"): 46, ("boussole", "con2"): 40,
+    ("boussole", "premise_title"): 28, ("boussole", "premise_text"): 170, ("boussole", "premise_reading"): 84, ("boussole", "premise_label"): 38,
+    ("hook", "title"): 84, ("hook", "signature"): 34, ("hook", "article_title"): 44, ("hook", "article_ref"): 42,
+    ("hook", "tagline"): 54,
 }
+for _step in ("resume", "logique", "solution", "limites", "leviers"):
+    _CAPS[(_step, "question")] = _REFLEX_CAPS["question"]
+    _CAPS[(_step, "here")] = _REFLEX_CAPS["here"]
+_CAPS[("moment", "question")] = 62      # the moment slide has the room: its box may take a line more
+_CAPS[("moment", "here")] = 112
+# the slides with room under their content may take a longer line (the reflex box grows a line upward)
+_CAPS[("resume", "here")] = _CAPS[("solution", "here")] = 76
+
+# « a | b | c » fields: (step, field without its digit) → one cap per part
+_PART_CAPS: dict[tuple[str, str], tuple[int, ...]] = {
+    ("resume", "row"): (18, 106), ("solution", "row"): (22, 78),
+    ("logique", "card"): (18, 80, 66), ("limites", "card"): (58, 66, 115),
+    ("leviers", "lever"): (28, 80), ("leviers", "lever_note"): (6, 50),
+}
+_PART_NAMES = {("resume", "row"): ("label", "text"), ("solution", "row"): ("label", "text"),
+               ("logique", "card"): ("tag", "claim", "clue"), ("limites", "card"): ("claim", "detail", "clue"),
+               ("leviers", "lever"): ("title", "detail")}
+# the layout's room, in lines: a line holds about 54 characters of a claim or a detail, 58 of a clue. The two limits
+# cards together run to 6 lines of claims and details and 4 of clues at most (the approved deck: 6 and 3, one short
+# card and one tall); a solution of five rows has at most three rows that run to two lines (a text of more than 50
+# characters, or a label of more than 14).
+_LIMITES_LINES = (6, 4)          # (claims and details, clues)
+_LIMITES_PER_LINE = (54, 58)
+_LONG_ROW = 50
+_LONG_LABEL = 14
+_LONG_ROWS_OF_FIVE = 3
+_CAPTION_WORDS = (100, 190)
 _ACCUSING = re.compile(r"\b(biais|manipulation|manipul\w+|mensonges?|trompeu\w+|fallacieu\w+|sophismes?)\b", re.I)
+_WE = re.compile(r"\b(nous|notre|nos|on a lu)\b", re.I)    # the deck speaks of « l'article », never of « nous »
 _HASHTAG = re.compile(r"#\w+")
 _QUOTED = re.compile(r"«[^»]*»")
-_NUMBER = re.compile(r"\d+(?:[.,]\d+)?")
-_FIG_VALUE_MAX = 9  # a slot holds a figure or a short fact, drawn at 70 px in a half-width column
+_LENSES = {l["name"] for l in CANONICAL_LENSES.values()} | {"Qui agit"}
+_CONTENT = ("resume", "logique", "moment", "solution", "limites", "leviers")    # the steps that end on a reflex
 _REQUIRED = {"axe": ("title", "variable", "position1", "position2", "thesis"),
-             "constat": ("fig1", "fig2"), "these": ("note1",), "angle_mort": ("note1", "second_claim", "second_detail"),
-             "depassement": ("lever1", "lever2", "lever3"), "boussole": ("question1", "question2")}
+             "resume": ("title", "lead", "row1", "row2", "row3", "row4"),
+             "logique": ("title", "lead", "card1", "card2", "card3"),
+             "moment": ("title", "quote", "reading"),
+             "solution": ("title", "lead", "row1", "row2", "row3", "row4"),
+             "limites": ("title", "lead", "card1", "card2"),
+             "leviers": ("title", "lead", "lever1", "lever2", "lever3"),
+             "boussole": ("title", "lead", "pole1", "pole2", "question1", "pro1", "con1", "question2", "pro2", "con2"),
+             "hook": ("title", "signature", "article_title", "tagline")}
+for _step in _CONTENT:
+    _REQUIRED[_step] = _REQUIRED[_step] + ("lens", "question", "here")
+# the fields a speaker's own words fill: a quotation, so « nous » and the like are not ours there
+_VERBATIM = {("hook", "title"), ("moment", "quote")}
+_BOLD = re.compile(r"\*\*|(?<!\*)\*(?!\*)")
 
 
 def _norm(s: str) -> str:
     s = unicodedata.normalize("NFKC", s).lower().replace("’", "'").replace("‘", "'")
     return re.sub(r"\s+", " ", re.sub(r"[^\w']+", " ", s)).strip()
+
+
+def _plain_len(s: str) -> int:
+    return len(_BOLD.sub("", s))
 
 
 def _words(s: str) -> int:
@@ -256,9 +345,16 @@ def _parts(value: str, n: int) -> list[str]:
     return parts + [""] * (n - len(parts))
 
 
+def _in_source(quote: str, article: str) -> bool:
+    """A quotation is in the text word for word; an ellipsis (« … », « [...] ») lets its pieces stand apart."""
+    text = _norm(article)
+    pieces = [p for p in re.split(r"\s*(?:\[\s*(?:…|\.\.\.)\s*\]|…|\.\.\.)\s*", _BOLD.sub("", quote)) if _norm(p)]
+    return bool(pieces) and all(_norm(p) in text for p in pieces)
+
+
 # the lines that must lead to the axe: (step, field)
-_AXIS_FIELDS = (("constat", "claim"), ("these", "these_claim"), ("these", "solution_claim"),
-                ("angle_mort", "claim"), ("depassement", "lead"), ("boussole", "title"), ("hook", "title"))
+_AXIS_FIELDS = (("resume", "title"), ("logique", "lead"), ("moment", "reading"), ("solution", "lead"),
+                ("limites", "lead"), ("leviers", "lead"), ("boussole", "title"))   # not the hook: its title is the author's own sentence
 
 
 def _axis_flags(step: str, fields: dict[str, Any], fragments: dict[str, dict]) -> list[str]:
@@ -272,6 +368,55 @@ def _axis_flags(step: str, fields: dict[str, Any], fragments: dict[str, dict]) -
             and not _stems(_plain(fields[name])) & stems]
 
 
+def _reflexes(fragments: dict[str, dict], before: str) -> list[tuple[str, dict]]:
+    """The reflex of each content slide before `before`, in order (the step itself may already be in `fragments`)."""
+    earlier = _CONTENT[:_CONTENT.index(before)] if before in _CONTENT else ()
+    return [(s, fragments[s][s]["reflex"]) for s in earlier if s in fragments and fragments[s].get(s, {}).get("reflex")]
+
+
+def _reflex_flags(step: str, fields: dict[str, Any], fragments: dict[str, dict]) -> list[str]:
+    """Advisory: a reflex that repeats an earlier one (the same question, or a lens already used on two slides)."""
+    if step not in _CONTENT:
+        return []
+    flags, earlier = [], _reflexes(fragments, step)
+    q = _stems(_plain(str(fields.get("question", ""))))
+    for s, r in earlier:
+        other = _stems(_plain(r.get("question", "")))
+        if q and other and len(q & other) / min(len(q), len(other)) >= 0.7:
+            flags.append(f"{step}.question repeats the reflex of {s} (« {r.get('question', '')} ») — each slide asks something else")
+    if fields.get("lens") and sum(r.get("lens") == fields["lens"] for _, r in earlier) >= 2:
+        flags.append(f"{step}.lens ({fields['lens']}) is already the lens of two slides — vary the lens")
+    return flags
+
+
+_CONCLUDES = re.compile(r"\b(donc|prouve|prouvent|démontre\w*|confirme\w*|c'est la preuve|on voit que)\b", re.I)
+
+
+def _clue_flags(step: str, fields: dict[str, Any]) -> list[str]:
+    """Advisory: a clue is a landmark (a date, an example, an organisation), never a conclusion; two clues of a slide differ."""
+    flags, clues = [], []
+    for name, value in fields.items():
+        key = re.sub(r"\d+$", "", name)
+        if (step, key) in (("logique", "card"), ("limites", "card")) and str(value).strip():
+            clue = _parts(value, 3)[2]
+            clues.append((name, clue))
+            if _CONCLUDES.search(clue):
+                flags.append(f"{step}.{name}: the clue reads as a conclusion — give a landmark (a date, an example, an organisation)")
+    for i, (a, ca) in enumerate(clues):
+        for b, cb in clues[i + 1:]:
+            sa, sb = _stems(_plain(ca)), _stems(_plain(cb))
+            if sa and sb and len(sa & sb) / min(len(sa), len(sb)) >= 0.8:
+                flags.append(f"{step}: the clues of {a} and {b} say the same thing")
+    return flags
+
+
+def _note_error(step: str, name: str, value: str) -> str | None:
+    kind, _, text = value.partition("|")
+    if kind.strip().lower() not in ("source", "remarque") or not text.strip():
+        return f"{step}.{name} must read « source | texte » or « remarque | texte »"
+    return None
+
+
 def field_errors(step: str, fields: dict[str, Any], fragments: dict[str, dict],
                  article: str | None) -> tuple[list[str], list[str]]:
     """(hard, flags) on one step's fields, given the earlier fragments."""
@@ -279,106 +424,173 @@ def field_errors(step: str, fields: dict[str, Any], fragments: dict[str, dict],
     for name, value in fields.items():
         if not isinstance(value, str):
             continue
-        if (rule := _CAPS.get((step, name))):
-            kind, cap = rule
-            n = len(re.sub(r"\*\*", "", value)) if kind == "chars" else _words(value)
-            if n > cap:
-                hard.append(f"{step}.{name} is {n} {kind} (max {cap})")
-        if (m := _ACCUSING.search(_QUOTED.sub("", value))):
-            hard.append(f"{step}.{name} uses an accusing word « {m.group(0)} » — the carousel gives tools, not verdicts")
+        if (cap := _CAPS.get((step, name))) is not None and _plain_len(value) > cap:
+            hard.append(f"{step}.{name} is {_plain_len(value)} characters (max {cap})")
+        key = re.sub(r"\d+(_note)?$", r"\1", name)      # « lever2_note » → « lever_note »
+        parts = _PART_CAPS.get((step, key))
+        if parts and value.strip():
+            for i, (part, cap_n) in enumerate(zip(_parts(value, len(parts)), parts), 1):
+                if _plain_len(part) > cap_n:
+                    hard.append(f"{step}.{name}: part {i} is {_plain_len(part)} characters (max {cap_n})")
+        if (step, name) not in _VERBATIM:
+            if (m := _ACCUSING.search(_QUOTED.sub("", value))):
+                hard.append(f"{step}.{name} uses an accusing word « {m.group(0)} » — the carousel gives tools, not verdicts")
+            if (m := _WE.search(_QUOTED.sub("", value))) and step != "writing":
+                hard.append(f"{step}.{name} says « {m.group(0)} » — the deck speaks of the article, never of « nous »")
     for name in _REQUIRED.get(step, ()):
         if not str(fields.get(name, "")).strip():
             hard.append(f"{step}.{name} is empty")
     if step == "axe" and fields.get("position1") and _norm(fields["position1"]) == _norm(fields.get("position2", "")):
         hard.append("axe.position2 repeats position1 — two identical positions are no arbitrage")
-    if step == "constat":
-        for name in ("fig1", "fig2", "fig3", "fig4"):
-            value = str(fields.get(name, "")).strip()
-            if not value:
-                continue
-            if len([p for p in _parts(value, 3)[:2] if p]) < 2:
-                hard.append(f"constat.{name} must read « valeur | libellé | comparaison » (the comparison is optional)")
-            elif len(_parts(value, 3)[0]) > _FIG_VALUE_MAX:
-                hard.append(f"constat.{name}: the value is {len(_parts(value, 3)[0])} characters (max {_FIG_VALUE_MAX}) — it is drawn big")
-            elif article and (nums := _NUMBER.findall(_parts(value, 3)[0])) \
-                    and not any(n in article for n in nums):
-                flags.append(f"constat.{name}: {_parts(value, 3)[0]!r} does not appear as written in the source — check the figure")
-    if step in ("these", "angle_mort"):
-        for name in ("note1", "note2", "note3", "second_note1", "second_note2"):
-            value = str(fields.get(name, "")).strip()
-            if value:
-                kind, _, text = value.partition("|")
-                if kind.strip().lower() not in ("source", "remarque") or not text.strip():
-                    hard.append(f"{step}.{name} must read « source | texte » or « remarque | texte »")
-    if step == "depassement":
-        for name in ("lever1", "lever2", "lever3"):
-            value = str(fields.get(name, "")).strip()
-            if value and not all(_parts(value, 2)):
-                hard.append(f"depassement.{name} must read « titre | détail »")
-        value = str(fields.get("lever1_note", "")).strip()
-        if value and (value.partition("|")[0].strip().lower() not in ("source", "remarque") or not value.partition("|")[2].strip()):
-            hard.append("depassement.lever1_note must read « source | texte » or « remarque | texte »")
-    if step == "hook" and not fields.get("promise", "").lower().startswith("décryptage"):
-        flags.append("hook.promise usually reads « Décryptage d'une prise de position sur … »")
+    # the multi-part fields
+    for name, value in fields.items():
+        if not isinstance(value, str) or not value.strip():
+            continue
+        key = re.sub(r"\d+$", "", name)
+        if (step, key) in _PART_NAMES:
+            n = len(_PART_NAMES[(step, key)])
+            if not all(_parts(value, n)):
+                hard.append(f"{step}.{name} must read « {' | '.join(_PART_NAMES[(step, key)])} »")
+    if step == "limites":
+        cards = [_parts(fields[n], 3) for n in ("card1", "card2") if str(fields.get(n, "")).strip()]
+        n = lambda text, per: -(-_plain_len(text) // per)   # noqa: E731
+        body = sum(n(c[0], _LIMITES_PER_LINE[0]) + n(c[1], _LIMITES_PER_LINE[0]) for c in cards)
+        clues = sum(n(c[2], _LIMITES_PER_LINE[1]) for c in cards)
+        if body > _LIMITES_LINES[0] or clues > _LIMITES_LINES[1]:
+            hard.append(f"limites: the two cards run to about {body} lines of claims and details (max {_LIMITES_LINES[0]}) "
+                        f"and {clues} of clues (max {_LIMITES_LINES[1]}): the slide has no room")
+    if step == "solution":
+        rows = [_parts(fields[n], 2) for n in ("row1", "row2", "row3", "row4", "row5") if str(fields.get(n, "")).strip()]
+        if len(rows) == 5 and sum(_plain_len(t) > _LONG_ROW or _plain_len(lab) > _LONG_LABEL for lab, t in rows) > _LONG_ROWS_OF_FIVE:
+            hard.append(f"solution: with five rows, at most {_LONG_ROWS_OF_FIVE} may run to two lines "
+                        f"(a text over {_LONG_ROW} characters, or a label over {_LONG_LABEL}): the slide has no room")
+    if step == "leviers":
+        notes = [n for n in ("lever1_note", "lever2_note", "lever3_note") if str(fields.get(n, "")).strip()]
+        for n in notes:
+            if (e := _note_error(step, n, fields[n])):
+                hard.append(e)
+        if len(notes) > 1:
+            hard.append("leviers: one note at most under the three levers")
+    if step in _CONTENT:
+        lens = str(fields.get("lens", "")).strip()
+        if lens and lens not in _LENSES:
+            hard.append(f"{step}.lens must be one of {', '.join(sorted(_LENSES))}")
+        if str(fields.get("question", "")).strip() and not fields["question"].strip().endswith("?"):
+            hard.append(f"{step}.question must end with « ? »")
+        if str(fields.get("here", "")).strip().lower().startswith("ici"):
+            hard.append(f"{step}.here must not start with « Ici : » — the slide prints it")
+    if step == "moment" and article and fields.get("quote") and not _in_source(fields["quote"], article):
+        hard.append("moment.quote is not in the source word for word")
+    if step == "hook":
+        if article and fields.get("title") and not _in_source(fields["title"], article):
+            hard.append("hook.title is not in the source word for word — it is the author's own claim")
+        if str(fields.get("tagline", "")).strip() and "\n" not in fields["tagline"]:
+            hard.append("hook.tagline must be on two lines (a line break between)")
+    if step == "boussole":
+        given = [str(fields.get(n, "")).strip() for n in ("premise_title", "premise_text")]
+        if any(given) and not all(given):
+            hard.append("boussole.premise_title and premise_text go together (both, or neither)")
+        for extra in ("premise_reading", "premise_label"):
+            if str(fields.get(extra, "")).strip() and not all(given):
+                hard.append(f"boussole.{extra} needs the premise block")
     if step == "writing":
         tags = _HASHTAG.findall(fields.get("caption", ""))
         if len(tags) != 4:
             hard.append(f"writing.caption has {len(tags)} hashtag(s), must have 4")
-        if not 100 <= _words(fields.get("caption", "")) <= 190:
+        if not _CAPTION_WORDS[0] <= _words(fields.get("caption", "")) <= _CAPTION_WORDS[1]:
             hard.append(f"writing.caption is {_words(fields.get('caption', ''))} words (aim for about 150)")
-    return hard, flags + _axis_flags(step, fields, fragments)
+    return hard, flags + _axis_flags(step, fields, fragments) + _reflex_flags(step, fields, fragments) + _clue_flags(step, fields)
+
+
+def prompt_caps() -> dict[str, int]:
+    """Every cap a prompt may quote, by name (« {{cap:resume.row.text}} »): the prompts never write the numbers,
+    so they cannot drift from the rules the options are checked against."""
+    caps = {f"{s}.{f}": n for (s, f), n in _CAPS.items()} | {"limites.cards.lines": _LIMITES_LINES[0], "limites.cards.clue_lines": _LIMITES_LINES[1],
+                                                           "solution.row.long": _LONG_ROW}
+    for (s, f), parts in _PART_CAPS.items():
+        for i, n in enumerate(parts):
+            names = _PART_NAMES.get((s, f), ("kind", "text"))
+            caps[f"{s}.{f}.{names[i]}"] = n
+    return caps
+
+
+_CAP = re.compile(r"\{\{cap:([\w.]+)\}\}")
+
+
+def fill_caps(text: str) -> str:
+    caps = prompt_caps()
+    return _CAP.sub(lambda m: str(caps[m.group(1)]), text)
 
 
 # ── Fragments and assembly ──────────────────────────────────────────────────
 
-def _notes(f: dict, names: tuple[str, ...] = ("note1", "note2", "note3")) -> list[dict]:
+def _note_of(value: str) -> dict | None:
+    value = str(value).strip()
+    if not value:
+        return None
+    kind, _, text = value.partition("|")
+    return {"kind": "remark" if kind.strip().lower().startswith("rem") else "source", "text": text.strip() or kind.strip()}
+
+
+def _reflex_of(f: dict) -> dict:
+    return {"lens": f.get("lens", ""), "question": f.get("question", ""), "here": f.get("here", "")}
+
+
+def _rows(f: dict, names: tuple[str, ...]) -> list[dict]:
     out = []
     for name in names:
-        value = str(f.get(name, "")).strip()
-        if value:
-            kind, _, text = value.partition("|")
-            out.append({"kind": "remark" if kind.strip().lower().startswith("rem") else "source",
-                        "text": text.strip() or kind.strip()})
+        if str(f.get(name, "")).strip():
+            label, text = _parts(f[name], 2)
+            out.append({"label": label, "text": text})
     return out
 
 
 def to_fragment(step: Step, option: Option) -> dict:
     f = option.fields
+    head = {"title": f.get("title", ""), "lead": f.get("lead", "")}
     if step.name == "axe":
-        return {"axe": {k: f.get(k, "") for k in ("title", "variable", "position1", "position2", "thesis")}}
-    if step.name == "constat":
-        figures = []
-        for name in ("fig1", "fig2", "fig3", "fig4"):
+        return {"axe": {k: f.get(k, "") for k in ("title", "variable", "position1", "position2", "thesis", "premise")}}
+    if step.name == "resume":
+        return {"resume": head | {"rows": _rows(f, ("row1", "row2", "row3", "row4")), "reflex": _reflex_of(f)}}
+    if step.name == "logique":
+        cards = []
+        for name in ("card1", "card2", "card3"):
             if str(f.get(name, "")).strip():
-                value, label, compare = _parts(f[name], 3)
-                figures.append({"value": value, "label": label, "compare": compare})
-        return {"constat": {"title": f.get("title", ""), "figures": figures,
-                            "claim": f.get("claim", ""), "detail": f.get("detail", "")}}
-    if step.name == "these":
-        return {"these": {"title": f.get("title", ""),
-                          "these": {"claim": f.get("these_claim", ""), "detail": f.get("these_detail", "")},
-                          "solution": {"claim": f.get("solution_claim", ""), "detail": f.get("solution_detail", "")},
-                          "notes": _notes(f)}}
-    if step.name == "angle_mort":
-        return {"angle_mort": {k: f.get(k, "") for k in ("title", "claim", "detail")}
-                | {"notes": _notes(f),
-                   "second": {"claim": f.get("second_claim", ""), "detail": f.get("second_detail", "")},
-                   "second_notes": _notes(f, ("second_note1", "second_note2"))}}
-    if step.name == "depassement":
+                tag, claim, clue = _parts(f[name], 3)
+                cards.append({"tag": tag, "claim": claim, "clue": clue})
+        return {"logique": head | {"cards": cards, "reflex": _reflex_of(f)}}
+    if step.name == "moment":
+        return {"moment": {"title": f.get("title", ""), "quote": f.get("quote", ""), "reading": f.get("reading", ""),
+                           "reflex": _reflex_of(f)}}
+    if step.name == "solution":
+        return {"solution": head | {"rows": _rows(f, ("row1", "row2", "row3", "row4", "row5")), "reflex": _reflex_of(f)}}
+    if step.name == "limites":
+        cards = []
+        for name in ("card1", "card2"):
+            if str(f.get(name, "")).strip():
+                claim, detail, clue = _parts(f[name], 3)
+                cards.append({"claim": claim, "detail": detail, "clue": clue})
+        return {"limites": head | {"cards": cards, "reflex": _reflex_of(f)}}
+    if step.name == "leviers":
         levers = []
-        for name in ("lever1", "lever2", "lever3"):
-            if str(f.get(name, "")).strip():
-                title, detail = _parts(f[name], 2)
-                levers.append({"title": title, "detail": detail})
-        if levers and (note := _notes(f, ("lever1_note",))):
-            levers[0]["note"] = note[0]
-        return {"depassement": {"title": f.get("title", ""), "lead": f.get("lead", ""), "levers": levers}}
+        for i in (1, 2, 3):
+            if str(f.get(f"lever{i}", "")).strip():
+                title, detail = _parts(f[f"lever{i}"], 2)
+                lever = {"title": title, "detail": detail}
+                if (note := _note_of(f.get(f"lever{i}_note", ""))):
+                    lever["note"] = note
+                levers.append(lever)
+        return {"leviers": head | {"levers": levers, "reflex": _reflex_of(f)}}
     if step.name == "boussole":
         options = [{"question": f.get(f"question{i}", ""), "pro": f.get(f"pro{i}", ""), "con": f.get(f"con{i}", "")}
                    for i in (1, 2) if str(f.get(f"question{i}", "")).strip()]
-        return {"boussole": {"title": f.get("title", ""), "options": options}}
+        b = head | {"pole1": f.get("pole1", ""), "pole2": f.get("pole2", ""), "options": options}
+        if str(f.get("premise_title", "")).strip():
+            b["premise"] = {"title": f["premise_title"], "text": f.get("premise_text", ""),
+                            "reading": f.get("premise_reading", ""), "label": f.get("premise_label", "")}
+        return {"boussole": b}
     if step.name == "hook":
-        return {"hook": {"title": f.get("title", ""), "promise": f.get("promise", "")}}
+        return {"hook": {k: f.get(k, "") for k in ("title", "signature", "article_title", "article_ref", "tagline")}}
     return {"caption": f.get("caption", "")}
 
 
@@ -408,7 +620,7 @@ def _response_model(step: Step):
 
 
 def _prompt(step: Step) -> str:
-    body = (_PROMPTS / f"{step.n}_{step.name}.md").read_text(encoding="utf-8")
+    body = fill_caps((_PROMPTS / f"{step.n}_{step.name}.md").read_text(encoding="utf-8"))
     if step.option_model is None:
         return body
     return (_PROMPTS / "0_options.md").read_text(encoding="utf-8") + "\n" + body
@@ -431,7 +643,7 @@ def _message(step: Step, full: ArticleFullAnalysis, fragments: dict, article_tex
         parts.append(f"MÉDIA (transcription ou texte) :\n{article_text.strip()}")
     if fragments:
         parts.append(f"CHOIX FIXÉS (ne les réécris pas) :\n{_j(fragments)}")
-    parts += [(_PROMPTS / "0_shared.md").read_text(encoding="utf-8"), _prompt(step)]
+    parts += [fill_caps((_PROMPTS / "0_shared.md").read_text(encoding="utf-8")), _prompt(step)]
     if rejected:
         parts.append(f"DÉJÀ PROPOSÉES ET ÉCARTÉES :\n{_j([o.fields for o in rejected])}")
     if remarks:

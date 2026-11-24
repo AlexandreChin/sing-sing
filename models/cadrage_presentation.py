@@ -1,18 +1,29 @@
-"""Models for the CADRAGE & LOGIQUE carousel (7 slides).
+"""Models for the CADRAGE & LOGIQUE carousel.
 
-The archetype for an opinion piece: the speaker's case (the facts it leans on,
-then its thesis and solution), the blind spot of that solution, the levers that
-answer it, and the arbitrage left to the reader. Separate from the
-format-agnostic ArticleFullAnalysis.
+The archetype for an opinion piece, in two versions that share this file:
+- version 1 (7 slides): the speaker's case (the facts it leans on, then its thesis and
+  solution), the blind spot of that solution, the levers that answer it, and the
+  arbitrage left to the reader;
+- version 2 (9 slides, `resume` present): the article made visible (a card on the hook),
+  what it says, its reasoning, one moment (an example quoted word for word), its solution,
+  the limits of that solution, the levers that go beyond it, and the arbitrage, closing on
+  the premise the article takes for granted. Every content slide ends on a reflex box.
+Older decks (version 1) still load and render. Separate from the format-agnostic
+ArticleFullAnalysis.
 """
 from __future__ import annotations
 from typing import Literal
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 
 
 class CadrageHook(BaseModel):
-    title: str    # slide 1 — the hook, ≤64 characters
-    promise: str  # slide 1 — « Décryptage d'une prise de position sur … »
+    title: str    # slide 1 — v1: the hook, ≤64 characters; v2: the author's central claim, word for word
+    promise: str = ""  # v1 — « Décryptage d'une prise de position sur … »
+    # version 2: the article made visible under the photo
+    signature: str = ""      # who said it: « Daron Acemoglu et Simon Johnson »
+    article_title: str = ""  # the article's own title
+    article_ref: str = ""    # publisher · publication · date
+    tagline: str = ""        # the promise, on two lines: « …, ses angles morts : **à vous de trancher**. »
 
 
 class CadrageNote(BaseModel):
@@ -73,9 +84,22 @@ class CadrageOption(BaseModel):
     con: str
 
 
-class CadrageBoussole(BaseModel):  # slide 6 — the arbitrage: two questions, each with its pro and con
+class CadragePremise(BaseModel):
+    """v2, under the gauge: the question the arbitrage rests on, which the article takes for granted."""
+    title: str     # « Et pourquoi donc **partager** ? »
+    text: str      # the two readings that settle the choice, in a sentence or two
+    reading: str = ""   # optional pointers to read; `*x*` is italic
+    label: str = ""     # the small caps line above the title; empty = « La question qui départage vraiment »
+
+
+class CadrageBoussole(BaseModel):  # v1 slide 6 / v2 slide 8 — the arbitrage: two questions, each with its pro and con
     title: str
     options: list[CadrageOption] = Field(default_factory=list)  # 2
+    # version 2
+    lead: str = ""
+    pole1: str = ""
+    pole2: str = ""
+    premise: CadragePremise | None = None
 
 
 class CadrageAxe(BaseModel):
@@ -85,6 +109,78 @@ class CadrageAxe(BaseModel):
     position1: str   # the speaker's way
     position2: str   # the opposite setting
     thesis: str      # the speaker's thesis, in his frame
+    premise: str = ""  # v2: what the thesis takes for granted, which the last slide questions (empty = none)
+
+
+# ── version 2 ───────────────────────────────────────────────────────────────
+
+class CadrageReflex(BaseModel):
+    """The box at the foot of a content slide, where the bird perches: a lens, the question to ask
+    of what was just read, and where to look for it on this very slide (« Ici : … »)."""
+    lens: str       # a canonical lens name (« Causalité », « Logique »…) or « Qui agit »
+    question: str
+    here: str       # without the leading « Ici : »
+
+
+class CadrageRow(BaseModel):
+    label: str
+    text: str
+    icon: str = ""  # a key of the renderer's ICONS; empty = the slide's default sequence
+
+
+class CadrageResume(BaseModel):   # slide 2 — what the article says, in its frame
+    title: str
+    lead: str
+    rows: list[CadrageRow] = Field(default_factory=list)   # 4: the constat, the explanation, the solution, what is at stake
+    reflex: CadrageReflex | None = None
+
+
+class CadrageLogiqueCard(BaseModel):
+    tag: str
+    claim: str
+    clue: str = ""   # the article's own landmark for the claim (a date, an example), `**x**` in bold
+
+
+class CadrageLogique(BaseModel):   # slide 3 — the reasoning as a thread of three steps, in its frame
+    title: str
+    lead: str
+    cards: list[CadrageLogiqueCard] = Field(default_factory=list)   # 3
+    reflex: CadrageReflex | None = None
+
+
+class CadrageMoment(BaseModel):   # slide 4 — one example, quoted word for word, and what it shows
+    title: str
+    quote: str       # verbatim from the source; `**x**` marks the key words
+    reading: str     # one line that ties the example to the thesis
+    reflex: CadrageReflex | None = None
+
+
+class CadrageSolution(BaseModel):   # slide 5 — the article's solution, in its frame
+    title: str
+    lead: str
+    rows: list[CadrageRow] = Field(default_factory=list)   # 4 to 5
+    reflex: CadrageReflex | None = None
+
+
+class CadrageLimiteCard(BaseModel):
+    claim: str
+    detail: str = ""
+    clue: str = ""   # where to look, outside the article: an organisation and what one finds there
+    icon: str = ""
+
+
+class CadrageLimites(BaseModel):   # slide 6 — the limits of the solution, outside the article's frame
+    title: str
+    lead: str
+    cards: list[CadrageLimiteCard] = Field(default_factory=list)   # 2
+    reflex: CadrageReflex | None = None
+
+
+class CadrageLeviers(BaseModel):   # slide 7 — what goes beyond the article, outside its frame
+    title: str
+    lead: str
+    levers: list[CadrageLever] = Field(default_factory=list)   # 3
+    reflex: CadrageReflex | None = None
 
 
 class CadragePresentation(BaseModel):
@@ -92,11 +188,32 @@ class CadragePresentation(BaseModel):
     caption: str = ""
     axe: CadrageAxe | None = None   # not rendered: what every slide is written toward
     hook: CadrageHook
-    constat: CadrageConstat
-    these: CadrageThese
-    angle_mort: CadrageAngleMort
-    depassement: CadrageDepassement
-    boussole: CadrageBoussole
+    # version 1 (7 slides)
+    constat: CadrageConstat | None = None
+    these: CadrageThese | None = None
+    angle_mort: CadrageAngleMort | None = None
+    depassement: CadrageDepassement | None = None
+    # version 2 (9 slides): `resume` marks it
+    resume: CadrageResume | None = None
+    logique: CadrageLogique | None = None
+    moment: CadrageMoment | None = None
+    solution: CadrageSolution | None = None
+    limites: CadrageLimites | None = None
+    leviers: CadrageLeviers | None = None
+    boussole: CadrageBoussole | None = None   # both versions
+
+    @property
+    def is_v2(self) -> bool:
+        return self.resume is not None
+
+    @model_validator(mode="after")
+    def _complete(self):
+        need = (("resume", "logique", "moment", "solution", "limites", "leviers", "boussole") if self.is_v2
+                else ("constat", "these", "angle_mort", "depassement", "boussole"))
+        missing = [n for n in need if getattr(self, n) is None]
+        if missing:
+            raise ValueError(f"a {'9' if self.is_v2 else '7'}-slide deck needs {', '.join(need)} — missing: {', '.join(missing)}")
+        return self
 
 
 class CadrageDocument(BaseModel):

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<style>
+{% include 'base.css' %}
+{% include 'article_carousel_cadrage_v1/_argument.css' %}
+{% include 'article_carousel_cadrage_v2/_reflex.css' %}
+.hd { height: 270px; margin-top: 8px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+.hd .mt { display: block; max-width: 920px; }
+.hd h1 { font-size: 66px; line-height: 1.08; font-weight: 800; letter-spacing: -0.02em; color: #fff; text-wrap: balance; }
+.hd h1 strong { color: #d4aa00; font-weight: 900; }
+.hd p { margin-top: 20px; font-size: 32px; line-height: 1.25; font-weight: 500; color: #bdbdbd; text-wrap: pretty; }
+.hd p strong { color: #d4aa00; font-weight: 700; }
+
+.pt { display: flex; gap: 20px; align-items: flex-start; }
+.pt > svg { width: 36px; height: 36px; flex: none; margin-top: 4px; stroke: #d4aa00; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.card { margin-top: 18px; padding: 22px 30px 24px; }
+.claim { font-size: 32px; } .detail { font-size: 28px; }
+</style>
+</head>
+<body>
+{% from 'article_carousel_cadrage_v2/_look.html' import look %}
+<div class="slide" style="justify-content: flex-start;">
+  <div class="slide-watermark">{{ '%02d'|format(slide_n) }}</div>
+  {% include '_brand.html' %}
+  <div class="stage">
+    <span class="kick"><svg viewBox="0 0 24 24">{{ ICONS.eye_off | safe }}</svg>{{ kicker }}</span>
+    <div class="hd"><div class="mt"><h1>{{ title | md_bold }}</h1><p>{{ lead | md_bold }}</p></div></div>
+    {% for c in cards %}<div class="card">
+      <div class="pt"><svg viewBox="0 0 24 24">{{ ICONS[c.icon] | safe }}</svg><div>
+        <div class="claim">{{ c.claim | md_bold }}</div>{% if c.detail %}<div class="detail">{{ c.detail | md_bold }}</div>{% endif %}</div></div>
+      {% if c.clue %}{{ look(c.clue, verify=True) }}{% endif %}
+    </div>{% endfor %}
+  </div>
+  {% include 'article_carousel_cadrage_v2/_reflex.html' %}
+  <div class="slide-num">{{ slide_n }} / {{ slide_total }}</div>
+  <div class="progress-track"><div class="progress-bar" style="width: {{ progress }}%;"></div></div>
+</div>
+</body>
+</html>

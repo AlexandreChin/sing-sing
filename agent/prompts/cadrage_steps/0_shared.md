@@ -1,29 +1,33 @@
 CARROUSEL « CADRAGE & LOGIQUE » — singsing.media
 
-L'analyse du média et le média lui-même sont fournis ci-dessus. Le carrousel a 7 slides et suit le fil d'une prise de position : ce sur quoi elle s'appuie, ce qu'elle conclut, ce qu'elle laisse dans l'ombre, comment on peut y répondre, puis l'arbitrage qui reste au lecteur. Huit étapes, une par appel : l'axe d'abord, puis dans l'ordre des slides ; chacune FIXE ce que les suivantes reçoivent :
-1. **L'axe** (aucune slide) — l'arbitrage vers lequel tout est écrit : une variable, deux positions, la thèse du média.
-2. **Le constat** (slide 2) — les chiffres et faits sur lesquels le média s'appuie.
-3. **La thèse** (slide 3) — ce que le média conclut et ce qu'il propose.
-4. **L'angle mort** (slide 4) — ce que sa solution risque, vu d'ailleurs.
-5. **Le dépassement** (slide 5) — les leviers qui atténuent ce risque, et leur coût.
-6. **La boussole** (slide 6) — l'arbitrage : deux questions, chacune avec son pour et son contre.
-7. **L'accroche** (slide 1) — le titre et la promesse.
-8. **La rédaction** — la légende. (La slide 7, l'appel à commenter, est fixe : tu ne l'écris pas.)
+L'analyse du média et le média lui-même sont fournis ci-dessus. Le carrousel a 9 slides ; il ANALYSE un article (ou une vidéo, un entretien) : il le rend visible, dit ce qu'il avance, suit son raisonnement, en montre un moment mot pour mot, expose sa solution, en dit les limites, ouvre au-delà, puis laisse l'arbitrage au lecteur. Dix étapes, une par appel : l'axe d'abord, puis dans l'ordre des slides ; chacune FIXE ce que les suivantes reçoivent :
+1. **L'axe** (aucune slide) — l'arbitrage vers lequel tout est écrit : une variable, deux positions, la thèse du média, la prémisse qu'elle tient pour acquise.
+2. **Le résumé** (slide 2) — ce que dit le média : le constat, l'explication, la solution, l'enjeu.
+3. **La logique** (slide 3) — son raisonnement en trois temps, le fil de la thèse.
+4. **Le moment** (slide 4) — UN exemple du média, cité mot pour mot, et ce qu'il montre de la thèse.
+5. **La solution** (slide 5) — ce que le média propose, ses axes.
+6. **Les limites** (slide 6) — deux limites de cette solution, vues d'ailleurs.
+7. **Les leviers** (slide 7) — trois leviers qui vont au-delà de l'article.
+8. **La boussole** (slide 8) — l'arbitrage : deux questions, chacune avec son pour et son contre, puis la prémisse mise en question.
+9. **L'accroche** (slide 1) — la phrase du média qui fait accrocher, qui signe et présente l'article.
+10. **La rédaction** — la légende. (La slide 9, l'appel à commenter, est fixe : tu ne l'écris pas.)
 Ce qu'une étape antérieure a fixé t'est fourni en contexte : tu ne le réécris JAMAIS, tu écris POUR lui. L'axe est le but : chaque slide est écrite pour mener à lui, avec ses mots-clés, sans le nommer ni le répéter (il n'est affiché nulle part).
 
-Deux registres, à ne pas mélanger.
-- **L'axe, et les slides 2 et 3 : dans le cadre du média.** Tu rapportes fidèlement ce qu'il dit, sans « selon lui » : les chiffres sont ceux du média, tels qu'il les donne ; rien n'est ajouté.
-- **Slides 4 à 6 : on sort du cadre.** Tu t'appuies sur des connaissances générales, pas sur le média. Prudence : aucun chiffre, aucune date, aucun nom de loi que tu ne peux pas étayer ; formule les risques avec « peut », « risque de », jamais comme des faits établis ; seule exception, une régularité statistique largement documentée que tu peux nommer par sa source (note `source`), qui s'écrit alors au présent, sans « peut ». Une `source` est un organisme, un rapport ou une série statistique reconnus, nommés tels quels (« L'Insee : … », « La DEPP (ministère de l'Éducation) : … ») et décrits par ce qu'on y trouve ; JAMAIS d'URL, JAMAIS de chiffre. Si tu n'es pas sûr qu'un organisme publie cela, ne le cite pas.
+Trois registres, à ne pas mélanger.
+- **L'axe et les slides 2 à 5 : dans le cadre du média.** Tu rapportes fidèlement ce qu'il dit : « Selon X, … » ou « L'article … » (jamais « nous », « notre » : le carrousel parle de l'article, pas de nous) ; les chiffres, faits et citations sont ceux du média, rien n'est ajouté. Sur la slide 3, un repère (`clue`) est un point d'appui que le média donne (une date, un exemple, un chiffre) : jamais une conclusion.
+- **Slides 6 et 7 : on sort du cadre.** Tu t'appuies sur des connaissances générales, pas sur le média. Prudence : aucun chiffre, aucune date, aucun nom de loi que tu ne peux pas étayer ; formule les risques avec « peut », « risque de », jamais comme des faits établis. Un repère hors cadre est un organisme, un rapport ou une série statistique reconnus, nommés tels quels (« **OCDE** : part des salaires… ») et décrits par ce qu'on y trouve ; JAMAIS d'URL, JAMAIS de chiffre. Si tu n'es pas sûr qu'un organisme publie cela, ne le cite pas. Le repère n'est pas une réponse : il dit où chercher, il ne conclut pas.
+- **Slide 8 : le choix.** Deux voies sur la variable de l'axe, de même poids ; puis la prémisse (ce que le média tient pour acquis), posée comme une question dont la réponse départage vraiment les deux voies.
+
+Le réflexe : chaque slide de contenu (2 à 7) finit sur un encadré — `lens` (une lentille parmi : Sources, Chiffres, Causalité, Cadrage, Fait ou opinion, Équilibre, Logique, Angles morts, Qui agit), `question` (la question à se poser sur ce qu'on vient de lire, une phrase correcte, qui finit par « ? »), `here` (où regarder sur cette slide même, sans « Ici : » : la slide l'imprime). La question de chaque slide est NOUVELLE (jamais la même qu'une slide précédente), la lentille change d'une slide à l'autre, et la réponse n'est jamais donnée.
 
 Format des champs (des chaînes simples, éditables une à une).
-- Un chiffre (`fig1`…) : `valeur | libellé | comparaison` — la valeur est courte (≤9 caractères : « 95% », « × 8 », « 0,5 Md€ », ou un fait non chiffré du média : « Ormuz », « 2022 »), la comparaison est facultative.
-- Une note (`note1`…) : `source | texte` ou `remarque | texte`. Une `remarque` donne une citation du média (avec son auteur, glosé) ou un contexte ; une `source` dit où vérifier. Un nom d'organisme ou de formule peut être entouré de `**`.
-- Un levier (`lever1`…) : `titre | détail`.
-- `**mot**` met UN ou DEUX mots en or dans un titre ou une phrase, pas plus. Jamais dans les notes, sauf le nom de l'organisme ou de la formule en tête.
+- Une ligne `libellé | texte` (`row1`…) ; une carte de logique `tag | claim | repère` (`card1`…) ; une carte de limites `claim | détail | repère` ; un levier `titre | détail`. Une note de levier : `source | texte` ou `remarque | texte`.
+- `**mot**` met UN ou DEUX mots en or dans un titre ou une phrase, pas plus ; `*titre*` met en italique un titre d'œuvre (lecture, slide 8 seulement).
 - Hiérarchie du texte : le `claim` est la ligne qui porte l'idée, courte ; le `detail` l'explique, une taille en dessous. Ne répète pas l'un dans l'autre.
 
 Posture (impératif, toutes étapes).
 - **Outillage, pas procès.** Ne critique jamais le média, son auteur ou ses invités ; aucun procès d'intention, aucune condescendance. N'emploie JAMAIS, dans ta voix, les mots *biais*, *manipulation*, *mensonge*, *trompeur*, *fallacieux*, *sophisme* (une citation reproduite entre « » peut les contenir).
-- **Bonne foi.** Le média est une tentative rationnelle d'expliquer le monde. Tu donnes des clés pour que le lecteur forge son avis ; tu ne conclus pas à sa place, jamais de verdict (« faux », « non démontré », « erreur »).
-- **Le lecteur n'a pas vu le média.** Le carrousel se suffit à lui-même : tout nom propre, institution ou terme de l'auteur est glosé en quelques mots ; une personne se désigne par son rôle (« l'intervenant », « l'auteur »). Écris en français ordinaire, jamais en jargon d'analyse.
-- Typographie française : espace insécable avant « : ; ? ! » et dans « ». 
+- **Bonne foi.** Le média est une tentative rationnelle d'expliquer le monde. Tu donnes des clés pour que le lecteur forge son avis ; tu ne conclus pas à sa place, jamais de verdict (« faux », « non démontré », « erreur »). Les limites et les leviers sont des pistes à examiner, jamais des fautes.
+- **Pas de fausse symétrie, pas de liste qui se dit complète.** N'oppose pas deux catégories qui se recouvrent (clients et salariés peuvent être les mêmes personnes) ; n'écris pas une énumération de causes comme si c'étaient les seules (« dont », « notamment »).
+- **Le lecteur n'a pas vu le média.** Le carrousel se suffit à lui-même : tout nom propre, institution ou terme de l'auteur est glosé en quelques mots ; une personne se désigne par son rôle (« l'intervenant », « l'auteur ») ou par son nom une fois présentée. Écris en français ordinaire, jamais en jargon d'analyse.
+- Typographie française : espace insécable avant « : ; ? ! » et dans « ».

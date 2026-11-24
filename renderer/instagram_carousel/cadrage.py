@@ -1,18 +1,24 @@
-"""Renderer for the CADRAGE & LOGIQUE carousel: seven slides, in the optimized deck's
-visual language, screenshotted by `renderer.shoot`. Slides 1 and 7 are the optimized
-deck's own hook and sign-off (photo included); slides 2–6 are the
-`article_carousel_cadrage_v1` templates. Registered as the `cadrage_logique` format."""
+"""Renderer for the CADRAGE & LOGIQUE carousel, in the optimized deck's visual language,
+screenshotted by `renderer.shoot`. Two layouts, picked by the deck:
+- version 2 (nine slides, `presentation.resume` present): the `article_carousel_cadrage_v2`
+  templates; the hook is the optimized one with the author's signature and the article's card,
+  the last slide is the optimized sign-off;
+- version 1 (seven slides): slides 1 and 7 are the optimized deck's own hook and sign-off
+  (photo included), slides 2–6 the `article_carousel_cadrage_v1` templates.
+Registered as the `cadrage_logique` format."""
 import json
 import re
 from pathlib import Path
 
+from agent.lenses import CANONICAL_LENSES
 from models.cadrage_presentation import CadrageDocument
 from ._shared import (
-    _env, _LOGO_DATA_URL, _LOGO_TIGHT_DATA_URL, background_image, cover_dims, cover_layers,
+    ICONS, _env, _fr_spacing, _LOGO_DATA_URL, _LOGO_TIGHT_DATA_URL, background_image, cover_dims, cover_layers,
     cover_thumb, duration_label, hook_metrics, medium_labels, pill_parts,
 )
 
 TPL = "article_carousel_cadrage_v1"
+TPL2 = "article_carousel_cadrage_v2"
 OPT = "article_carousel_optimized_v0"
 _HYPHEN = re.compile(r"(?<=\w)-(?=\w)")
 
@@ -30,7 +36,100 @@ def _nobreak(value):
     return value
 
 
+# the icons a row or a card takes when the deck names none, in reading order
+_DEFAULT_ICONS = {"resume": ("book", "lightbulb", "hierarchy", "eye"),
+                  "solution": ("shield", "bag", "speech_bubble", "lightbulb", "frame"),
+                  "limites": ("roots", "hierarchy")}
+# the lens icons of this deck: the canonical ones, except where a plainer drawing reads better at 26 px
+_LENS_ICON_BY_NAME = {l["name"]: l["icon_svg"] for l in CANONICAL_LENSES.values()} | {
+    "Fait ou opinion": ICONS["lightbulb"], "Logique": ICONS["hierarchy"], "Causalité": ICONS["link"],
+    "Angles morts": ICONS["eye_off"], "Qui agit": ICONS["anchor"]}
+
+
+def _reflex(reflex) -> dict | None:
+    if reflex is None:
+        return None
+    return reflex.model_dump() | {"icon_svg": _LENS_ICON_BY_NAME.get(reflex.lens, ICONS["help"])}
+
+
+def _with_icons(items: list[dict], slide: str) -> list[dict]:
+    defaults = _DEFAULT_ICONS[slide]
+    return [{**it, "icon": it.get("icon") or defaults[min(i, len(defaults) - 1)]} for i, it in enumerate(items)]
+
+
+def _lowered(noun: str) -> str:
+    return noun[:1].lower() + noun[1:]
+
+
+def _inline(text: str) -> str:
+    """`*x*` as italics and `**x**` as bold, for a line the templates print raw."""
+    from markupsafe import escape
+    out = str(escape(_fr_spacing(text)))
+    out = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", out)
+    return re.sub(r"(?<!\*)\*([^*]+)\*(?!\*)", r"<em>\1</em>", out)
+
+
+def generate_html_v2(doc: CadrageDocument, out_dir: Path) -> list[Path]:
+    out_dir.mkdir(parents=True, exist_ok=True)
+    meta, pres = doc.analysis.article_metadata, doc.presentation
+    base = Path(out_dir).resolve().parent.parent
+    background = background_image(base)
+    noun = _lowered(medium_labels(meta.medium)["source_noun"])
+    h = pres.hook
+    quoted = f"«\u00a0{h.title}\u00a0»"     # the title is the author's claim, word for word
+    hook = {"pill": [part for part in pill_parts(meta) if part != duration_label(meta, short=True)],
+            "sub_topic": quoted, "subtitle": "", "headline": quoted, "tagline": h.tagline,
+            "signature": h.signature, "article_title": h.article_title, "article_ref": h.article_ref,
+            "background": background, "thumb": cover_thumb(base),
+            **hook_metrics(cover_dims(base), quoted), **cover_layers(meta, quoted)}
+    dump = lambda m, **kw: _nobreak(m.model_dump(**kw))        # noqa: E731
+    resume, logique, moment, solution = pres.resume, pres.logique, pres.moment, pres.solution
+    limites, leviers, boussole = pres.limites, pres.leviers, pres.boussole
+    premise = None
+    if boussole.premise:
+        premise = _nobreak(boussole.premise.model_dump()) | {"reading_html": _inline(_nobreak(boussole.premise.reading))}
+    specs = [
+        ("hook", f"{TPL2}/01_hook.html", hook),
+        ("resume", f"{TPL2}/02_resume.html",
+         dump(resume, exclude={"reflex", "rows"}) | {"rows": _with_icons(_nobreak([r.model_dump() for r in resume.rows]), "resume"),
+                                                    "reflex": _reflex(resume.reflex), "kicker": f"Ce que dit {noun}"}),
+        ("logique", f"{TPL2}/03_logique.html",
+         dump(logique, exclude={"reflex"}) | {"reflex": _reflex(logique.reflex), "kicker": f"Le raisonnement de {noun}"}),
+        ("moment", f"{TPL2}/04_moment.html",
+         dump(moment, exclude={"reflex"}) | {"reflex": _reflex(moment.reflex), "kicker": f"Un exemple de {noun}"}),
+        ("solution", f"{TPL2}/05_solution.html",
+         dump(solution, exclude={"reflex", "rows"}) | {"rows": _with_icons(_nobreak([r.model_dump() for r in solution.rows]), "solution"),
+                                                      "reflex": _reflex(solution.reflex), "kicker": f"La solution de {noun}"}),
+        ("limites", f"{TPL2}/06_limites.html",
+         dump(limites, exclude={"reflex", "cards"}) | {"cards": _with_icons(_nobreak([c.model_dump() for c in limites.cards]), "limites"),
+                                                      "reflex": _reflex(limites.reflex), "kicker": f"Au-delà de {noun}"}),
+        ("leviers", f"{TPL2}/07_leviers.html",
+         dump(leviers, exclude={"reflex"}) | {"reflex": _reflex(leviers.reflex), "kicker": f"Pour prolonger {noun}"}),
+        ("boussole", f"{TPL2}/08_boussole.html",
+         dump(boussole, exclude={"premise"}) | {"premise": premise, "kicker": "Le choix à faire"}),
+        ("cta", f"{OPT}/10_cta.html", {**cover_layers(meta, h.title), "background": background}),
+    ]
+    return _render(specs, out_dir, meta)
+
+
+def _render(specs, out_dir: Path, meta) -> list[Path]:
+    env = _env()
+    paths = []
+    total = len(specs)
+    for i, (name, tpl, ctx) in enumerate(specs, 1):
+        html = env.get_template(tpl).render(
+            bird=_LOGO_TIGHT_DATA_URL, logo=_LOGO_DATA_URL, L=medium_labels(meta.medium),
+            slide_n=i, slide_total=total, progress=round(i / total * 100), **ctx)
+        path = out_dir / f"{i:02d}_{name}.html"
+        path.write_text(html, encoding="utf-8")
+        paths.append(path)
+        print(f"  ✓ {path.name}")
+    return paths
+
+
 def generate_html(doc: CadrageDocument, out_dir: Path) -> list[Path]:
+    if doc.presentation.is_v2:
+        return generate_html_v2(doc, out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     meta, pres = doc.analysis.article_metadata, doc.presentation
     # out_dir is <base>/<format>/html — the photo and capture sit in <base>
@@ -54,18 +153,7 @@ def generate_html(doc: CadrageDocument, out_dir: Path) -> list[Path]:
         ("boussole", f"{TPL}/06_boussole.html", _nobreak(pres.boussole.model_dump())),
         ("cta", f"{OPT}/10_cta.html", {**cover_layers(meta, pres.hook.title), "background": background}),
     ]
-    env = _env()
-    paths = []
-    total = len(specs)
-    for i, (name, tpl, ctx) in enumerate(specs, 1):
-        html = env.get_template(tpl).render(
-            bird=_LOGO_TIGHT_DATA_URL, logo=_LOGO_DATA_URL, L=medium_labels(meta.medium),
-            slide_n=i, slide_total=total, progress=round(i / total * 100), **ctx)
-        path = out_dir / f"{i:02d}_{name}.html"
-        path.write_text(html, encoding="utf-8")
-        paths.append(path)
-        print(f"  ✓ {path.name}")
-    return paths
+    return _render(specs, out_dir, meta)
 
 
 def generate_html_from_json(json_path: Path, out_dir: Path) -> list[Path]:

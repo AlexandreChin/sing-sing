@@ -1,0 +1,194 @@
+{
+ "caption": "Et si la vraie question n'était pas comment partager les gains de l'IA, mais pourquoi ? Dans « Rééquilibrer l'intelligence artificielle », Daron Acemoglu et Simon Johnson défendent que l'IA doit compléter les travailleurs, non les remplacer : sans orientation, les gains vont d'abord à l'entreprise. Ce carrousel suit leur raisonnement, le teste sur l'exemple de la caisse automatique, puis sort de l'article : orienter l'IA garantit-il de meilleurs salaires ? Où va le gain, dans les prix, les salaires ou les marges ? Trois leviers en aval sont proposés, puis une question qui revient à la prémisse : partager est-il un devoir de justice, ou le marché rémunère-t-il déjà juste ? On sélectionne, on éclaire, vous jugez. Enregistrez pour relire, partagez pour en discuter. #IA #Travail #Économie #Partage",
+ "axe": {
+  "title": "Engagements volontaires ou règles contraignantes",
+  "variable": "le degré de contrainte du partage des gains",
+  "position1": "des règles contraignantes",
+  "position2": "des engagements volontaires",
+  "thesis": "Les gains de l'IA ne se partagent pas seuls : il faut orienter l'IA et l'impôt.",
+  "premise": "Les gains de l'IA doivent être partagés."
+ },
+ "hook": {
+  "title": "L'intelligence artificielle doit **compléter** les travailleurs, et non les remplacer.",
+  "signature": "Daron Acemoglu et Simon Johnson",
+  "article_title": "Rééquilibrer l'intelligence artificielle",
+  "article_ref": "FMI · Finance & Development · déc. 2023",
+  "tagline": "L'argument, ses angles morts :\n**à vous de trancher**."
+ },
+ "resume": {
+  "title": "Le **partage** des gains de l'IA",
+  "lead": "Selon Daron Acemoglu et Simon Johnson, il dépend de ce que l'IA **remplace ou complète**.",
+  "rows": [
+   {
+    "label": "Le constat",
+    "text": "Quatre décennies d'automatisation ont fait monter **les profits**, pas la prospérité partagée.",
+    "icon": "book"
+   },
+   {
+    "label": "L'explication",
+    "text": "Les gains **ne se partagent pas seuls** : quand les machines font le travail, ils vont d'abord à l'entreprise.",
+    "icon": "lightbulb"
+   },
+   {
+    "label": "La solution",
+    "text": "**Égaliser** l'imposition du travail et des logiciels, et orienter l'IA vers de nouvelles tâches.",
+    "icon": "hierarchy"
+   },
+   {
+    "label": "Ce qui est en jeu",
+    "text": "Sur la trajectoire actuelle, l'IA risque de **creuser les inégalités** dans les pays industrialisés.",
+    "icon": "eye"
+   }
+  ],
+  "reflex": {
+   "lens": "Fait ou opinion",
+   "question": "Qu'est-ce qui se vérifie, et qu'est-ce qui se choisit ?",
+   "here": "constat (mesure), explication (lecture), solution (choix)."
+  }
+ },
+ "logique": {
+  "title": "Du gain **au partage**",
+  "lead": "Selon l'article, les gains ne se partagent pas **seuls**.",
+  "cards": [
+   {
+    "tag": "Le point de départ",
+    "claim": "L'automatisation **remplace** du travail sans en créer d'autre.",
+    "clue": "**Avant 1970** : l'automatisation s'accompagnait de nouvelles tâches."
+   },
+   {
+    "tag": "Pourquoi",
+    "claim": "Une entreprise embauche si un salarié de plus lui **rapporte** plus qu'il ne coûte.",
+    "clue": "**Caisses automatiques** : moins de caissiers, pas d'embauche."
+   },
+   {
+    "tag": "Ce qui en découle",
+    "claim": "Sans orientation, les gains vont **au capital**, pas au travail.",
+    "clue": "Le travail est **bien plus taxé** que les logiciels."
+   }
+  ],
+  "reflex": {
+   "lens": "Logique",
+   "question": "Qu'est-ce que l'argument suppose, sans le dire ?",
+   "here": "que les gains doivent être partagés. Sur quoi cela repose-t-il ?"
+  }
+ },
+ "moment": {
+  "title": "Le cas de la **caisse automatique**",
+  "quote": "la caisse automatique du supermarché n’apporte qu’un avantage de productivité limité, car elle ne fait que **déplacer le travail** d’enregistrement des articles de l’employé au client",
+  "reading": "**C’est l’argument en petit** : le gain ne se partage pas seul. Ni emplois créés ailleurs, ni courses moins chères.",
+  "reflex": {
+   "lens": "Causalité",
+   "question": "Qui profite de ce que la caisse automatique fait économiser ?",
+   "here": "les auteurs jugent le gain « limité » ; comparer les marges des magasins et les prix en rayon montre où il va."
+  }
+ },
+ "solution": {
+  "title": "Cinq axes pour **orienter l'IA**",
+  "lead": "Les auteurs s'adressent aux **pouvoirs publics** : l'impôt n'en est qu'un.",
+  "rows": [
+   {
+    "label": "Données et concurrence",
+    "text": "Droits des consommateurs sur leurs **données**, taxe sur la publicité numérique.",
+    "icon": "shield"
+   },
+   {
+    "label": "L'impôt",
+    "text": "**Mêmes taux** pour le travail et pour les logiciels.",
+    "icon": "bag"
+   },
+   {
+    "label": "La voix des salariés",
+    "text": "Limiter l'**IA non éprouvée** pour embaucher, licencier ou surveiller.",
+    "icon": "speech_bubble"
+   },
+   {
+    "label": "La recherche",
+    "text": "Financer l'IA qui **complète** les travailleurs.",
+    "icon": "lightbulb"
+   },
+   {
+    "label": "L'expertise publique",
+    "text": "Une **unité de conseil** sur l'IA dans l'administration.",
+    "icon": "frame"
+   }
+  ],
+  "reflex": {
+   "lens": "Causalité",
+   "question": "Orienter l'IA suffit-il à partager les gains ?",
+   "here": "quel axe agit sur la direction de l'IA, lequel sur la répartition du gain ?"
+  }
+ },
+ "limites": {
+  "title": "Les limites de **la solution**",
+  "lead": "Deux raisons de douter que **les gains arrivent** aux salaires.",
+  "cards": [
+   {
+    "claim": "Orienter l'IA ne garantit pas **de meilleurs salaires**.",
+    "detail": "Les salaires dépendent aussi du rapport de force.",
+    "clue": "**OCDE** : part des salaires. Si elle s'écarte de la productivité, les causes sont multiples, dont le rapport de force.",
+    "icon": "roots"
+   },
+   {
+    "claim": "Le gain peut passer **dans les prix**, pas dans les salaires.",
+    "detail": "Une baisse des prix profite à tous les acheteurs, salariés ou non.",
+    "clue": "**Insee** : à qui va le gain ? Prix, salaires, marges.",
+    "icon": "hierarchy"
+   }
+  ],
+  "reflex": {
+   "lens": "Angles morts",
+   "question": "Où va le gain d'une automatisation ?",
+   "here": "dans les salaires, dans les prix ou dans les marges."
+  }
+ },
+ "leviers": {
+  "title": "Trois leviers **en aval**",
+  "lead": "Ils agissent sur **la répartition** des gains, pas sur la technologie.",
+  "levers": [
+   {
+    "title": "Négocier la **part** du travail",
+    "detail": "Accords de branche liant salaires et gains. Dépend du rapport de force."
+   },
+   {
+    "title": "Verser **une part** du gain",
+    "detail": "Intéressement : une part du gain est versée aux salariés. Pèse sur les marges."
+   },
+   {
+    "title": "Mesurer la **répartition**",
+    "detail": "Publier chaque année la part des salaires. Suppose de s'accorder sur la mesure.",
+    "note": {
+     "kind": "source",
+     "text": "Existe déjà : l'**OIT**, l'**OCDE** publient cette part."
+    }
+   }
+  ],
+  "reflex": {
+   "lens": "Qui agit",
+   "question": "Qui peut déclencher chacun de ces leviers ?",
+   "here": "1 et 2, entreprises et salariés ; 3, plutôt un acteur public."
+  }
+ },
+ "boussole": {
+  "title": "Le partage des gains doit-il être **obligatoire** ?",
+  "lead": "Des engagements **volontaires**, ou des règles qui s'imposent à tous.",
+  "pole1": "Engagements volontaires",
+  "pole2": "Règles contraignantes",
+  "options": [
+   {
+    "question": "L'**engagement** ?",
+    "pro": "Souples, ils s'adaptent à chaque **métier**.",
+    "con": "Rien n'**oblige** ceux qui refusent."
+   },
+   {
+    "question": "La **règle** ?",
+    "pro": "Elle vaut pour **tous**, même les plus puissants.",
+    "con": "Les plus mobiles peuvent la **contourner**."
+   }
+  ],
+  "premise": {
+   "title": "Et pourquoi donc **partager** ?",
+   "text": "Si partager est **un devoir de justice**, « rien n'oblige ceux qui refusent » pèse lourd. Si le **marché** rémunère déjà de façon juste, rien ne justifie d'obliger à partager.",
+   "reading": "le débat entre Rawls (*Théorie de la justice*) et Nozick (*Anarchie, État et utopie*)."
+  }
+ }
+}

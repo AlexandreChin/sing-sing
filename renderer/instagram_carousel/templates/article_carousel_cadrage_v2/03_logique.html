@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<style>
+{% include 'base.css' %}
+{% include 'article_carousel_cadrage_v1/_argument.css' %}
+{% include 'article_carousel_cadrage_v2/_reflex.css' %}
+.hd { height: 192px; margin-top: 8px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+.hd .mt { display: block; max-width: 920px; }
+.hd h1 { font-size: 66px; line-height: 1.08; font-weight: 800; letter-spacing: -0.02em; color: #fff; text-wrap: balance; }
+.hd h1 strong { color: #d4aa00; font-weight: 900; }
+.hd p { margin-top: 20px; font-size: 32px; line-height: 1.25; font-weight: 500; color: #bdbdbd; text-wrap: pretty; }
+.hd p strong { color: #d4aa00; font-weight: 700; }
+
+.step { margin-top: 0; padding: 12px 30px 14px; display: flex; flex-direction: row; gap: 24px; align-items: baseline; }
+.step + .step { margin-top: 14px; }
+.step .n { flex: none; width: 60px; font-size: 36px; font-weight: 900; color: #d4aa00; font-variant-numeric: tabular-nums; }
+.step .b { flex: 1; }
+.step .tag { margin-bottom: 6px; }
+.step .claim { font-size: 30px; line-height: 1.2; }
+.step .look { margin-top: 12px; padding-top: 12px; font-size: 25px; }
+
+.step { position: relative; }
+.step .n { width: 36px; font-size: 0; }
+.step::before { content: ""; position: absolute; left: 47px; width: 2px; background: #d4aa00; opacity: .6; top: -14px; bottom: -14px; }
+.step.s1::before { top: 34px; }
+.step.s3::before { bottom: auto; height: 34px; top: 0; }
+.step .n::after { content: ""; position: absolute; left: 38px; top: 24px; width: 18px; height: 18px; border-radius: 50%; background: #d4aa00; box-shadow: 0 0 0 5px #161616; }
+</style>
+</head>
+<body>
+{% from 'article_carousel_cadrage_v2/_look.html' import look %}
+<div class="slide" style="justify-content: flex-start;">
+  <div class="slide-watermark">{{ '%02d'|format(slide_n) }}</div>
+  {% include '_brand.html' %}
+  <div class="stage">
+    <span class="kick"><svg viewBox="0 0 24 24">{{ ICONS.link | safe }}</svg>{{ kicker }}</span>
+    <div class="hd"><div class="mt"><h1>{{ title | md_bold }}</h1><p>{{ lead | md_bold }}</p></div></div>
+    <div style="height:6px"></div>
+    {% for c in cards %}<div class="card step s{{ loop.index }}">
+      <span class="n"></span>
+      <div class="b"><div class="tag">{{ c.tag }}</div>
+      <div class="claim">{{ c.claim | md_bold }}</div>
+      {% if c.clue %}{{ look(c.clue) }}{% endif %}</div>
+    </div>{% endfor %}
+  </div>
+  {% include 'article_carousel_cadrage_v2/_reflex.html' %}
+  <div class="slide-num">{{ slide_n }} / {{ slide_total }}</div>
+  <div class="progress-track"><div class="progress-bar" style="width: {{ progress }}%;"></div></div>
+</div>
+</body>
+</html>
