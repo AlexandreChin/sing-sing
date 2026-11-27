@@ -187,9 +187,10 @@
    }
   ],
   "premise": {
-   "title": "Et pourquoi donc **partager** ?",
-   "text": "Si partager est **un devoir de justice**, l'absence d'obligation pose problème. Si le **marché** rémunère déjà de façon juste, l'obligation perd sa raison d'être.",
-   "reading": "deux philosophes opposés : Rawls (*Théorie de la justice*) et Nozick (*Anarchie, État et utopie*)."
+   "title": "Au nom de **quoi** ?",
+   "text": "Ces arguments portent sur la manière. Si partager est **un devoir de justice** et que le **marché** ne le garantit pas suffisamment, un cadre s'impose ; sinon, rien ne l'exige.",
+   "reading": "de Rawls (*Théorie de la justice*) à Nozick (*Anarchie, État et utopie*).",
+   "label": "La question de fond"
   }
  }
 }

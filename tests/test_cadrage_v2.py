@@ -22,7 +22,7 @@ def test_the_v2_deck_validates():
     pres = CadragePresentation.model_validate(DECK)
     assert pres.is_v2
     assert [r.label for r in pres.resume.rows][0] == "Le constat"
-    assert pres.boussole.premise.title.startswith("Et pourquoi donc")
+    assert pres.boussole.premise.title.startswith("Au nom de")
 
 
 def test_a_seven_slide_deck_still_validates_and_is_not_v2():
@@ -133,7 +133,7 @@ def test_only_what_comes_from_outside_the_article_is_tagged_to_verify(tmp_path):
 
 def test_the_premise_block_italicises_titles_and_vanishes_when_empty(tmp_path):
     texts = _render(tmp_path)
-    assert "Et pourquoi donc <strong>partager</strong>" in texts["08_boussole"]
+    assert "Au nom de <strong>quoi</strong>" in texts["08_boussole"]
     assert "<em>Théorie de la justice</em>" in texts["08_boussole"]
     deck = copy.deepcopy(DECK)
     deck["boussole"].pop("premise")

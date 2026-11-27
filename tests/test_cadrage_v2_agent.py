@@ -241,7 +241,7 @@ def test_the_hook_tagline_is_on_two_lines_and_the_first_signature_is_required():
 def test_the_premise_block_goes_whole_or_not_at_all():
     assert any("go together" in e for e in hard("boussole", premise_text=""))
     assert any("premise block" in e for e in hard("boussole", premise_title="", premise_text=""))
-    assert hard("boussole", premise_title="", premise_text="", premise_reading="") == []
+    assert hard("boussole", premise_title="", premise_text="", premise_reading="", premise_label="") == []
     assert hard("boussole", premise_reading="") == []
 
 
