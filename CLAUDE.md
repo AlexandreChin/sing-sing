@@ -154,8 +154,11 @@ other decks and state each slide's job (otherwise the model infers it and the re
 empty slide, leftover placeholder, a text repeated verbatim, a long « » passage absent from the source, and wording that reads as machine-written (`voice_findings`: a phrase or
 structure from `agent/prompts/deck_critic/ai_tells.yml` — edit that file to add the ones you rewrite by hand —, too many
 dashes on a slide, a reflex « A, B et C », the same sentence opening on three slides; « » passages are not judged, advisory
-only) (`--rules-only` runs only these). The model reads each slide (relevance to its purpose, accuracy against the source, language, clarity,
-repetition inside the slide, tone, naturalness — filler emphasis and rhetorical tics, `voice`) and then the whole deck (value, flow, repetition across slides, rhythm and constructions repeated across slides, a verdict per criterion — seven, `voice` = « Naturel » —,
+only), and how a slide is built (`echo_findings`: a word repeated by a label, a heading and a line of one slide; `layout_findings`: a slide without the line
+under its title when most of the deck has one, or a title-to-line gap unlike the deck's; advisory) (`--rules-only` runs only these). The reader groups the lines of one
+card or row (`group`, shown as « bloc N » to the model) and keeps each line's `bottom`. The model reads each slide (relevance to its purpose — a clue that supports its claim, a card header that fits its card, cards that follow one another —, accuracy against the source (a claim stronger than the source's is flagged and the passage cited), language, clarity (dangling references, unglossed terms, lines too thin to state a mechanism, a reflex question consistent with the slide's own title),
+internal consistency (inside a block, no line contradicts or makes redundant another: a proposal beside a note saying it already exists),
+repetition inside the slide, tone, naturalness — filler emphasis and rhetorical tics, `voice`) and then the whole deck (a verdict on every hand-over between consecutive slides — what slide N leaves to N+1 and whether N+1 takes it up, listed in the report under « Enchaînements entre slides »; value, flow, repetition across slides, rhythm and constructions repeated across slides, contradictions or a question on one slide that pre-empts another's, a verdict per criterion — seven, `voice` = « Naturel » —,
 ranked recommendations). Every finding quotes the text it is about, and a quote that is not on the slide is sent back for
 repair. The report (`review.md` + `review.json`, in French) has an overview, a verdict per criterion in words (never a
 score), recommendations, and per slide what works / what can be improved / what is wrong. Report only. `--no-api` means

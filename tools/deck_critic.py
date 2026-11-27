@@ -15,13 +15,14 @@ from pydantic import BaseModel, Field
 
 from agent._base import _call_with_retry
 from tools.deck_manifest import Manifest, load
-from tools.deck_view import SlideView, view_deck
+from tools.deck_view import Element, SlideView, view_deck
 
 _PROMPTS = Path(__file__).parent.parent / "agent" / "prompts" / "deck_critic"
 CRITERIA = ("value", "flow", "relevance", "language", "accuracy", "non_repetition", "voice")
 _LABEL = {"value": "Valeur", "flow": "Fil logique", "relevance": "Pertinence", "language": "Langue",
           "accuracy": "Exactitude", "non_repetition": "Non-répétition", "voice": "Naturel"}
 _RATING = {"good": "bon", "mixed": "mitigé", "weak": "faible"}
+_HOLDS = {"yes": "oui", "weak": "fragile", "no": "non"}
 
 
 # ── what the model returns ──────────────────────────────────────────────────
@@ -53,8 +54,16 @@ class Recommendation(BaseModel):
     why: str
 
 
+class Transition(BaseModel):
+    from_slide: int
+    hands_over: str          # what slide N leaves to slide N+1: a question, a term, a claim the next one takes up
+    holds: Literal["yes", "weak", "no"]
+    why: str = ""            # required when the hand-over is weak or missing
+
+
 class DeckReview(BaseModel):
     verdicts: list[Verdict]
+    transitions: list[Transition] = Field(default_factory=list)
     findings: list[Finding] = Field(default_factory=list)
     recommendations: list[Recommendation] = Field(default_factory=list)
     overall: str
@@ -108,7 +117,7 @@ def rule_findings(views: list[SlideView], source: str | None) -> list[Finding]:
                     if _norm(re.sub(r"[…]|\.\.\.", " ", q)) not in _norm(source) and not _pieces_in(q, source):
                         out.append(Finding(slide=v.n, criterion="accuracy", severity="problem", quote=q,
                                            why="Un passage entre « » ne figure pas mot pour mot dans le texte source."))
-    return out + voice_findings(views)
+    return out + voice_findings(views) + echo_findings(views) + layout_findings(views)
 
 
 # ── wording that reads as machine-written (advisory, no model) ─────────────
@@ -166,6 +175,77 @@ def voice_findings(views: list[SlideView], tells: list[tuple[re.Pattern, str, st
             out.append(Finding(slide=hits[0][0], criterion="voice", quote=hits[0][1],
                                why=f"Le même début de phrase ouvre du texte sur les slides {slides} : la répétition de tournure sonne mécanique.",
                                suggestion="Varier l'attaque des phrases."))
+    return out
+
+
+# ── how a slide is built (advisory, no model) ──────────────────────────────
+
+_ECHO_ELEMENTS = 3        # a key word in this many elements of one slide, a label and a heading among them, is an echo
+_LEAD_SHARE = 0.75        # a slide lacks its lead when this share of the deck's content slides carry one
+_LEAD_GAP = 40            # px: a text line this close under the title is its lead
+_GAP_DRIFT = 10           # px: a title-to-lead gap this far from the deck's median is uneven
+_STOP = set("""alors ainsi après assez aucun aucune aussi autre autres avant avec beaucoup cela celle celles celui ces cette
+chaque chez comme comment contre dans depuis donc dont encore entre est-ce être faire leur leurs lorsque mais même moins
+notre nous parce pendant peut plus plusieurs pour pourquoi puis quand quel quelle quelles quels quelque sans selon sera
+seront serait sont sous souvent sur tout toute toutes tous très votre vous""".split())
+
+
+def _stems(text: str) -> set[str]:
+    """First five letters of the words of 5+ letters that are not common words (a crude stem: gain, gains)."""
+    words = re.findall(r"[a-zà-ÿœ]{5,}", _norm(_own_words(text)))
+    return {w[:5] for w in words if w not in _STOP}
+
+
+def echo_findings(views: list[SlideView]) -> list[Finding]:
+    """A key word echoed by a label, a heading and a line of text on one slide (the lead, a pole and a card header all
+    saying « engagement »). A topic word in running text or in a title and its lines is the subject of the slide, not an echo."""
+    out: list[Finding] = []
+    for v in views:
+        seen: dict[str, list[Element]] = defaultdict(list)
+        for e in v.elements:
+            for st in _stems(e.text):
+                seen[st].append(e)
+        for st, els in seen.items():
+            roles = {e.role for e in els}
+            if len(els) >= _ECHO_ELEMENTS and len(roles) >= 3 and {"label", "heading"} <= roles:
+                word = next(w for w in re.findall(r"[a-zà-ÿœ]{5,}", _norm(els[0].text)) if w[:5] == st)
+                out.append(Finding(slide=v.n, criterion="non_repetition", quote=els[0].text,
+                                   why=f"Le mot « {word} » revient dans {len(els)} éléments de la même slide, titres compris : la répétition alourdit sans rien ajouter.",
+                                   suggestion="Le garder une fois, nommer autrement ce qui le répète."))
+    return out
+
+
+def _lead_gap(v: SlideView) -> tuple[Element, int | None] | None:
+    """The slide's title (the one a kicker sits right above) and the px gap under it to a text line, None if no line follows closely."""
+    for i, e in enumerate(v.elements):
+        if e.role != "title" or i == 0 or v.elements[i - 1].role not in ("label", "heading") or v.elements[i - 1].bottom < e.top - 140:
+            continue
+        nxt = v.elements[i + 1] if i + 1 < len(v.elements) else None
+        gap = nxt.top - e.bottom if nxt else None
+        return e, (gap if nxt and nxt.role == "text" and 0 <= gap <= _LEAD_GAP else None)
+    return None
+
+
+def layout_findings(views: list[SlideView]) -> list[Finding]:
+    """Slides of a deck are built alike: one that lacks the line under its title, or sets it apart differently, is flagged."""
+    found = [(v, r) for v in views if (r := _lead_gap(v))]
+    if len(found) < 4:
+        return []
+    leads = [(v, r[0], r[1]) for v, r in found if r[1] is not None]
+    out: list[Finding] = []
+    if len(leads) / len(found) >= _LEAD_SHARE:
+        for v, r in found:
+            if r[1] is None:
+                out.append(Finding(slide=v.n, criterion="flow", quote=r[0].text,
+                                   why=f"Les autres slides ({len(leads)} sur {len(found)}) portent une ligne de texte sous leur titre ; celle-ci enchaîne sans elle.",
+                                   suggestion="Ajouter une ligne d'accroche sous le titre, ou assumer l'écart."))
+        gaps = sorted(g for _, _, g in leads)
+        median = gaps[len(gaps) // 2]
+        for v, title, g in leads:
+            if abs(g - median) > _GAP_DRIFT:
+                out.append(Finding(slide=v.n, criterion="flow", quote=title.text,
+                                   why=f"L'écart entre le titre et la ligne qui le suit ({g} px) diffère de celui des autres slides ({median} px).",
+                                   suggestion="Aligner l'espacement sur les autres slides."))
     return out
 
 
@@ -234,7 +314,12 @@ def review_deck(views: list[SlideView], slide_reviews: dict[int, SlideReview], s
         r = DeckReview.model_validate(data)
         errors = _quote_errors(r.findings, texts, "deck")
         missing = [c for c in CRITERIA if c not in {x.criterion for x in r.verdicts}]
-        return errors + ([f"verdicts: missing {', '.join(missing)}"] if missing else [])
+        asked = [v.n for v in views[:-1]]
+        gaps = [n for n in asked if n not in {t.from_slide for t in r.transitions}]
+        unexplained = [t.from_slide for t in r.transitions if t.holds != "yes" and not t.why.strip()]
+        return (errors + ([f"verdicts: missing {', '.join(missing)}"] if missing else [])
+                + ([f"transitions: missing from_slide {', '.join(map(str, gaps))} — one per pair of consecutive slides"] if gaps else [])
+                + ([f"transitions: from_slide {', '.join(map(str, unexplained))} is weak or missing and needs a why"] if unexplained else []))
 
     data = _call_with_retry(message, DeckReview.model_json_schema(), validator, no_api=no_api, label="deck")
     return DeckReview.model_validate(data)
@@ -282,6 +367,10 @@ def to_markdown(rep: Report) -> str:
                 "| Critère | Note | Pourquoi |", "|---|---|---|"]
         by = {v.criterion: v for v in rep.deck.verdicts}
         out += [f"| {_LABEL[c]} | {_RATING[by[c].rating]} | {by[c].summary} |" for c in CRITERIA if c in by]
+        if rep.deck.transitions:
+            out += ["", "## Enchaînements entre slides", "", "| Slides | Ce qui passe de l'une à l'autre | Tient ? | Pourquoi |", "|---|---|---|---|"]
+            out += [f"| {t.from_slide} → {t.from_slide + 1} | {t.hands_over} | {_HOLDS[t.holds]} | {t.why or '—'} |"
+                    for t in sorted(rep.deck.transitions, key=lambda t: t.from_slide)]
         out += ["", "## Recommandations, par ordre d'utilité", ""]
         out += [f"{i}. **{r.action}** (slide{'s' if len(r.slides) > 1 else ''} {', '.join(map(str, r.slides)) or '—'}) — {r.why}"
                 for i, r in enumerate(rep.deck.recommendations, 1)]

@@ -9,6 +9,18 @@ from playwright.sync_api import sync_playwright
 _JS = """() => {
   const skip = '.slide-num, .progress-track, .progress-bar, .slide-watermark, .ss-wire, .swipe, .sing-foot, [class*="brand"], svg, script, style, head';
   const blocks = [];
+  const groups = new Map();
+  // the repeated container a block sits in (a card, a row, an option): the nearest ancestor with a sibling of the same tag and first class (`card step s1`, `card step s2`)
+  const groupOf = (el) => {
+    let found = null;
+    for (let p = el.parentElement; p && p !== document.body && p.parentElement; p = p.parentElement) {
+      const cls = String(p.className).split(' ')[0];
+      if (cls && [...p.parentElement.children].some(c => c !== p && c.tagName === p.tagName && String(c.className).split(' ')[0] === cls)) found = p;   // the outermost wins: a card, not its pro/con rows
+    }
+    if (!found) return -1;
+    if (!groups.has(found)) groups.set(found, groups.size);
+    return groups.get(found);
+  };
   const walk = (el) => {
     if (el.matches && el.matches(skip)) return;
     const kids = [...el.children].filter(c => !(c.matches && c.matches(skip)));
@@ -19,7 +31,7 @@ _JS = """() => {
       if (r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none' && parseFloat(s.opacity) > 0.05) {
         blocks.push({tag: el.tagName.toLowerCase(), cls: (el.className && el.className.baseVal === undefined) ? el.className : '',
           text: el.innerText.replace(/\\s+/g, ' ').trim(), size: Math.round(parseFloat(s.fontSize)), weight: parseInt(s.fontWeight) || 400,
-          top: Math.round(r.top), left: Math.round(r.left), italic: s.fontStyle === 'italic', upper: s.textTransform === 'uppercase'});
+          top: Math.round(r.top), bottom: Math.round(r.bottom), left: Math.round(r.left), group: groupOf(el), italic: s.fontStyle === 'italic', upper: s.textTransform === 'uppercase'});
       }
       return;
     }
@@ -40,7 +52,7 @@ _JS = """() => {
         if (r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none' && parseFloat(s.opacity) > 0.05)
           blocks.push({tag: el.tagName.toLowerCase(), cls: (el.className && el.className.baseVal === undefined) ? el.className : '',
             text, size: Math.round(parseFloat(s.fontSize)), weight: parseInt(s.fontWeight) || 400,
-            top: Math.round(r.top), left: Math.round(r.left), italic: s.fontStyle === 'italic', upper: s.textTransform === 'uppercase'});
+            top: Math.round(r.top), bottom: Math.round(r.bottom), left: Math.round(r.left), group: groupOf(el), italic: s.fontStyle === 'italic', upper: s.textTransform === 'uppercase'});
       }
       rest.filter(c => !(c.matches && c.matches(skip))).forEach(walk);
       return;
@@ -59,6 +71,8 @@ class Element:
     size: int
     weight: int
     top: int
+    bottom: int = 0
+    group: int = -1     # elements sharing a number sit in the same repeated container (a card, a row); -1 = none
 
 
 @dataclass
@@ -70,7 +84,8 @@ class SlideView:
     notes: list[str]
 
     def text(self) -> str:
-        return "\n".join(f"[{e.role}] {e.text}" for e in self.elements)
+        # elements of one card or row carry its number, so a reader sees which clue goes with which claim
+        return "\n".join(f"[{e.role}{' · bloc ' + str(e.group + 1) if e.group >= 0 else ''}] {e.text}" for e in self.elements)
 
 
 def _role(b: dict, largest: int, body: int) -> str:
@@ -97,7 +112,7 @@ def view_slide(page, n: int, path: Path, purpose: str = "", notes: list[str] | N
     body = sizes[len(sizes) // 2]                       # the median is the running text
     largest = max(sizes)
     blocks.sort(key=lambda b: (b["top"] // 12, b["left"]))
-    elements = [Element(_role(b, largest, body), b["text"], b["size"], b["weight"], b["top"]) for b in blocks]
+    elements = [Element(_role(b, largest, body), b["text"], b["size"], b["weight"], b["top"], b["bottom"], b["group"]) for b in blocks]
     return SlideView(n, Path(path).name, purpose, elements, notes or [])
 
 

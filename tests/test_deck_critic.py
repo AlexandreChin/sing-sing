@@ -12,7 +12,7 @@ from renderer.instagram_carousel import cadrage as renderer
 from tests._carousel_steps_fixtures import full
 from tools import deck_critic as critic
 from tools import deck_manifest as mf
-from tools.deck_view import view_deck
+from tools.deck_view import Element, SlideView, view_deck
 
 DECK = json.loads(Path("tests/fixtures/cadrage_v2_deck.json").read_text(encoding="utf-8"))
 ARTICLE = Path("samples/articles/imf_requilibrer_ia/article.txt").read_text(encoding="utf-8")
@@ -108,8 +108,8 @@ def test_a_repeated_text_a_placeholder_and_a_false_quote_are_found(views):
 # ── the model passes, the call faked ────────────────────────────────────────
 
 class Fake:
-    def __init__(self, bad_quote_once=False):
-        self.labels, self.bad = [], bad_quote_once
+    def __init__(self, bad_quote_once=False, bare_deck=False):
+        self.labels, self.bad, self.bare_deck = [], bad_quote_once, bare_deck
 
     def __call__(self, message, schema, validator, no_api=False, label="", system=None):
         self.labels.append(label)
@@ -119,6 +119,10 @@ class Fake:
                                   "why": "Le fil se rompt.", "suggestion": "Ajouter une transition."}],
                     "recommendations": [{"action": "Revoir la slide 3", "slides": [3], "why": "fil"}],
                     "overall": "Un carrousel qui tient."}
+            if self.bare_deck:      # the model forgets the transitions and skips the reason of a weak one: the validator says so
+                self.deck_errors = validator({**data, "transitions": [{"from_slide": 1, "hands_over": "x", "holds": "weak"}]})
+            data["transitions"] = [{"from_slide": n, "hands_over": f"ce que {n} laisse à {n + 1}", "holds": "yes" if n != 3 else "weak",
+                                    "why": "" if n != 3 else "La slide 4 change de sujet sans le dire."} for n in range(1, 9)]
         else:
             n = int(label.split()[1])
             quote = "Texte introuvable" if self.bad and n == 3 and not self.seen_bad else "Un lien rompu"
@@ -133,6 +137,7 @@ class Fake:
 
     seen_bad = False
     errors: list = []
+    deck_errors: list = []
 
 
 def test_a_review_runs_one_call_per_slide_and_one_for_the_deck(deck_dir, monkeypatch):
@@ -153,7 +158,7 @@ def test_a_finding_whose_quote_is_not_on_the_slide_is_sent_back(deck_dir, monkey
 def test_the_report_has_its_parts_in_french(deck_dir, monkeypatch):
     monkeypatch.setattr(critic, "_call_with_retry", Fake())
     md = critic.to_markdown(critic.review(deck_dir))
-    for part in ("## En bref", "## Verdict par critère", "## Recommandations", "## Fil et vue d'ensemble",
+    for part in ("## En bref", "## Verdict par critère", "## Enchaînements entre slides", "| 3 → 4 |", "| fragile |", "## Recommandations", "## Fil et vue d'ensemble",
                  "## Slide par slide", "**Ce qui fonctionne**", "**Ce qui peut être amélioré**", "Rien à signaler"):
         assert part in md, part
 
@@ -252,3 +257,85 @@ def test_a_title_keeps_its_own_words_when_a_block_follows_it_in_the_same_span(tm
         browser.close()
     assert any(t.startswith("Mesurer la répartition Publier") for t in texts), texts
     assert "répartition" not in texts
+
+
+# ── how a slide is built: cards, echoes, the line under the title ───────────
+
+def test_the_view_groups_the_lines_of_a_card_so_a_clue_stays_with_its_claim(views):
+    logique = [e for e in views[2].elements if e.group >= 0]
+    assert [len({e.group for e in logique if e.group == g}) for g in sorted({e.group for e in logique})] == [1, 1, 1]
+    assert [sum(1 for e in logique if e.group == g) for g in sorted({e.group for e in logique})] == [3, 3, 3]   # tag, claim, clue
+    boussole = [e for e in views[7].elements if e.group >= 0]
+    assert len({e.group for e in boussole}) == 2 and all(e.group in (0, 1) for e in boussole)                  # a card, not its pro and con rows
+    assert all(e.bottom > e.top for e in views[2].elements)
+    assert "bloc 1" in views[2].text() and "bloc" not in views[0].text()
+
+
+def _slide(n, *lines):
+    """lines: (role, text, top, bottom)"""
+    return SlideView(n, f"{n:02d}.html", "", [Element(r, t, 30, 400, top, bottom) for r, t, top, bottom in lines], [])
+
+
+def test_a_word_echoed_by_a_label_a_heading_and_a_line_is_flagged_but_a_topic_word_in_running_text_is_not():
+    echo = _slide(8, ("title", "Le partage doit-il être obligatoire ?", 200, 300),
+                  ("text", "Des engagements volontaires, ou des règles imposées.", 320, 360),
+                  ("label", "ENGAGEMENTS VOLONTAIRES", 600, 630), ("heading", "L'engagement ?", 700, 740))
+    flagged = critic.echo_findings([echo])
+    assert [f.why.split("«")[1].split("»")[0].strip() for f in flagged] == ["engagements"] and flagged[0].slide == 8
+    topic = _slide(6, ("title", "Les limites de la solution", 200, 300), ("text", "Le salaire dépend du rapport de force.", 400, 440),
+                   ("text", "Une baisse des prix ne change pas le salaire.", 500, 540), ("text", "Comparer le salaire à la productivité.", 600, 640))
+    assert critic.echo_findings([topic]) == []
+
+
+def _content(n, lead_gap=20, lead=True):
+    lines = [("heading", "UN SUJET", 195, 236), ("title", f"Titre {n}", 270, 340)]
+    if lead:
+        lines.append(("text", f"Une ligne sous le titre {n}.", 340 + lead_gap, 380 + lead_gap))
+    lines.append(("text", "Le corps de la slide, plus bas.", 560, 600))
+    return _slide(n, *lines)
+
+
+def test_a_slide_without_the_line_under_its_title_is_flagged_when_the_others_have_one():
+    deck = [_content(n) for n in range(2, 8)] + [_content(8, lead=False)]
+    found = critic.layout_findings(deck)
+    assert [(f.slide, f.criterion) for f in found] == [(8, "flow")] and "6 sur 7" in found[0].why
+    assert critic.layout_findings([_content(n) for n in range(2, 8)]) == []
+    assert critic.layout_findings([_content(2), _content(3), _content(4, lead=False)]) == []        # too few slides to compare
+
+
+def test_a_title_to_line_gap_unlike_the_others_is_flagged():
+    deck = [_content(n) for n in range(2, 8)] + [_content(8, lead_gap=38)]
+    found = critic.layout_findings(deck)
+    assert [f.slide for f in found] == [8] and "38 px" in found[0].why and "20 px" in found[0].why
+
+
+def test_the_fixture_deck_builds_every_slide_alike_and_echoes_nothing(views):
+    assert critic.layout_findings(views) == [] and critic.echo_findings(views) == []
+
+
+def test_the_prompts_ask_for_what_the_rules_cannot_see():
+    slide = (Path("agent/prompts/deck_critic/slide.md")).read_text(encoding="utf-8")
+    deck = (Path("agent/prompts/deck_critic/deck.md")).read_text(encoding="utf-8")
+    for needle in ("bloc N", "ligne de repère", "en-tête de carte", "références pendantes", "mécanisme", "« lesquels »", "plus forte que celle du média"):
+        assert needle in slide, needle
+    assert "Cohérence interne" in slide and "existe déjà" in slide and "pour chaque bloc" in slide
+    assert "contradiction ou une tension entre deux slides" in deck and "devance ou répète" in deck
+
+
+def test_the_original_imf_mock_is_flagged_for_what_was_fixed_in_it():
+    mock = Path("samples/articles/imf_requilibrer_ia/article/cadrage_logique_v2_mock")
+    found = critic.rule_findings(critic.clean(view_deck(mf.load(mock))), None)
+    words = {f.why.split("«")[1].split("»")[0].strip() for f in found if f.slide == 8 and "revient dans" in f.why}
+    assert {"engagements", "règles"} <= words                                  # lead, pole and card header said the same words
+    assert any(f.slide == 4 and f.criterion == "flow" and "sans elle" in f.why for f in found)   # no line under the slide-4 title
+
+
+def test_the_deck_pass_must_judge_every_hand_over_between_consecutive_slides(deck_dir, monkeypatch):
+    fake = Fake(bare_deck=True)
+    monkeypatch.setattr(critic, "_call_with_retry", fake)
+    rep = critic.review(deck_dir)
+    assert any("missing from_slide 2, 3, 4, 5, 6, 7, 8" in e for e in fake.deck_errors)      # one per pair: 8 for 9 slides, only 1 given
+    assert any("from_slide 1 is weak or missing and needs a why" in e for e in fake.deck_errors)
+    assert len(rep.deck.transitions) == 8
+    deck_prompt = Path("agent/prompts/deck_critic/deck.md").read_text(encoding="utf-8")
+    assert "CHAQUE paire de slides consécutives" in deck_prompt and "obligatoire pour `weak` et `no`" in deck_prompt

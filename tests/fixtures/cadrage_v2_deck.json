@@ -1,9 +1,9 @@
 {
  "caption": "Et si la vraie question n'était pas comment partager les gains de l'IA, mais pourquoi ? Dans « Rééquilibrer l'intelligence artificielle », Daron Acemoglu et Simon Johnson défendent que l'IA doit compléter les travailleurs, non les remplacer : sans orientation, rien ne garantit que les gains profitent aux travailleurs. Ce carrousel suit leur raisonnement, le teste sur l'exemple de la caisse automatique, puis sort de l'article : orienter l'IA garantit-il de meilleurs salaires ? Où va le gain, dans les prix, les salaires ou les marges ? Trois leviers en aval sont proposés, puis une question qui revient à la prémisse : partager est-il un devoir de justice, ou le marché rémunère-t-il déjà juste ? On sélectionne, on éclaire, vous jugez. Enregistrez pour relire, partagez pour en discuter. #IA #Travail #Économie #Partage",
  "axe": {
-  "title": "Engagements volontaires ou règles contraignantes",
+  "title": "Engagements volontaires ou obligations légales",
   "variable": "le degré de contrainte du partage des gains",
-  "position1": "des règles contraignantes",
+  "position1": "des obligations légales",
   "position2": "des engagements volontaires",
   "thesis": "Rien ne garantit le partage des gains de l'IA : il faut orienter l'IA et l'impôt.",
   "premise": "Les gains de l'IA doivent être partagés."
@@ -155,35 +155,35 @@
     "detail": "Intéressement : une prime liée aux gains de l'entreprise. Pèse sur les marges."
    },
    {
-    "title": "Mesurer la **répartition**",
-    "detail": "Publier chaque année la part des salaires. Suppose de s'accorder sur la mesure.",
+    "title": "Mesurer **par branche**",
+    "detail": "Publier la part des salaires par branche. Suppose des données fines.",
     "note": {
      "kind": "source",
-     "text": "Piste : l'**OIT**, l'**OCDE** publient cette part."
+     "text": "Par pays, l'**OIT** et l'**OCDE** la publient déjà."
     }
    }
   ],
   "reflex": {
-   "lens": "Qui agit",
-   "question": "Qui peut déclencher chacun de ces leviers ?",
-   "here": "Leviers 1 et 2 : entreprises, salariés ; 3 : un institut public."
+   "lens": "Équilibre",
+   "question": "Ces leviers suffisent-ils sans obligation ?",
+   "here": "Tous trois reposent sur l'accord des parties : rien n'y oblige."
   }
  },
  "boussole": {
   "title": "Le partage des gains doit-il être **obligatoire** ?",
   "lead": "Laisser les entreprises s'y mettre, ou l'**imposer** par la loi.",
   "pole1": "Engagements volontaires",
-  "pole2": "Règles contraignantes",
+  "pole2": "Obligations légales",
   "options": [
    {
     "question": "**Chacun** choisit",
-    "pro": "Chaque entreprise choisit des gestes adaptés à son **métier**.",
-    "con": "Celles qui refusent ne risquent rien : l'effort reste **inégal**."
+    "pro": "Ne décourage pas l'**investissement** dans la technologie.",
+    "con": "Celle qui partage est **désavantagée** face à celle qui refuse."
    },
    {
-    "question": "Nul n'y **échappe**",
-    "pro": "Même les plus puissants y sont soumis, **sans exception**.",
-    "con": "Les firmes mobiles peuvent déplacer leurs profits **ailleurs**."
+    "question": "Un cadre **commun**",
+    "pro": "Le partage ne dépend plus du **bon vouloir** de chaque entreprise.",
+    "con": "Les entreprises **mobiles** peuvent quitter le pays qui l'impose."
    }
   ],
   "premise": {
