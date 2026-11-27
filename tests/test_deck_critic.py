@@ -80,7 +80,7 @@ def test_the_view_reads_the_slide_in_order_without_the_chrome(views):
 
 def test_the_view_tells_a_title_from_small_print(views):
     roles = {e.text: e.role for e in views[2].elements}
-    assert roles["Du gain au partage"] == "title"
+    assert roles["Un lien rompu"] == "title"
     assert any(r in ("label", "small-print") for r in roles.values())
 
 
@@ -115,13 +115,13 @@ class Fake:
         self.labels.append(label)
         if label == "deck":
             data = {"verdicts": [{"criterion": c, "rating": "mixed", "summary": f"{c} ok"} for c in critic.CRITERIA],
-                    "findings": [{"slide": 3, "criterion": "flow", "severity": "problem", "quote": "Du gain au partage",
+                    "findings": [{"slide": 3, "criterion": "flow", "severity": "problem", "quote": "Un lien rompu",
                                   "why": "Le fil se rompt.", "suggestion": "Ajouter une transition."}],
                     "recommendations": [{"action": "Revoir la slide 3", "slides": [3], "why": "fil"}],
                     "overall": "Un carrousel qui tient."}
         else:
             n = int(label.split()[1])
-            quote = "Texte introuvable" if self.bad and n == 3 and not self.seen_bad else "Du gain au partage"
+            quote = "Texte introuvable" if self.bad and n == 3 and not self.seen_bad else "Un lien rompu"
             if quote == "Texte introuvable":
                 self.seen_bad = True
                 self.errors = validator({"works": [], "findings": [{"criterion": "language", "severity": "problem",
@@ -178,3 +178,77 @@ def test_a_deck_mixed_from_two_folders_is_reviewed_in_the_manifest_order(deck_di
     assert [s["file"] for s in rep.slides] == ["01_hook.html", "04_pieges.html", "08_boussole.html"]
     assert rep.slides[0]["purpose"] == "Accrocher." and rep.slides[0]["inferred"] is False
     assert rep.slides[1]["inferred"] is True
+
+
+# ── wording that reads as machine-written ───────────────────────────────────
+
+def _with_text(views, edits):
+    import copy
+    v = copy.deepcopy(views)
+    for (slide, i), text in edits.items():
+        v[slide].elements[i].text = text
+        v[slide].elements[i].role = "text"
+    return v
+
+
+def test_the_lexicon_loads_and_a_malformed_entry_is_refused(tmp_path):
+    assert len(critic.load_tells()) >= 10
+    bad = tmp_path / "tells.yml"
+    bad.write_text("phrases:\n  - pattern: 'x'\n", encoding="utf-8")
+    with pytest.raises(ValueError):
+        critic.load_tells(bad)
+
+
+def test_a_stock_phrase_and_an_antithesis_are_quoted_with_a_rewrite(views):
+    v = _with_text(views, {(1, 1): "Il est important de noter que les gains se concentrent.",
+                           (2, 1): "Ce n'est pas un détail, c'est le cœur du sujet."})
+    found = [f for f in critic.voice_findings(v) if f.criterion == "voice"]
+    quotes = " | ".join(f.quote.lower() for f in found)
+    assert "il est important de noter" in quotes and "ce n'est pas un détail" in quotes
+    assert all(f.severity == "improvement" and f.why and f.slide for f in found)
+
+
+def test_wording_inside_guillemets_is_the_sources_and_is_not_judged(views):
+    v = _with_text(views, {(1, 1): "L'auteur écrit : « Il est important de noter que dans un monde où tout change »."})
+    assert critic.voice_findings(v) == []
+
+
+def test_too_many_dashes_and_a_repeated_opening_are_found(views):
+    sentence = "Les gains de productivité ne se partagent pas seuls dans cette économie"
+    v = _with_text(views, {(1, 1): "a — b — c — d — e", (2, 1): sentence + " un", (3, 1): sentence + " deux", (4, 1): sentence + " trois"})
+    why = " ".join(f.why for f in critic.voice_findings(v))
+    assert "tirets cadratins" in why and "même début de phrase" in why
+
+
+def test_a_real_list_is_not_a_reflex_but_five_of_them_are(views):
+    one = _with_text(views, {(1, 1): "Locataires, étudiants et familles sont touchés."})
+    assert critic.voice_findings(one) == []
+    five = _with_text(views, {(i, 1): "Locataires, étudiants et familles sont touchés." for i in range(1, 6)})
+    assert sum("Locataires" in f.quote and "Énumération" in f.why for f in critic.voice_findings(five)) == 5
+
+
+def test_voice_is_a_criterion_of_the_report_and_its_checks_run_without_a_model(deck_dir, monkeypatch):
+    assert "voice" in critic.CRITERIA and critic._LABEL["voice"] == "Naturel"
+
+    def boom(*a, **k):
+        raise AssertionError("no model call expected")
+    monkeypatch.setattr(critic, "_call_with_retry", boom)
+    assert critic.review(deck_dir, rules_only=True).rules == []
+
+
+# ── the slide view keeps a block's own text beside block children ───────────
+
+def test_a_title_keeps_its_own_words_when_a_block_follows_it_in_the_same_span(tmp_path):
+    from playwright.sync_api import sync_playwright
+    from tools.deck_view import view_slide
+    page_html = tmp_path / "s.html"
+    page_html.write_text(
+        "<html><body style='font-size:24px'><p>Ils agissent sur la répartition des gains.</p>"
+        "<span class='t'>Mesurer la <strong>répartition</strong><small style='display:block'>Publier chaque année la part des salaires.</small>"
+        "<div class='look'><span>Existe déjà : l'OIT publie cette part.</span></div></span></body></html>", encoding="utf-8")
+    with sync_playwright() as p:
+        browser = p.chromium.launch()
+        texts = [e.text for e in view_slide(browser.new_page(viewport={"width": 1080, "height": 1350}), 1, page_html).elements]
+        browser.close()
+    assert any(t.startswith("Mesurer la répartition Publier") for t in texts), texts
+    assert "répartition" not in texts

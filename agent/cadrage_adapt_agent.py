@@ -87,6 +87,7 @@ class LogiqueOption(BaseModel):
 
 class MomentOption(BaseModel):
     title: str
+    lead: str
     quote: str     # verbatim from the source, `**x**` on the key words
     reading: str
     lens: str
@@ -266,15 +267,15 @@ _CAPS: dict[tuple[str, str], int] = {
     ("axe", "thesis"): 100, ("axe", "premise"): 70,
     ("resume", "title"): 30, ("resume", "lead"): 88,
     ("logique", "title"): 20, ("logique", "lead"): 56,
-    ("moment", "title"): 32, ("moment", "quote"): 190, ("moment", "reading"): 115,
+    ("moment", "title"): 32, ("moment", "lead"): 76, ("moment", "quote"): 190, ("moment", "reading"): 115,
     ("solution", "title"): 30, ("solution", "lead"): 72,
     ("limites", "title"): 28, ("limites", "lead"): 62,
     ("leviers", "title"): 22, ("leviers", "lead"): 68,
     ("boussole", "title"): 50, ("boussole", "lead"): 68, ("boussole", "pole1"): 24, ("boussole", "pole2"): 24,
     ("boussole", "question1"): 18, ("boussole", "question2"): 18,
-    ("boussole", "pro1"): 46, ("boussole", "con1"): 40, ("boussole", "pro2"): 46, ("boussole", "con2"): 40,
-    ("boussole", "premise_title"): 28, ("boussole", "premise_text"): 170, ("boussole", "premise_reading"): 84, ("boussole", "premise_label"): 38,
-    ("hook", "title"): 84, ("hook", "signature"): 34, ("hook", "article_title"): 44, ("hook", "article_ref"): 42,
+    ("boussole", "pro1"): 62, ("boussole", "con1"): 62, ("boussole", "pro2"): 62, ("boussole", "con2"): 62,
+    ("boussole", "premise_title"): 28, ("boussole", "premise_text"): 170, ("boussole", "premise_reading"): 100, ("boussole", "premise_label"): 38,
+    ("hook", "title"): 84, ("hook", "signature"): 52, ("hook", "article_title"): 44, ("hook", "article_ref"): 42,
     ("hook", "tagline"): 54,
 }
 for _step in ("resume", "logique", "solution", "limites", "leviers"):
@@ -288,7 +289,7 @@ _CAPS[("resume", "here")] = _CAPS[("solution", "here")] = 76
 # « a | b | c » fields: (step, field without its digit) → one cap per part
 _PART_CAPS: dict[tuple[str, str], tuple[int, ...]] = {
     ("resume", "row"): (18, 106), ("solution", "row"): (22, 78),
-    ("logique", "card"): (18, 80, 66), ("limites", "card"): (58, 66, 115),
+    ("logique", "card"): (18, 80, 74), ("limites", "card"): (58, 66, 115),
     ("leviers", "lever"): (28, 80), ("leviers", "lever_note"): (6, 50),
 }
 _PART_NAMES = {("resume", "row"): ("label", "text"), ("solution", "row"): ("label", "text"),
@@ -313,7 +314,7 @@ _CONTENT = ("resume", "logique", "moment", "solution", "limites", "leviers")    
 _REQUIRED = {"axe": ("title", "variable", "position1", "position2", "thesis"),
              "resume": ("title", "lead", "row1", "row2", "row3", "row4"),
              "logique": ("title", "lead", "card1", "card2", "card3"),
-             "moment": ("title", "quote", "reading"),
+             "moment": ("title", "lead", "quote", "reading"),
              "solution": ("title", "lead", "row1", "row2", "row3", "row4"),
              "limites": ("title", "lead", "card1", "card2"),
              "leviers": ("title", "lead", "lever1", "lever2", "lever3"),
@@ -477,8 +478,9 @@ def field_errors(step: str, fields: dict[str, Any], fragments: dict[str, dict],
             hard.append(f"{step}.lens must be one of {', '.join(sorted(_LENSES))}")
         if str(fields.get("question", "")).strip() and not fields["question"].strip().endswith("?"):
             hard.append(f"{step}.question must end with « ? »")
-        if str(fields.get("here", "")).strip().lower().startswith("ici"):
-            hard.append(f"{step}.here must not start with « Ici : » — the slide prints it")
+        here = str(fields.get("here", "")).strip()
+        if here and not here[0].isupper():
+            hard.append(f"{step}.here must start with a capital letter — it is a sentence of its own, the slide prints no prefix")
     if step == "moment" and article and fields.get("quote") and not _in_source(fields["quote"], article):
         hard.append("moment.quote is not in the source word for word")
     if step == "hook":
@@ -560,7 +562,7 @@ def to_fragment(step: Step, option: Option) -> dict:
                 cards.append({"tag": tag, "claim": claim, "clue": clue})
         return {"logique": head | {"cards": cards, "reflex": _reflex_of(f)}}
     if step.name == "moment":
-        return {"moment": {"title": f.get("title", ""), "quote": f.get("quote", ""), "reading": f.get("reading", ""),
+        return {"moment": {"title": f.get("title", ""), "lead": f.get("lead", ""), "quote": f.get("quote", ""), "reading": f.get("reading", ""),
                            "reflex": _reflex_of(f)}}
     if step.name == "solution":
         return {"solution": head | {"rows": _rows(f, ("row1", "row2", "row3", "row4", "row5")), "reflex": _reflex_of(f)}}

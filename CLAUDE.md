@@ -16,8 +16,8 @@ uv sync
 # Full pipeline: analyze → adapt → extract → render
 python main.py produce <article.txt> [--format instagram_carousel_optimized] [--no-api] [--render] [--instructions-file <path>] [--stop-after <step>] [--guided]
 
-# The other carousel archetype, CADRAGE & LOGIQUE (7 slides, for opinion pieces) — same loop,
-# steps: constat these angle_mort depassement boussole hook (then `writing`, no pause)
+# The other carousel archetype, CADRAGE & LOGIQUE (9 slides, for opinion pieces) — same loop,
+# steps: axe resume logique moment solution limites leviers boussole hook (then `writing`, no pause)
 python main.py produce <video.txt> --format cadrage_logique --guided [--no-api] [--render] [--medium …] [--title …] [--source …]
 
 # The TEMPS LONG archetype (7 slides, for a position that the perspective of time helps analyse; steps: axe position tournants episodes lecture pieges hook, then `writing`, no pause)
@@ -95,7 +95,7 @@ renderer/
   instagram_carousel/              the carousel renderer + shared helpers:
     _shared.py                     _env / _weighted_quality / _LOGO_DATA_URL / TYPE_FR (shared)
     optimized.py                   10-slide optimized deck
-    cadrage.py                     the CADRAGE & LOGIQUE renderer (templates/article_carousel_cadrage_v1/ for slides 2–6; slides 1 and 7 are the optimized hook and CTA)
+    cadrage.py                     the CADRAGE & LOGIQUE renderer (templates/article_carousel_cadrage_v2/ for slides 1–8, the optimized CTA as slide 9; v1/ for older 7-slide decks)
     temps_long.py                  the TEMPS LONG renderer (templates/article_carousel_temps_long_v1/ for slides 2–6; slides 1 and 7 are the optimized hook and CTA)
     anatomie_chiffre.py            the ANATOMIE D'UN CHIFFRE renderer (templates/article_carousel_anatomie_chiffre_v1/ for slides 2–5, reusing the cadrage `_argument.css` and notes macro; slides 1 and 6 are the optimized hook and CTA)
     trois_regards.py               the TROIS REGARDS renderer (slide 2 is the temps_long `02_position.html`; templates/article_carousel_trois_regards_v1/ for slides 3–6 (the three « Le prisme … » slides, the tensions grid); slides 1 and 7 are the optimized hook and CTA)
@@ -151,9 +151,11 @@ Fields no slide shows (watch_out, strengths, distill_points, payoff, interest, t
 mixed from several. A deck folder gets a default manifest; `deck.md` (`# Deck: …`, `source: <article.txt>`, `language: fr`,
 then `## 1. path/to/slide.html` each with an optional `purpose:` line and free notes) lets you order slides, pull them from
 other decks and state each slide's job (otherwise the model infers it and the report says so). Checks without a model:
-empty slide, leftover placeholder, a text repeated verbatim, a long « » passage absent from the source (`--rules-only`
-runs only these). The model reads each slide (relevance to its purpose, accuracy against the source, language, clarity,
-repetition inside the slide, tone) and then the whole deck (value, flow, repetition across slides, a verdict per criterion,
+empty slide, leftover placeholder, a text repeated verbatim, a long « » passage absent from the source, and wording that reads as machine-written (`voice_findings`: a phrase or
+structure from `agent/prompts/deck_critic/ai_tells.yml` — edit that file to add the ones you rewrite by hand —, too many
+dashes on a slide, a reflex « A, B et C », the same sentence opening on three slides; « » passages are not judged, advisory
+only) (`--rules-only` runs only these). The model reads each slide (relevance to its purpose, accuracy against the source, language, clarity,
+repetition inside the slide, tone, naturalness — filler emphasis and rhetorical tics, `voice`) and then the whole deck (value, flow, repetition across slides, rhythm and constructions repeated across slides, a verdict per criterion — seven, `voice` = « Naturel » —,
 ranked recommendations). Every finding quotes the text it is about, and a quote that is not on the slide is sent back for
 repair. The report (`review.md` + `review.json`, in French) has an overview, a verdict per criterion in words (never a
 score), recommendations, and per slide what works / what can be improved / what is wrong. Report only. `--no-api` means
@@ -182,33 +184,47 @@ samples/<medium>/<stem>/     (medium = articles | podcasts | videos)
 **Formats:** registered in `extractors/registry.py`, all fed by the same `analyze`. The carousel has its own `adapt()` copy; the newsletter has its own prose adapt.
 - `instagram_carousel_optimized` (default) — 9-slide "lens to read with" deck on the `article_carousel_optimized_v0` templates: Hook (source pill, title, promise) → En bref (lede + the 3 numbered `essentiel` claims; the prose `essentiel_summary` is the fallback) → À savoir, à se demander (`reperes_facts`: 2–3 labelled facts chosen from the analysis's context, then the réflexes) → 3 moments (one réflexe each, its question repeated word for word) → Le socle de l'argument (thesis, présupposés, objection) → Prise de recul (enjeu de fond, « La question », and under it `cta.where_to_look`: 2–3 sources to find answers; the `go_further` items that carry a URL are appended to the post caption by `caption_with_sources()`) → CTA. The bird and the wire: the Sing Sing bird leaves the wordmark and perches on each slide's key element (marked `data-perch` in the template, fixed per slide type: the idées-clés card, the réflexes card, each moment's question, the targeted pillar, the enjeu card); `renderer/shoot.py` measures every perch and draws one gold wire through the whole deck (`wire_paths()`), level along each perch and continuous at every slide edge, so a swipe reads it unbroken. A slide without a perch is crossed along its foot. Before the perches are measured, `shoot.py` fits each slide's foot (`_FIT`): the stage marked `data-fit` is pinned at its title, and the room left above the page number (less 40 px) is shared between the blocks marked `data-gap`, +60 px each at most — spacing only, type sizes never change; question and answer get no extra gap between them. Visual layer: each réflexe wears its lens icon (`CANONICAL_LENSES[…]["icon_svg"]`) on slide 3 and on its moment; a moment may draw one sourced count as people or things (`reading_beats[].pictogram`, max one per deck, never a relative risk); slide 7 draws the présupposés as pillars under the thesis, and the bird perches on the pillar `steel_man.targets` names. On slides 1 and 9 the bird sits at home, beside the wordmark top right (the original logo), and those slides carry no wire: it runs from the first perch to the last, starting and ending at the text column's edge. The renderer builds the slide list conditionally (numbering adapts); reading beats are a candidate pool (`selected`), and the réflexe lenses are derived from the selected beats. The axis: slide 8 (`root_issue` + « La question ») is written first and the deck leads to it — each selected beat carries an `axis_link` (not rendered), and an editorial flag (advisory, not a hard check) marks the hook, an `essentiel` bullet or the slide-7 thesis that shares no key word with slide 8. Quotes from a non-French source show in French (`quote`), with the passage as written in `quote_original`, which the verbatim checks match.
   Clues: each moment's `answer` and each `cta.where_to_look` should name where to check (an institution, a document, a figure, a person quoted); `_clue_errors()` flags one that does not — an editorial flag (advisory), not a hard check.
-- `cadrage_logique` — the CADRAGE & LOGIQUE archetype (`docs/carousels_archetypes.md`): 7 slides that follow an opinion
-  piece, an essay or an expert interview, in the optimized deck's visual language — Hook (identical to the optimized one,
-  photo included; pill = medium · source · date, no length; the title is the speaker's central claim in « », the promise
-  « Décryptage d'une prise de position sur … ») → Le constat (the speaker's figures or short facts in monospace + what they establish) →
-  La thèse (thesis, solution, one remark/source line under it) → L'angle mort (what the solution risks, from outside the
-  speaker's frame: a catchy title, a first card — the regularity: claim, detail, remarks and sources — and a second
-  card on a *different* blind spot, never a restatement or a description of a process: `second_claim`, `second_detail`, `second_note1`/`second_note2`) → Le dépassement (a lead line, three
-  levers that attenuate the risk — « atténuer », never « sans » — and cost something; at least one acts on the *how* of the decision: criteria, advice, passerelles; the first lever may carry one remark/source line, `lever1_note`, shown under it) → La boussole (the arbitrage: a
-  gauge with a pointer, two questions side by side — two positions of one variable, e.g. when to select, never two values — each with a pour ✓ and a contre ✕) → CTA (identical to the optimized
-  one). Seven guided steps (`agent/cadrage_adapt_agent.py`, prompts in `agent/prompts/cadrage_steps/`): `axe` first — the arbitrage
-  the deck leads to (a variable, two positions, the speaker's thesis), never rendered, fixed context for every later step, which an
-  advisory flag checks slide by slide — then in slide order `constat`, `these`, `angle_mort`, `depassement`, `boussole`, `hook`; `writing` (the caption) follows without a pause.
-  Slides 2–3 stay in the speaker's frame (figures and facts as he gives them); slides 4–6 leave it and rest on the model's general
-  knowledge — sources there are organisations and series to consult, named, never a URL or a figure, and unverified.
-  An option's fields are flat strings so `--edit ID.field=TEXT` and `fix` reach them: a figure is `valeur | libellé |
-  comparaison` (value ≤9 characters) (`fig1`…`fig4`), a note `source | texte` or `remarque | texte` (`note1`…`note3`, shown with a lens or a
-  bookmark icon), a lever `titre | détail` (`lever1`…`lever3`). Same semantics as the 9-slide guided run — options with a
-  reason and a ★, `choose --pick/--edit/--more`, `fix <fmt_dir> <step>.<field>` (e.g. `constat.fig1`,
-  `these.solution_claim`, `boussole.pro2`, `hook.title`) or `caption`, choice log in `choices.jsonl` — but a module of its
-  own: `agent/carousel_steps` is bound to the 9-slide deck. Hard rules (word caps, figure/note/lever format, no accusing
-  word — *biais, manipulation, mensonge, trompeur* — outside « », 4 hashtags) repair a generated option and come back as ⚠
-  on the author's pick; one advisory flag (a figure that does not appear as digits in the source — a figure spelled out
-  in words is flagged too, check it). Layout: the title sits at the same height on slides 2–6 and the gaps are fixed
-  (`_argument.css` tokens), so nothing stretches; the bird perches on slides 2–5 (the wire runs through them) and on the
-  boussole's pointer, which has no wire. Three text tiers inside a card: the heading, the claim (bold), the detail (one
-  size down); sources are the third, small and dim. `check` does not cover this format. Output folder:
-  `<stem>/cadrage_logique/`.
+- `cadrage_logique` — the CADRAGE & LOGIQUE archetype (`docs/carousels_archetypes.md`): 9 slides that *analyse an article*
+  (or a video, an interview) and make that visible, in the optimized deck's visual language. Hook (the optimized one with
+  the author's signature and the article's card: the title is the author's central claim **word for word**, stored without
+  « » — the renderer adds them —, `signature`, `article_title`, `article_ref`, a two-line `tagline` ending « **à vous de
+  trancher** ») → Le résumé (slide 2: title, a « Selon X, … » lead, four rows `libellé | texte`: le constat, l'explication, la
+  solution, ce qui est en jeu) → La logique (3: the thesis as a thread of three cards `tag | claim | clue`, the clue being the
+  article's own landmark, never a conclusion; no numbering) → Le moment (4: ONE example quoted word for word, key words in
+  gold, and a reading line tying it to the thesis) → La solution (5: the article's own axes, 4–5 rows `libellé | texte`) →
+  Les limites (6, out of frame: two different limits `claim | détail | clue`, the clue an organisation and what one finds there;
+  the renderer tags it « à vérifier ») → Les leviers (7, out of frame: three levers `titre | détail` that go beyond the article,
+  one optional note) → La boussole (8: the arbitrage — a gauge between two poles, two short questions each with a pro and a con —
+  then the premise block « Et pourquoi donc **X** ? » with `premise_text` (what really settles the choice), optional
+  `premise_reading` (`*italic*` titles) and optional `premise_label` replacing the line « La question qui départage vraiment »)
+  → CTA (9, the optimized one, fixed; it shares the hook's photo). Slides 2–7 end on a **reflex box** (`lens`, `question`,
+  `here`, a sentence printed as is; the bird perches on it; slide 8 has the bird on the gauge pointer); the deck draws no gold wire.
+  Kickers come from the medium (« Ce que dit l'article » / « la vidéo » / « l'épisode »). Older 7-slide decks (`constat`, `these`,
+  `angle_mort`, `depassement` and no `resume`) still load and render with the `article_carousel_cadrage_v1` templates; the
+  renderer picks the layout on `presentation.is_v2`. Ten guided steps (`agent/cadrage_adapt_agent.py`, prompts in
+  `agent/prompts/cadrage_steps/`): `axe` first — never rendered: a variable the article's solution does NOT fully set (so
+  slides 7–8 stay distinct from slide 5), two positions, the thesis, the optional `premise` the last slide questions — then
+  `resume`, `logique`, `moment`, `solution`, `limites`, `leviers`, `boussole`, `hook`; `writing` (the caption) follows with no
+  pause. Same guided semantics as the other archetypes (options with a reason and a ★, `choose --pick/--edit/--more`,
+  `fix <fmt_dir> <step>.<field>` — e.g. `limites.card1`, `moment.question`, `boussole.premise_label` — or `caption`, choice
+  log in `choices.jsonl`). Flat option strings: a row `row1`…`row5` (`libellé | texte`), a logique card `card1`…`card3`
+  (`tag | claim | clue`), a limites card `card1`/`card2` (`claim | détail | clue`), a lever `lever1`…`lever3` and one note among
+  `lever1_note`…`lever3_note`, and on every content step `lens`, `question`, `here`. Hard rules (repair a generated option,
+  ⚠ on the author's pick): caps in characters (`**` not counted) — `_CAPS` and `_PART_CAPS`, never typed in a prompt (write
+  `{{cap:step.field}}`, filled by `prompt_caps()`; a test refuses a literal « ≤N ») and guarded by the seeded worst-case render
+  tests in `tests/test_cadrage_v2_caps.py` (change a cap or a layout, rerun them); required fields; the `a | b | c` formats;
+  the hook title and the moment quote must be in the source word for word (an ellipsis may skip a passage); no « nous / notre /
+  nos » outside « » (the deck speaks of the article); no accusing word; the lens a canonical one or « Qui agit », the question
+  ending in « ? », `here` starting with a capital letter (no « Ici : » prefix); at most one lever note; the premise block all or nothing; the hook
+  tagline on two lines; room rules the layout forces (the two limits cards together at most 6 lines of claims and details and 4 of
+  clues; with five solution rows at most three may run to two lines); 4 hashtags. Advisory flags: a line sharing no key word
+  with the axis; a reflex question repeating an earlier one; a lens already on two slides; a clue reading as a conclusion; two
+  clues saying the same thing. Slides 2–5 stay in the article's frame; slides 6–7 rest on the model's general knowledge (no
+  figure, no URL, organisations named, unverified). `check` does not cover this format; `review` does (see below). An old
+  `adapt_steps/` folder of the 7-slide cascade is moved to `stale_v1/` (and a pre-axe one to `stale_legacy/`) and the deck
+  is rewritten from the axe. The caps are the validated deck's longest texts plus a margin, so the approved IMF deck
+  (`tests/fixtures/cadrage_v2_deck.json`) breaks none of them. The mock it was built from is
+  `samples/articles/imf_requilibrer_ia/article/cadrage_logique_v2_mock/`. Output folder: `<stem>/cadrage_logique/`.
 - `temps_long` — the TEMPS LONG archetype (full spec: `docs/temps_long_spec.md`; author-facing description: `docs/carousels_archetypes.md`): use it when the perspective of time is particularly helpful to analyse a position — the media or its author asserts a novelty, a trend, a drift or a return that dated reference points (episodes, texts) can test; without such an assertion it is a poor fit. 7 slides in the optimized deck's visual language: hook (the optimized one, photo included) → position → the lecture slide and the two timelines (episodes, tournants) → pièges → CTA (the optimized one). One word per idea: *critères* (what each camp applies), *signes* (the second camp's), *étiquettes* (the marks on the timelines, « pills » in the code), *ligne* (the limit the question looks for).
   Steps (`agent/temps_long_adapt_agent.py`, prompts in `agent/prompts/temps_long_steps/`): `axe` first — never rendered: the hook's fact, the question the deck tests, the **move** that answers it (`forme`, `seuil`, … — only these two have a template and layout tests), the criteria — then `position`, `lecture`, `episodes`, `tournants`, `pieges`, `hook`, then `writing` (the caption, no pause). The write order depends on the move (`_WRITE_ORDER`): `seuil` writes `lecture` before the timelines, the others after. Same guided semantics as the other archetypes: options with a reason and a ★, `choose --pick/--edit/--more`, `fix <fmt_dir> <step>.<field>` or `caption`, choice log in `choices.jsonl`. Output folder `<stem>/temps_long/`.
   Rules to keep when changing it: (1) a character cap is never typed in a prompt — write `{{cap:step.field}}`, filled from the rules (`prompt_caps()`); a test refuses a literal « ≤N ». (2) Every text field is capped to fit its lines and guarded by the seeded worst-case render tests in `tests/test_temps_long.py`: change a cap or a layout, rerun them. (3) Everything outside the quoted media word is the model's general knowledge: dates only, never a trend figure; the web check after a pick on `tournants` / `episodes` (`agent/temps_long_verify.py`) is advisory. (4) Hard rules repair a generated option and come back as ⚠ on the author's pick; flags are advice. (5) For wording on an early step use `fix`, not `choose --edit` (it re-runs the later steps). (6) `python main.py check <extract.json>` runs the deck-level check (`agent/temps_long_deck_check.py`), no model call. The author's past decisions live in `agent/prompts/temps_long_steps/examples/`.

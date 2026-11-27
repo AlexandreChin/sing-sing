@@ -160,21 +160,25 @@ Tous les formats partent de la même `analyze` (`ArticleFullAnalysis`) ; chaque 
 - **Distinction avec les voisins :** `grand_dossier` suit un texte dense dans tous ses moments ; ici on garde une seule question et on change de discipline pour y répondre. `cadrage_logique` suit la thèse d'un auteur ; ici l'article n'a pas forcément de thèse, il a un angle. `anatomie_chiffre` met à l'épreuve les lectures d'un chiffre ; ici, celles d'un phénomène, discipline par discipline.
 - **Risques nommés :** (1) les slides 3–6 reposent sur des connaissances générales : un indice peut nommer une source fausse, ou lui prêter ce qu'elle ne publie pas ; la vérification web est un signal, pas une garantie ; (2) la question du carrousel est plus large que celle de l'article : la slide de position doit dire laquelle il traite ; (3) un prisme ne doit jamais se lire comme un reproche, ni une tension comme un verdict ; (4) quatre rôles par prisme poussent le modèle à répéter une même idée sous deux mots, ou à poser un symptôme à la place d'un amplificateur (signaux et exemples dans les prompts) ; (5) la réponse d'une carte de prisme peut sonner comme un fait établi : elle reste l'hypothèse du regard ; (6) les prismes n'ont été éprouvés que sur un seul article, l'article espagnol sur le logement ; l'écologique et le technologique restent à juger sur un autre texte.
 
-### Archétype 6 : `cadrage_logique` (7 slides) — réalisé
+### Archétype 6 : `cadrage_logique` (9 slides) — réalisé
 
-- **Sujet :** tribunes, essais, éditoriaux, grands entretiens d'idées.
-- **Lentille :** le risque d'une solution.
-- **Contexte :** slides 2–3 (le constat, la thèse, dans le cadre). **Critique :** slides 4–6.
-- **Outil de pensée critique :** que risque la solution proposée, et quel arbitrage reste à faire ?
-- **Slide 1 :** Hook ; titre = l'affirmation centrale du média entre « » ; promesse « Décryptage d'une prise de position sur … ».
-- **Slide 2 :** Le constat — les chiffres ou faits courts du média, en monospace, et ce qu'ils établissent. Dans le cadre.
-- **Slide 3 :** La thèse — ce que le média conclut, la solution proposée, une remarque ou une source dessous. Dans le cadre.
-- **Slide 4 :** L'angle mort — ce que la solution risque, en une formule percutante : une première carte pour la régularité et une seconde pour un autre angle mort (jamais une reformulation). Hors cadre.
-- **Slide 5 :** Le dépassement — trois leviers qui atténuent le risque (« atténuer », jamais « sans ») et ont un coût ; au moins un agit sur le comment de la décision. Hors cadre.
-- **Slide 6 :** La boussole — jauge, deux questions, pour et contre de chacune.
-- **Slide 7 :** CTA.
-- **Étapes :** axe (l'arbitrage vers lequel tout est écrit, jamais affiché), constat, thèse, angle mort, dépassement, boussole, hook ; légende ensuite. `check` ne couvre pas ce format.
-- **Perchoirs :** slides 2–5 (le fil les traverse) et le curseur de la boussole (sans fil).
+- **Sujet :** tribunes, essais, éditoriaux, grands entretiens d'idées : tout texte qui défend une position.
+- **Lentille :** analyser un article — le raisonnement, ses limites, et le choix qu'il laisse.
+- **Contexte :** slides 2 à 5 (l'article, dans son cadre). **Critique :** slides 6 à 8 (hors cadre).
+- **Outil de pensée critique :** que dit l'article, comment raisonne-t-il, que laisse-t-il de côté, et sur quelle prémisse repose le choix qu'il appelle ?
+- **Slide 1 :** Hook ; le titre est l'affirmation centrale de l'auteur, **citée mot pour mot** entre « », signée ; une carte présente l'article (titre, éditeur · publication · date) ; promesse : « L'argument, ses angles morts : **à vous de trancher**. »
+- **Slide 2 :** Le résumé — ce que dit l'article en quatre lignes : le constat, l'explication, la solution, ce qui est en jeu. Dans le cadre.
+- **Slide 3 :** La logique — la thèse comme un fil de trois cartes (le point de départ, pourquoi, ce qui en découle), chacune avec un repère que donne l'article lui-même (une date, un exemple), jamais une conclusion. Dans le cadre.
+- **Slide 4 :** Le moment — UN exemple de l'article cité mot pour mot, les mots clés en or, et une ligne qui le relie à la thèse. Dans le cadre.
+- **Slide 5 :** La solution — les axes que propose l'article, un par ligne (quatre ou cinq). Dans le cadre.
+- **Slide 6 :** Les limites — deux limites différentes de cette solution, chacune avec un repère à consulter (un organisme et ce qu'on y trouve, marqué « à vérifier »). Hors cadre.
+- **Slide 7 :** Les leviers — trois leviers « en aval » qui vont au-delà de l'article, chacun avec sa condition ou son coût ; une note facultative. Hors cadre.
+- **Slide 8 :** La boussole — une jauge entre deux positions d'une même variable, deux questions courtes avec leur pour et leur contre, puis la prémisse mise en question (« Et pourquoi donc **partager** ? ») : ce qui départage vraiment les deux voies, avec des lectures de poids égal.
+- **Slide 9 :** CTA (celui de l'optimized, qui reprend la photo du hook).
+- **Encadré de réflexe :** les slides 2 à 7 se terminent sur un encadré — une lentille, une question à se poser sur ce qu'on vient de lire (jamais la même d'une slide à l'autre), et où regarder sur la slide (une phrase, sans préfixe). L'oiseau s'y perche.
+- **Étapes :** axe (l'arbitrage vers lequel tout est écrit, jamais affiché : une variable que la solution de l'article ne règle pas entièrement, deux positions, la thèse, la prémisse), résumé, logique, moment, solution, limites, leviers, boussole, hook ; légende ensuite. `check` ne couvre pas ce format ; `review` le relit.
+- **Perchoirs :** l'encadré de réflexe (slides 2–7) et le curseur de la boussole. Pas de fil doré.
+- **Anciens decks :** la version à 7 slides (constat, thèse, angle mort, dépassement, boussole) se charge et s'affiche toujours.
 
 ### Archétype 7 : `la_causalite` (6 slides) — à réaliser
 

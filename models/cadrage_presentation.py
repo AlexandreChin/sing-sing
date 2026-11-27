@@ -150,6 +150,7 @@ class CadrageLogique(BaseModel):   # slide 3 — the reasoning as a thread of th
 
 class CadrageMoment(BaseModel):   # slide 4 — one example, quoted word for word, and what it shows
     title: str
+    lead: str = ""   # optional line under the title: what kind of case it is (older decks have none)
     quote: str       # verbatim from the source; `**x**` marks the key words
     reading: str     # one line that ties the example to the thesis
     reflex: CadrageReflex | None = None

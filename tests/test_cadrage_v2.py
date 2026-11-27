@@ -102,7 +102,7 @@ def test_every_content_slide_ends_on_its_reflex_box_and_the_bird_perches_on_it(t
     for name in ("02_resume", "03_logique", "04_moment", "05_solution", "06_limites", "07_leviers"):
         body = texts[name].split("<body>")[1]
         assert body.count('class="reflex"') == 1 and "data-perch" in body, name
-        assert "Ici" in body, name
+        assert "Ici&nbsp;:" not in body, name
     # the arbitrage has no reflex box: the bird sits on the pointer
     body = texts["08_boussole"].split("<body>")[1]
     assert 'class="reflex"' not in body and "data-perch" not in body and "pointer" in body

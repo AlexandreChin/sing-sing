@@ -5,10 +5,12 @@ recommendations). Every finding quotes the text it is about, and a quote that is
 repair. Report only: nothing is changed."""
 import re
 import unicodedata
+from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Literal
 
+import yaml
 from pydantic import BaseModel, Field
 
 from agent._base import _call_with_retry
@@ -16,9 +18,9 @@ from tools.deck_manifest import Manifest, load
 from tools.deck_view import SlideView, view_deck
 
 _PROMPTS = Path(__file__).parent.parent / "agent" / "prompts" / "deck_critic"
-CRITERIA = ("value", "flow", "relevance", "language", "accuracy", "non_repetition")
+CRITERIA = ("value", "flow", "relevance", "language", "accuracy", "non_repetition", "voice")
 _LABEL = {"value": "Valeur", "flow": "Fil logique", "relevance": "Pertinence", "language": "Langue",
-          "accuracy": "Exactitude", "non_repetition": "Non-répétition"}
+          "accuracy": "Exactitude", "non_repetition": "Non-répétition", "voice": "Naturel"}
 _RATING = {"good": "bon", "mixed": "mitigé", "weak": "faible"}
 
 
@@ -106,6 +108,64 @@ def rule_findings(views: list[SlideView], source: str | None) -> list[Finding]:
                     if _norm(re.sub(r"[…]|\.\.\.", " ", q)) not in _norm(source) and not _pieces_in(q, source):
                         out.append(Finding(slide=v.n, criterion="accuracy", severity="problem", quote=q,
                                            why="Un passage entre « » ne figure pas mot pour mot dans le texte source."))
+    return out + voice_findings(views)
+
+
+# ── wording that reads as machine-written (advisory, no model) ─────────────
+
+_TELLS = _PROMPTS / "ai_tells.yml"
+_MAX_DASHES = 3           # em dashes on one slide (the fixed CTA slide carries three)
+_TRICOLONS_FROM = 5       # « A, B et C » on this many elements in the deck makes it a reflex (a real list is fine)
+_OPENING_WORDS = 3        # an opening of this many words...
+_OPENING_SLIDES = 3       # ...starting body text on this many slides is a pattern
+_TRICOLON = re.compile(r"\b[\w'’-]+, [\w'’-]+ et [\w'’-]+\b", re.I)
+
+
+def load_tells(path: Path = _TELLS) -> list[tuple[re.Pattern, str, str]]:
+    data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    out = []
+    for entry in [*data.get("phrases", []), *data.get("structures", [])]:
+        if not entry.get("pattern") or not entry.get("why"):
+            raise ValueError(f"{path.name}: every entry needs a pattern and a why: {entry}")
+        out.append((re.compile(entry["pattern"], re.I), entry["why"], entry.get("hint", "")))
+    return out
+
+
+def _own_words(text: str) -> str:
+    """The deck's own wording: what is inside « » is the source's, so it is blanked (same length, spans stay aligned)."""
+    return re.sub(r"«[^»]*»", lambda m: " " * len(m.group()), text)
+
+
+def voice_findings(views: list[SlideView], tells: list[tuple[re.Pattern, str, str]] | None = None) -> list[Finding]:
+    tells = load_tells() if tells is None else tells
+    out: list[Finding] = []
+    tricolons: list[Finding] = []
+    openings: dict[str, list[tuple[int, str]]] = defaultdict(list)
+    for v in views:
+        mine = [(e, _own_words(e.text)) for e in v.elements]
+        for e, text in mine:
+            for pattern, why, hint in tells:
+                for m in pattern.finditer(text):
+                    out.append(Finding(slide=v.n, criterion="voice", quote=e.text[m.start():m.end()], why=why, suggestion=hint))
+            for m in _TRICOLON.finditer(text):
+                tricolons.append(Finding(slide=v.n, criterion="voice", quote=e.text[m.start():m.end()],
+                                         why="Énumération « A, B et C » : ce rythme à trois temps revient dans le carrousel comme un réflexe.",
+                                         suggestion="Garder les deux éléments qui comptent, ou varier la construction."))
+            words = text.split()
+            if e.role == "text" and len(words) >= 2 * _OPENING_WORDS and not words[0].isupper():   # an uppercase tag is the template's
+                openings[_norm(" ".join(words[:_OPENING_WORDS]))].append((v.n, " ".join(e.text.split()[:_OPENING_WORDS])))
+        dashes = sum(text.count("—") for _, text in mine)
+        if dashes > _MAX_DASHES:
+            out.append(Finding(slide=v.n, criterion="voice", why=f"{dashes} tirets cadratins sur une slide : l'abus de « — » est un tic de texte généré.",
+                               suggestion="Remplacer par un point, une virgule ou des deux-points."))
+    if len(tricolons) >= _TRICOLONS_FROM:
+        out += tricolons
+    for hits in openings.values():
+        if len({n for n, _ in hits}) >= _OPENING_SLIDES:
+            slides = ", ".join(str(n) for n, _ in hits)
+            out.append(Finding(slide=hits[0][0], criterion="voice", quote=hits[0][1],
+                               why=f"Le même début de phrase ouvre du texte sur les slides {slides} : la répétition de tournure sonne mécanique.",
+                               suggestion="Varier l'attaque des phrases."))
     return out
 
 

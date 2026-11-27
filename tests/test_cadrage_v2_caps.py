@@ -79,6 +79,7 @@ def worst_case_deck(seed: int = 0) -> dict:
     d["hook"]["tagline"] = first + "\n" + _chars(rng, cap("hook", "tagline") - 30)
     for k in ("title", "variable", "position1", "position2", "thesis", "premise"):
         put(d["axe"], k, "axe", k)
+    d["moment"]["lead"] = _chars(rng, cap("moment", "lead"))      # drawn last, so the other fields keep their seeded words
     return d
 
 
@@ -149,3 +150,28 @@ def test_every_field_at_its_cap_fits_its_slide(tmp_path, seed):
         assert s["cut"] == [], (stem, "text cut sideways", s["cut"])
         if s["reflexTop"] is not None:      # +2: the reflex box of a one-line slide sits at 1184.5, a rounding apart
             assert s["stageBottom"] <= s["reflexTop"] + 2, (stem, "runs into the reflex box", s["stageBottom"], s["reflexTop"])
+
+
+@pytest.mark.parametrize("seed", range(3))
+def test_the_hook_on_a_photo_keeps_the_article_card_inside_it(tmp_path, seed):
+    """The photo layout (a `background.*` beside the analysis): every hook field at its cap, the card must stay inside the
+    photo and the tagline must clear « Glissez »."""
+    from PIL import Image
+    root = tmp_path / "deck"
+    root.mkdir()
+    Image.new("RGB", (300, 200), (90, 70, 60)).save(root / "background.png")
+    doc = extract(full(), CadragePresentation.model_validate(worst_case_deck(seed)))
+    renderer.generate_html(doc, root / "cadrage_logique" / "html")
+    with sync_playwright() as p:
+        browser = p.chromium.launch()
+        page = browser.new_page(viewport={"width": 1080, "height": 1350})
+        page.set_content((root / "cadrage_logique" / "html" / "01_hook.html").read_text(encoding="utf-8"), wait_until="load")
+        page.evaluate("document.fonts.ready")
+        m = page.evaluate("""() => { const r = s => document.querySelector(s).getBoundingClientRect();
+          return {zoneBottom: r('.photo-zone').bottom, cardBottom: r('.art-card').bottom, cardTop: r('.art-card').top,
+                  sigBottom: r('.sig').bottom, taglineBottom: r('.tagline').bottom, swipeTop: r('.swipe').top,
+                  inside: document.querySelector('.photo-zone').contains(document.querySelector('.art-card'))}; }""")
+        browser.close()
+    assert m["inside"], "the card is not inside the photo"
+    assert m["cardTop"] >= m["sigBottom"] - 1 and m["cardBottom"] <= m["zoneBottom"], m
+    assert m["taglineBottom"] <= m["swipeTop"] - 8, ("the tagline runs into « Glissez »", m)

@@ -39,7 +39,7 @@ def option_fields(deck: dict) -> dict[str, dict]:
         "logique": {"title": lg["title"], "lead": lg["lead"],
                     **{f"card{i}": f"{c['tag']} | {c['claim']} | {c['clue']}" for i, c in enumerate(lg["cards"], 1)},
                     **_reflex(lg["reflex"])},
-        "moment": {"title": m["title"], "quote": m["quote"], "reading": m["reading"], **_reflex(m["reflex"])},
+        "moment": {"title": m["title"], "lead": m["lead"], "quote": m["quote"], "reading": m["reading"], **_reflex(m["reflex"])},
         "solution": {"title": s["title"], "lead": s["lead"], **rows(s["rows"], 5), **_reflex(s["reflex"])},
         "limites": {"title": li["title"], "lead": li["lead"],
                     **{f"card{i}": f"{c['claim']} | {c['detail']} | {c['clue']}" for i, c in enumerate(li["cards"], 1)},
@@ -212,7 +212,7 @@ def test_the_reflex_is_complete_with_a_known_lens_and_a_question():
         assert any("lens must be" in e for e in hard(step, lens="Biais"))
         assert any("must end with" in e for e in hard(step, question="Qu'est-ce que cela change"))
         assert any("here is empty" in e for e in hard(step, here=""))
-    assert any("Ici" in e for e in hard("resume", here="Ici : le constat."))
+    assert any("capital" in e for e in hard("resume", here="le constat se mesure."))
     assert hard("leviers", lens="Qui agit") == []
 
 

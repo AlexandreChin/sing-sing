@@ -1,23 +1,23 @@
 {
- "caption": "Et si la vraie question n'était pas comment partager les gains de l'IA, mais pourquoi ? Dans « Rééquilibrer l'intelligence artificielle », Daron Acemoglu et Simon Johnson défendent que l'IA doit compléter les travailleurs, non les remplacer : sans orientation, les gains vont d'abord à l'entreprise. Ce carrousel suit leur raisonnement, le teste sur l'exemple de la caisse automatique, puis sort de l'article : orienter l'IA garantit-il de meilleurs salaires ? Où va le gain, dans les prix, les salaires ou les marges ? Trois leviers en aval sont proposés, puis une question qui revient à la prémisse : partager est-il un devoir de justice, ou le marché rémunère-t-il déjà juste ? On sélectionne, on éclaire, vous jugez. Enregistrez pour relire, partagez pour en discuter. #IA #Travail #Économie #Partage",
+ "caption": "Et si la vraie question n'était pas comment partager les gains de l'IA, mais pourquoi ? Dans « Rééquilibrer l'intelligence artificielle », Daron Acemoglu et Simon Johnson défendent que l'IA doit compléter les travailleurs, non les remplacer : sans orientation, rien ne garantit que les gains profitent aux travailleurs. Ce carrousel suit leur raisonnement, le teste sur l'exemple de la caisse automatique, puis sort de l'article : orienter l'IA garantit-il de meilleurs salaires ? Où va le gain, dans les prix, les salaires ou les marges ? Trois leviers en aval sont proposés, puis une question qui revient à la prémisse : partager est-il un devoir de justice, ou le marché rémunère-t-il déjà juste ? On sélectionne, on éclaire, vous jugez. Enregistrez pour relire, partagez pour en discuter. #IA #Travail #Économie #Partage",
  "axe": {
   "title": "Engagements volontaires ou règles contraignantes",
   "variable": "le degré de contrainte du partage des gains",
   "position1": "des règles contraignantes",
   "position2": "des engagements volontaires",
-  "thesis": "Les gains de l'IA ne se partagent pas seuls : il faut orienter l'IA et l'impôt.",
+  "thesis": "Rien ne garantit le partage des gains de l'IA : il faut orienter l'IA et l'impôt.",
   "premise": "Les gains de l'IA doivent être partagés."
  },
  "hook": {
   "title": "L'intelligence artificielle doit **compléter** les travailleurs, et non les remplacer.",
-  "signature": "Daron Acemoglu et Simon Johnson",
+  "signature": "Daron Acemoglu et Simon Johnson, économistes au MIT",
   "article_title": "Rééquilibrer l'intelligence artificielle",
   "article_ref": "FMI · Finance & Development · déc. 2023",
-  "tagline": "L'argument, ses angles morts :\n**à vous de trancher**."
+  "tagline": "L'argument, ses limites :\n**à vous de trancher**."
  },
  "resume": {
   "title": "Le **partage** des gains de l'IA",
-  "lead": "Selon Daron Acemoglu et Simon Johnson, il dépend de ce que l'IA **remplace ou complète**.",
+  "lead": "Selon Acemoglu et Johnson, ce partage dépend d'une IA qui **remplace ou complète**.",
   "rows": [
    {
     "label": "Le constat",
@@ -26,65 +26,66 @@
    },
    {
     "label": "L'explication",
-    "text": "Les gains **ne se partagent pas seuls** : quand les machines font le travail, ils vont d'abord à l'entreprise.",
+    "text": "**Aucun mécanisme** ne garantit que les gains de l'automatisation atteignent les travailleurs.",
     "icon": "lightbulb"
    },
    {
     "label": "La solution",
-    "text": "**Égaliser** l'imposition du travail et des logiciels, et orienter l'IA vers de nouvelles tâches.",
+    "text": "Cinq axes, dont **égaliser** l'imposition du travail et des logiciels.",
     "icon": "hierarchy"
    },
    {
     "label": "Ce qui est en jeu",
-    "text": "Sur la trajectoire actuelle, l'IA risque de **creuser les inégalités** dans les pays industrialisés.",
+    "text": "Sur la trajectoire actuelle, l'IA risque de **creuser les inégalités**, d'abord dans les pays industrialisés.",
     "icon": "eye"
    }
   ],
   "reflex": {
    "lens": "Fait ou opinion",
    "question": "Qu'est-ce qui se vérifie, et qu'est-ce qui se choisit ?",
-   "here": "constat (mesure), explication (lecture), solution (choix)."
+   "here": "Le constat se mesure, l'explication est une lecture, la solution un choix."
   }
  },
  "logique": {
-  "title": "Du gain **au partage**",
-  "lead": "Selon l'article, les gains ne se partagent pas **seuls**.",
+  "title": "Un lien **rompu**",
+  "lead": "Les gains ne font plus monter les **salaires**.",
   "cards": [
    {
-    "tag": "Le point de départ",
-    "claim": "L'automatisation **remplace** du travail sans en créer d'autre.",
-    "clue": "**Avant 1970** : l'automatisation s'accompagnait de nouvelles tâches."
+    "tag": "La croyance",
+    "claim": "Les gains de productivité sont censés se répercuter sur les **salaires**.",
+    "clue": "**Effet d'entraînement** : la thèse des techno-optimistes."
    },
    {
-    "tag": "Pourquoi",
-    "claim": "Une entreprise embauche si un salarié de plus lui **rapporte** plus qu'il ne coûte.",
-    "clue": "**Caisses automatiques** : moins de caissiers, pas d'embauche."
+    "tag": "La rupture du lien",
+    "claim": "L'embauche suit la productivité **marginale**, que l'automatisation n'augmente pas.",
+    "clue": "**Productivité marginale** : ce qu'un salarié de plus ajoute."
    },
    {
     "tag": "Ce qui en découle",
-    "claim": "Sans orientation, les gains vont **au capital**, pas au travail.",
-    "clue": "Le travail est **bien plus taxé** que les logiciels."
+    "claim": "Les gains vont aux profits, sauf si la technologie crée de **nouvelles tâches**.",
+    "clue": "**Vers 1970** : l'automatisation continue, les nouvelles tâches se raréfient."
    }
   ],
   "reflex": {
    "lens": "Logique",
-   "question": "Qu'est-ce que l'argument suppose, sans le dire ?",
-   "here": "que les gains doivent être partagés. Sur quoi cela repose-t-il ?"
+   "question": "Qu'est-ce que l'argument tient pour acquis ?",
+   "here": "Que les gains de productivité devraient être partagés."
   }
  },
  "moment": {
   "title": "Le cas de la **caisse automatique**",
+  "lead": "Les auteurs en font un cas d'« **automatisation sans plus** ».",
   "quote": "la caisse automatique du supermarché n’apporte qu’un avantage de productivité limité, car elle ne fait que **déplacer le travail** d’enregistrement des articles de l’employé au client",
-  "reading": "**C’est l’argument en petit** : le gain ne se partage pas seul. Ni emplois créés ailleurs, ni courses moins chères.",
+  "reading": "Le travail **passe au client** : les gains restent limités, sans emplois créés ailleurs ni courses moins chères.",
   "reflex": {
    "lens": "Causalité",
    "question": "Qui profite de ce que la caisse automatique fait économiser ?",
-   "here": "les auteurs jugent le gain « limité » ; comparer les marges des magasins et les prix en rayon montre où il va."
+   "here": "Pour savoir où va le gain, comparer les marges des magasins et les prix en rayon peut aider."
   }
  },
  "solution": {
   "title": "Cinq axes pour **orienter l'IA**",
-  "lead": "Les auteurs s'adressent aux **pouvoirs publics** : l'impôt n'en est qu'un.",
+  "lead": "Les auteurs s'adressent aux **pouvoirs publics**, impôt compris.",
   "rows": [
    {
     "label": "Données et concurrence",
@@ -93,12 +94,12 @@
    },
    {
     "label": "L'impôt",
-    "text": "**Mêmes taux** pour le travail et pour les logiciels.",
+    "text": "**Égaliser** l'impôt sur le travail et sur le capital.",
     "icon": "bag"
    },
    {
-    "label": "La voix des salariés",
-    "text": "Limiter l'**IA non éprouvée** pour embaucher, licencier ou surveiller.",
+    "label": "Les salariés et l'IA",
+    "text": "Les **associer** aux choix ; limiter l'IA non éprouvée pour recruter, surveiller.",
     "icon": "speech_bubble"
    },
    {
@@ -115,7 +116,7 @@
   "reflex": {
    "lens": "Causalité",
    "question": "Orienter l'IA suffit-il à partager les gains ?",
-   "here": "quel axe agit sur la direction de l'IA, lequel sur la répartition du gain ?"
+   "here": "Les cinq axes orientent l'IA ; seul l'impôt touche à la répartition."
   }
  },
  "limites": {
@@ -125,25 +126,25 @@
    {
     "claim": "Orienter l'IA ne garantit pas **de meilleurs salaires**.",
     "detail": "Les salaires dépendent aussi du rapport de force.",
-    "clue": "**OCDE** : part des salaires. Si elle s'écarte de la productivité, les causes sont multiples, dont le rapport de force.",
+    "clue": "**OCDE** : part des salaires dans la valeur ajoutée, à comparer à la productivité.",
     "icon": "roots"
    },
    {
     "claim": "Le gain peut passer **dans les prix**, pas dans les salaires.",
-    "detail": "Une baisse des prix profite à tous les acheteurs, salariés ou non.",
-    "clue": "**Insee** : à qui va le gain ? Prix, salaires, marges.",
+    "detail": "Une baisse des prix profite à tous, salariés ou non.",
+    "clue": "**Insee** : comptes nationaux, partage de la valeur ajoutée entre salaires et marges.",
     "icon": "hierarchy"
    }
   ],
   "reflex": {
    "lens": "Angles morts",
    "question": "Où va le gain d'une automatisation ?",
-   "here": "dans les salaires, dans les prix ou dans les marges."
+   "here": "Il peut rester dans les marges, sans atteindre ni salaires ni prix."
   }
  },
  "leviers": {
   "title": "Trois leviers **en aval**",
-  "lead": "Ils agissent sur **la répartition** des gains, pas sur la technologie.",
+  "lead": "Ils portent sur **le partage** et son suivi, non sur la technologie.",
   "levers": [
    {
     "title": "Négocier la **part** du travail",
@@ -151,44 +152,44 @@
    },
    {
     "title": "Verser **une part** du gain",
-    "detail": "Intéressement : une part du gain est versée aux salariés. Pèse sur les marges."
+    "detail": "Intéressement : une prime liée aux gains de l'entreprise. Pèse sur les marges."
    },
    {
     "title": "Mesurer la **répartition**",
     "detail": "Publier chaque année la part des salaires. Suppose de s'accorder sur la mesure.",
     "note": {
      "kind": "source",
-     "text": "Existe déjà : l'**OIT**, l'**OCDE** publient cette part."
+     "text": "Piste : l'**OIT**, l'**OCDE** publient cette part."
     }
    }
   ],
   "reflex": {
    "lens": "Qui agit",
    "question": "Qui peut déclencher chacun de ces leviers ?",
-   "here": "1 et 2, entreprises et salariés ; 3, plutôt un acteur public."
+   "here": "Leviers 1 et 2 : entreprises, salariés ; 3 : un institut public."
   }
  },
  "boussole": {
   "title": "Le partage des gains doit-il être **obligatoire** ?",
-  "lead": "Des engagements **volontaires**, ou des règles qui s'imposent à tous.",
+  "lead": "Laisser les entreprises s'y mettre, ou l'**imposer** par la loi.",
   "pole1": "Engagements volontaires",
   "pole2": "Règles contraignantes",
   "options": [
    {
-    "question": "L'**engagement** ?",
-    "pro": "Souples, ils s'adaptent à chaque **métier**.",
-    "con": "Rien n'**oblige** ceux qui refusent."
+    "question": "**Chacun** choisit",
+    "pro": "Chaque entreprise choisit des gestes adaptés à son **métier**.",
+    "con": "Celles qui refusent ne risquent rien : l'effort reste **inégal**."
    },
    {
-    "question": "La **règle** ?",
-    "pro": "Elle vaut pour **tous**, même les plus puissants.",
-    "con": "Les plus mobiles peuvent la **contourner**."
+    "question": "Nul n'y **échappe**",
+    "pro": "Même les plus puissants y sont soumis, **sans exception**.",
+    "con": "Les firmes mobiles peuvent déplacer leurs profits **ailleurs**."
    }
   ],
   "premise": {
    "title": "Et pourquoi donc **partager** ?",
-   "text": "Si partager est **un devoir de justice**, « rien n'oblige ceux qui refusent » pèse lourd. Si le **marché** rémunère déjà de façon juste, rien ne justifie d'obliger à partager.",
-   "reading": "le débat entre Rawls (*Théorie de la justice*) et Nozick (*Anarchie, État et utopie*)."
+   "text": "Si partager est **un devoir de justice**, l'absence d'obligation pose problème. Si le **marché** rémunère déjà de façon juste, l'obligation perd sa raison d'être.",
+   "reading": "deux philosophes opposés : Rawls (*Théorie de la justice*) et Nozick (*Anarchie, État et utopie*)."
   }
  }
 }

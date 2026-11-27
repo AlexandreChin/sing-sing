@@ -9,6 +9,8 @@
    items, 0.32em label→body — resolved against this template's body size.
    03_reperes keeps the tighter values: it has no vertical slack left. */
 .head { font-size: 60px; font-weight: 900; line-height: 1.12; letter-spacing: -0.02em; color: #f0f0f0; text-wrap: balance; }
+.mlead { margin-top: 20px; font-size: 32px; line-height: 1.25; font-weight: 500; color: #bdbdbd; text-align: center; text-wrap: pretty; }   /* 20 px under the title, as on the other slides */
+.mlead strong { color: #d4aa00; font-weight: 700; }
 .stage { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 29px; }
 .evidence { border-left: 4px solid #d4aa00; background: #161616; border-radius: 0 10px 10px 0; padding: 22px 28px; }
 .ev-quote { font-size: 39px; font-style: italic; line-height: 1.4; color: #a8a8a8; }
@@ -80,7 +82,7 @@
   {% include '_brand.html' %}
   <div class="stage" data-fit>
     <span class="kick"><svg viewBox="0 0 24 24">{{ ICONS.link | safe }}</svg>{{ kicker }}</span>
-    <h1 class="head">{{ title | md_bold }}</h1>
+    <div class="mt"><h1 class="head">{{ title | md_bold }}</h1>{% if lead %}<p class="mlead">{{ lead | md_bold }}</p>{% endif %}</div>
     <div class="divider"></div>
     <div class="evidence" data-gap><p class="ev-quote">«&nbsp;{{ quote | md_bold }}&nbsp;»</p></div>
     <div class="reveal link-line" data-gap><span class="arw">&#8594;</span><p class="rev">{{ reading | md_bold }}</p></div>

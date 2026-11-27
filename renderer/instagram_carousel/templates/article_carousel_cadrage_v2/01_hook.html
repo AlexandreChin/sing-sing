@@ -81,6 +81,11 @@
 /* the signature under a quoted title, and the article's card under the photo */
 .sig { font-size: 30px; font-weight: 700; color: #d4aa00; letter-spacing: .01em; }
 .art-card { margin-top: 34px; padding: 22px 30px 24px; border: 2px solid #3a3a3a; border-radius: 22px; background: #141414; }
+/* on the photo: no box, a gold bar like the question block of the last slide; the veil keeps the text legible */
+.photo-zone .art-card { background: none; border: 0; border-left: 5px solid #d4aa00; border-radius: 0; padding: 6px 0 6px 28px; margin-top: 40px; }
+.photo-zone .art-lab { color: #d4aa00; }
+.photo-zone .art-title { text-shadow: 0 2px 8px rgba(0,0,0,.85); }
+.photo-zone .art-ref { color: #e2e2e2; text-shadow: 0 2px 6px rgba(0,0,0,.85); }
 .art-lab { font-size: 22px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #8a8a8a; }
 .art-title { margin-top: 8px; font-size: 46px; font-weight: 700; line-height: 1.12; letter-spacing: -0.01em; color: #fff; }
 .art-ref { margin-top: 10px; font-size: 26px; color: #a8a8a8; }
@@ -109,10 +114,10 @@
   <div class="photo-zone" style="background-image: url('{{ background }}')">
     <h1 class="cover-head{{ ' ctr' if center_head else '' }}" style="font-size: {{ 84 if head_len <= 48 else (72 if head_len <= 80 else 60) }}px">{{ head_text | md_bold }}</h1>
     {% if signature %}<div class="src-block"><span class="sig">— {{ signature }}</span></div>{% else %}{{ src_html }}{% endif %}
+    {% if article_title %}<div class="art-card"><div class="art-lab">{{ L.source_noun }}</div><div class="art-title">{{ article_title | fr }}</div>{% if article_ref %}<div class="art-ref">{{ article_ref | fr }}</div>{% endif %}</div>{% endif %}
   </div>
   <div class="divider hook-divider"></div>
-  {% if article_title %}<div class="art-card"><div class="art-lab">{{ L.source_noun }}</div><div class="art-title">{{ article_title | fr }}</div>{% if article_ref %}<div class="art-ref">{{ article_ref | fr }}</div>{% endif %}</div>
-  {% elif subtitle %}<p class="subtitle" style="font-size: {{ (72 if sub_len <= 45 else (62 if sub_len <= 64 else (52 if sub_len <= 100 else 44))) - (8 if source_title else 0) - (6 if tagline else 0) }}px">{{ subtitle | md_bold }}</p>{% endif %}
+  {% if article_title %}{% elif subtitle %}<p class="subtitle" style="font-size: {{ (72 if sub_len <= 45 else (62 if sub_len <= 64 else (52 if sub_len <= 100 else 44))) - (8 if source_title else 0) - (6 if tagline else 0) }}px">{{ subtitle | md_bold }}</p>{% endif %}
   {% if tagline %}<p class="tagline"{% if article_title %} style="font-size: 48px; line-height: 1.2; margin-top: 30px"{% endif %}>{% for part in tagline.split('\n') %}{{ part | md_bold }}{% if not loop.last %}<br>{% endif %}{% endfor %}</p>{% endif %}
   {% else %}
   {{ pill_html }}

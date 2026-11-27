@@ -23,6 +23,28 @@ _JS = """() => {
       }
       return;
     }
+    if (own) {
+      // own text next to block children (a title, then a detail and a source block in one span): the leading run of
+      // text and inline tags is one block, the rest is walked as usual
+      const isInline = c => /^(STRONG|EM|B|I|SPAN|A|BR|SMALL|MARK)$/.test(c.tagName) && !c.children.length;
+      const run = [], rest = [];
+      for (const n of el.childNodes) {
+        if (!rest.length && (n.nodeType === 3 || (n.nodeType === 1 && isInline(n) && !(n.matches && n.matches(skip))))) run.push(n);
+        else if (n.nodeType === 1) rest.push(n);
+      }
+      const text = run.map(n => (n.nodeType === 1 && getComputedStyle(n).display !== 'inline' ? ' ' : '') + n.textContent).join('').replace(/\\s+/g, ' ').trim();
+      if (text) {
+        const range = document.createRange();
+        range.setStartBefore(run[0]); range.setEndAfter(run[run.length - 1]);
+        const r = range.getBoundingClientRect(), s = getComputedStyle(el);
+        if (r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none' && parseFloat(s.opacity) > 0.05)
+          blocks.push({tag: el.tagName.toLowerCase(), cls: (el.className && el.className.baseVal === undefined) ? el.className : '',
+            text, size: Math.round(parseFloat(s.fontSize)), weight: parseInt(s.fontWeight) || 400,
+            top: Math.round(r.top), left: Math.round(r.left), italic: s.fontStyle === 'italic', upper: s.textTransform === 'uppercase'});
+      }
+      rest.filter(c => !(c.matches && c.matches(skip))).forEach(walk);
+      return;
+    }
     kids.forEach(walk);
   };
   walk(document.body);
