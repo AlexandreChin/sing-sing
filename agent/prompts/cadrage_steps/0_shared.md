@@ -22,7 +22,7 @@ Le réflexe : chaque slide de contenu (2 à 7) finit sur un encadré — `lens` 
 
 Format des champs (des chaînes simples, éditables une à une).
 - Une ligne `libellé | texte` (`row1`…) ; une carte de logique `tag | claim | repère` (`card1`…) ; une carte de limites `claim | détail | repère` ; un levier `titre | détail`. Une note de levier : `source | texte` ou `remarque | texte`.
-- `**mot**` met UN ou DEUX mots en or dans un titre ou une phrase, pas plus ; `*titre*` met en italique un titre d'œuvre (lecture, slide 8 seulement).
+- `**…**` marque l'expression qui porte l'idée (deux à cinq mots ; jamais un nom nu qui n'apprend rien : en lisant seules les expressions marquées d'une slide, on comprend ses lignes). Elle est EN OR dans un titre, un sous-titre ou un en-tête (titres, leads, titres de cartes ou de leviers) et EN BLANC GRAS dans un texte courant (lignes, détails, avantages et inconvénients, repères, citation) ; `*titre*` met en italique un titre d'œuvre (lecture, slide 8 seulement).
 - Hiérarchie du texte : le `claim` est la ligne qui porte l'idée, courte ; le `detail` l'explique, une taille en dessous. Ne répète pas l'un dans l'autre.
 
 Posture (impératif, toutes étapes).

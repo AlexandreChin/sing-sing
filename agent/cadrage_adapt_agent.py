@@ -266,7 +266,7 @@ _CAPS: dict[tuple[str, str], int] = {
     ("axe", "title"): 60, ("axe", "variable"): 60, ("axe", "position1"): 40, ("axe", "position2"): 40,
     ("axe", "thesis"): 100, ("axe", "premise"): 70,
     ("resume", "title"): 30, ("resume", "lead"): 88,
-    ("logique", "title"): 20, ("logique", "lead"): 56,
+    ("logique", "title"): 20, ("logique", "lead"): 60,
     ("moment", "title"): 32, ("moment", "lead"): 76, ("moment", "quote"): 190, ("moment", "reading"): 115,
     ("solution", "title"): 30, ("solution", "lead"): 72,
     ("limites", "title"): 28, ("limites", "lead"): 62,

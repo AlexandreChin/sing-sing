@@ -21,17 +21,17 @@
   "rows": [
    {
     "label": "Le constat",
-    "text": "Quatre décennies d'automatisation ont fait monter **les profits**, pas la prospérité partagée.",
+    "text": "Quatre décennies d'automatisation ont fait monter les profits, **pas la prospérité partagée**.",
     "icon": "book"
    },
    {
     "label": "L'explication",
-    "text": "**Aucun mécanisme** ne garantit que les gains de l'automatisation atteignent les travailleurs.",
+    "text": "**Aucun mécanisme ne garantit** que les gains de l'automatisation atteignent les travailleurs.",
     "icon": "lightbulb"
    },
    {
     "label": "La solution",
-    "text": "Cinq axes, dont **égaliser** l'imposition du travail et des logiciels.",
+    "text": "Cinq axes, dont **égaliser l'imposition** du travail et des logiciels.",
     "icon": "hierarchy"
    },
    {
@@ -48,20 +48,20 @@
  },
  "logique": {
   "title": "Un lien **rompu**",
-  "lead": "Les gains ne font plus monter les **salaires**.",
+  "lead": "Les gains de productivité ne font plus monter les salaires.",
   "cards": [
    {
-    "tag": "La croyance",
-    "claim": "Les gains de productivité sont censés se répercuter sur les **salaires**.",
+    "tag": "La **croyance**",
+    "claim": "Les gains de productivité sont censés se répercuter **sur les salaires**.",
     "clue": "**Effet d'entraînement** : la thèse des techno-optimistes."
    },
    {
-    "tag": "La rupture du lien",
-    "claim": "L'embauche suit la productivité **marginale**, que l'automatisation n'augmente pas.",
+    "tag": "La **rupture** du lien",
+    "claim": "L'embauche suit **la productivité marginale**, que l'automatisation n'augmente pas.",
     "clue": "**Productivité marginale** : ce qu'un salarié de plus ajoute."
    },
    {
-    "tag": "Ce qui en découle",
+    "tag": "Ce qui en **découle**",
     "claim": "Les gains vont aux profits, sauf si la technologie crée de **nouvelles tâches**.",
     "clue": "**Vers 1970** : l'automatisation continue, les nouvelles tâches se raréfient."
    }
@@ -89,22 +89,22 @@
   "rows": [
    {
     "label": "Données et concurrence",
-    "text": "Droits des consommateurs sur leurs **données**, taxe sur la publicité numérique.",
+    "text": "Droits des consommateurs sur **leurs données**, taxe sur la publicité numérique.",
     "icon": "shield"
    },
    {
     "label": "L'impôt",
-    "text": "**Égaliser** l'impôt sur le travail et sur le capital.",
+    "text": "**Égaliser l'impôt** sur le travail et sur le capital.",
     "icon": "bag"
    },
    {
     "label": "Les salariés et l'IA",
-    "text": "Les **associer** aux choix ; limiter l'IA non éprouvée pour recruter, surveiller.",
+    "text": "**Les associer aux choix** ; limiter l'IA non éprouvée pour recruter, surveiller.",
     "icon": "speech_bubble"
    },
    {
     "label": "La recherche",
-    "text": "Financer l'IA qui **complète** les travailleurs.",
+    "text": "**Financer l'IA qui complète** les travailleurs.",
     "icon": "lightbulb"
    },
    {
@@ -121,7 +121,7 @@
  },
  "limites": {
   "title": "Les limites de **la solution**",
-  "lead": "Deux raisons de douter que **les gains arrivent** aux salaires.",
+  "lead": "Deux raisons de douter que **les gains arrivent aux salaires**.",
   "cards": [
    {
     "claim": "Orienter l'IA ne garantit pas **de meilleurs salaires**.",
@@ -144,14 +144,14 @@
  },
  "leviers": {
   "title": "Trois leviers **en aval**",
-  "lead": "Ils portent sur **le partage** et son suivi, non sur la technologie.",
+  "lead": "Ils portent sur **le partage et son suivi**, non sur la technologie.",
   "levers": [
    {
-    "title": "Négocier la **part** du travail",
+    "title": "Négocier **la part du travail**",
     "detail": "Accords de branche liant salaires et gains. Dépend du rapport de force."
    },
    {
-    "title": "Verser **une part** du gain",
+    "title": "Verser **une part du gain**",
     "detail": "Intéressement : une prime liée aux gains de l'entreprise. Pèse sur les marges."
    },
    {
@@ -171,24 +171,24 @@
  },
  "boussole": {
   "title": "Le partage des gains doit-il être **obligatoire** ?",
-  "lead": "Laisser les entreprises s'y mettre, ou l'**imposer** par la loi.",
+  "lead": "Laisser les entreprises s'y mettre, ou **l'imposer par la loi**.",
   "pole1": "Engagements volontaires",
   "pole2": "Obligations légales",
   "options": [
    {
-    "question": "**Chacun** choisit",
-    "pro": "Ne décourage pas l'**investissement** dans la technologie.",
-    "con": "Celle qui partage est **désavantagée** face à celle qui refuse."
+    "question": "**Chacun choisit**",
+    "pro": "Ne décourage pas **l'investissement dans la technologie**.",
+    "con": "Celle qui partage **est désavantagée** face à celle qui refuse."
    },
    {
-    "question": "Un cadre **commun**",
+    "question": "**Un cadre commun**",
     "pro": "Le partage ne dépend plus du **bon vouloir** de chaque entreprise.",
-    "con": "Les entreprises **mobiles** peuvent quitter le pays qui l'impose."
+    "con": "Les entreprises **mobiles peuvent quitter le pays** qui l'impose."
    }
   ],
   "premise": {
    "title": "Au nom de **quoi** ?",
-   "text": "Ces arguments portent sur la manière. Si partager est **un devoir de justice** et que le **marché** ne le garantit pas suffisamment, un cadre s'impose ; sinon, rien ne l'exige.",
+   "text": "Ces arguments portent sur la manière. Si partager est **un devoir de justice** et que **le marché ne le garantit pas suffisamment**, un cadre s'impose ; sinon, rien ne l'exige.",
    "reading": "de Rawls (*Théorie de la justice*) à Nozick (*Anarchie, État et utopie*).",
    "label": "La question de fond"
   }

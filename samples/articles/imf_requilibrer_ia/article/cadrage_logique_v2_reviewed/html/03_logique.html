@@ -449,14 +449,15 @@ body {
 .hd h1 strong { color: #d4aa00; font-weight: 900; }
 .hd p { margin-top: 20px; font-size: 32px; line-height: 1.25; font-weight: 500; color: #bdbdbd; text-wrap: pretty; }
 .hd p strong { color: #d4aa00; font-weight: 700; }
+.detail strong, .look .src strong { color: #fff; font-weight: 700; }   /* text: white bold; gold is for titles and headers */
 
 .step { margin-top: 0; padding: 12px 30px 14px; display: flex; flex-direction: row; gap: 24px; align-items: baseline; }
 .step + .step { margin-top: 14px; }
 .step .n { flex: none; width: 60px; font-size: 36px; font-weight: 900; color: #d4aa00; font-variant-numeric: tabular-nums; }
 .step .b { flex: 1; }
-.step .tag { margin-bottom: 6px; }
-.step .claim { font-size: 30px; line-height: 1.2; }
-.step .look { margin-top: 12px; padding-top: 12px; font-size: 25px; }
+.step .claim { font-size: 32px; line-height: 1.2; }                  /* the step's name, as the claim of slide 6's cards */
+.step .detail { margin-top: 6px; font-size: 28px; line-height: 1.25; }  /* what the step says, as slide 6's detail line */
+.step .look { margin-top: 12px; padding-top: 12px; font-size: 26px; }
 
 .step { position: relative; }
 .step .n { width: 36px; font-size: 0; }
@@ -473,22 +474,22 @@ body {
   <div class="company-name">Sing<br>Sing</div>
   <div class="stage">
     <span class="kick"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>Le raisonnement de l'article</span>
-    <div class="hd"><div class="mt"><h1>Un lien <strong>rompu</strong></h1><p>Les gains ne font plus monter les <strong>salaires</strong>.</p></div></div>
+    <div class="hd"><div class="mt"><h1>Un lien <strong>rompu</strong></h1><p>Les gains de productivité ne font plus monter les salaires.</p></div></div>
     <div style="height:6px"></div>
     <div class="card step s1">
       <span class="n"></span>
-      <div class="b"><div class="tag">La croyance</div>
-      <div class="claim">Les gains de productivité sont censés se répercuter sur les <strong>salaires</strong>.</div>
+      <div class="b"><div class="claim">La <strong>croyance</strong></div>
+      <div class="detail">Les gains de productivité sont censés se répercuter <strong>sur les salaires</strong>.</div>
       <div class="look"><span class="src"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"></circle><path d="M20 20l-4.2-4.2"></path></svg><span><strong>Effet d'entraînement</strong>&nbsp;: la thèse des techno⁠-⁠optimistes.</span></span></div></div>
     </div><div class="card step s2">
       <span class="n"></span>
-      <div class="b"><div class="tag">La rupture du lien</div>
-      <div class="claim">L'embauche suit la productivité <strong>marginale</strong>, que l'automatisation n'augmente pas.</div>
+      <div class="b"><div class="claim">La <strong>rupture</strong> du lien</div>
+      <div class="detail">L'embauche suit <strong>la productivité marginale</strong>, que l'automatisation n'augmente pas.</div>
       <div class="look"><span class="src"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"></circle><path d="M20 20l-4.2-4.2"></path></svg><span><strong>Productivité marginale</strong>&nbsp;: ce qu'un salarié de plus ajoute.</span></span></div></div>
     </div><div class="card step s3">
       <span class="n"></span>
-      <div class="b"><div class="tag">Ce qui en découle</div>
-      <div class="claim">Les gains vont aux profits, sauf si la technologie crée de <strong>nouvelles tâches</strong>.</div>
+      <div class="b"><div class="claim">Ce qui en <strong>découle</strong></div>
+      <div class="detail">Les gains vont aux profits, sauf si la technologie crée de <strong>nouvelles tâches</strong>.</div>
       <div class="look"><span class="src"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"></circle><path d="M20 20l-4.2-4.2"></path></svg><span><strong>Vers 1970</strong>&nbsp;: l'automatisation continue, les nouvelles tâches se raréfient.</span></span></div></div>
     </div>
   </div>

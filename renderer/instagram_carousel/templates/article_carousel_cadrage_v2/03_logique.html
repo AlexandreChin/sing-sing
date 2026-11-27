@@ -12,14 +12,15 @@
 .hd h1 strong { color: #d4aa00; font-weight: 900; }
 .hd p { margin-top: 20px; font-size: 32px; line-height: 1.25; font-weight: 500; color: #bdbdbd; text-wrap: pretty; }
 .hd p strong { color: #d4aa00; font-weight: 700; }
+.detail strong, .look .src strong { color: #fff; font-weight: 700; }   /* text: white bold; gold is for titles and headers */
 
 .step { margin-top: 0; padding: 12px 30px 14px; display: flex; flex-direction: row; gap: 24px; align-items: baseline; }
 .step + .step { margin-top: 14px; }
 .step .n { flex: none; width: 60px; font-size: 36px; font-weight: 900; color: #d4aa00; font-variant-numeric: tabular-nums; }
 .step .b { flex: 1; }
-.step .tag { margin-bottom: 6px; }
-.step .claim { font-size: 30px; line-height: 1.2; }
-.step .look { margin-top: 12px; padding-top: 12px; font-size: 25px; }
+.step .claim { font-size: 32px; line-height: 1.2; }                  /* the step's name, as the claim of slide 6's cards */
+.step .detail { margin-top: 6px; font-size: 28px; line-height: 1.25; }  /* what the step says, as slide 6's detail line */
+.step .look { margin-top: 12px; padding-top: 12px; font-size: 26px; }
 
 .step { position: relative; }
 .step .n { width: 36px; font-size: 0; }
@@ -40,8 +41,8 @@
     <div style="height:6px"></div>
     {% for c in cards %}<div class="card step s{{ loop.index }}">
       <span class="n"></span>
-      <div class="b"><div class="tag">{{ c.tag }}</div>
-      <div class="claim">{{ c.claim | md_bold }}</div>
+      <div class="b"><div class="claim">{{ c.tag | md_bold }}</div>
+      <div class="detail">{{ c.claim | md_bold }}</div>
       {% if c.clue %}{{ look(c.clue) }}{% endif %}</div>
     </div>{% endfor %}
   </div>
