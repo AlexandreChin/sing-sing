@@ -164,7 +164,7 @@ def test_a_cap_is_hard_in_characters_without_the_gold_marks():
     cap = agent._CAPS[("resume", "title")]
     assert any("resume.title" in e for e in hard("resume", title="x" * (cap + 1)))
     assert hard("resume", title="**" + "x" * cap + "**") == []
-    assert any("limites.lead" in e for e in hard("limites", lead="mot " * 20))
+    assert any("limites.lead" in e for e in hard("limites", lead="mot " * 31))
 
 
 def test_a_part_of_a_row_or_a_card_has_its_own_cap():

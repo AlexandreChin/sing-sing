@@ -17,7 +17,7 @@
  },
  "resume": {
   "title": "Le **partage** des gains de l'IA",
-  "lead": "Selon Acemoglu et Johnson, ce partage dépend d'une IA qui **remplace ou complète**.",
+  "lead": "Selon Acemoglu et Johnson, la **prospérité partagée** dépend d'une IA qui remplace ou complète.",
   "rows": [
    {
     "label": "Le constat",
@@ -26,7 +26,7 @@
    },
    {
     "label": "L'explication",
-    "text": "**Aucun mécanisme ne garantit** que les gains de l'automatisation atteignent les travailleurs.",
+    "text": "**Aucun mécanisme** ne garantit le partage des gains de l'automatisation.",
     "icon": "lightbulb"
    },
    {
@@ -115,23 +115,23 @@
   ],
   "reflex": {
    "lens": "Causalité",
-   "question": "Orienter l'IA suffit-il à partager les gains ?",
+   "question": "Orienter l'IA suffit-il à garantir le partage des gains ?",
    "here": "Les cinq axes orientent l'IA ; seul l'impôt touche à la répartition."
   }
  },
  "limites": {
-  "title": "Les limites de **la solution**",
-  "lead": "Deux raisons de douter que **les gains arrivent aux salaires**.",
+  "title": "Les objections **possibles**",
+  "lead": "Deux réserves possibles sur **l'égalisation de l'impôt** entre travail et capital, pour que l'IA complète les travailleurs.",
   "cards": [
    {
-    "claim": "Orienter l'IA ne garantit pas **de meilleurs salaires**.",
-    "detail": "Les salaires dépendent aussi du rapport de force.",
-    "clue": "**OCDE** : part des salaires dans la valeur ajoutée, à comparer à la productivité.",
+    "claim": "Égaliser l'impôt peut **freiner l'investissement**.",
+    "detail": "Un capital plus taxé peut investir moins, ou partir ailleurs.",
+    "clue": "**OCDE** : taux d'imposition du capital et du travail, par pays.",
     "icon": "roots"
    },
    {
-    "claim": "Le gain peut passer **dans les prix**, pas dans les salaires.",
-    "detail": "Une baisse des prix profite à tous, salariés ou non.",
+    "claim": "Même égalisé, l'impôt ne règle pas **le partage du gain**.",
+    "detail": "Ce partage dépend de **nombreux facteurs** : droit, concurrence, accords, rapports de force…",
     "clue": "**Insee** : comptes nationaux, partage de la valeur ajoutée entre salaires et marges.",
     "icon": "hierarchy"
    }
@@ -144,7 +144,7 @@
  },
  "leviers": {
   "title": "Trois leviers **en aval**",
-  "lead": "Ils portent sur **le partage et son suivi**, non sur la technologie.",
+  "lead": "Ils portent sur le **partage des gains**, pas sur la technologie.",
   "levers": [
    {
     "title": "Négocier **la part du travail**",

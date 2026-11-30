@@ -265,11 +265,11 @@ _REFLEX_CAPS = {"question": 58, "here": 68}      # one line each, on the reflex 
 _CAPS: dict[tuple[str, str], int] = {
     ("axe", "title"): 60, ("axe", "variable"): 60, ("axe", "position1"): 40, ("axe", "position2"): 40,
     ("axe", "thesis"): 100, ("axe", "premise"): 70,
-    ("resume", "title"): 30, ("resume", "lead"): 88,
+    ("resume", "title"): 30, ("resume", "lead"): 91,
     ("logique", "title"): 20, ("logique", "lead"): 60,
     ("moment", "title"): 32, ("moment", "lead"): 76, ("moment", "quote"): 190, ("moment", "reading"): 115,
     ("solution", "title"): 30, ("solution", "lead"): 72,
-    ("limites", "title"): 28, ("limites", "lead"): 62,
+    ("limites", "title"): 28, ("limites", "lead"): 120,
     ("leviers", "title"): 22, ("leviers", "lead"): 68,
     ("boussole", "title"): 50, ("boussole", "lead"): 68, ("boussole", "pole1"): 24, ("boussole", "pole2"): 24,
     ("boussole", "question1"): 18, ("boussole", "question2"): 18,
@@ -289,7 +289,7 @@ _CAPS[("resume", "here")] = _CAPS[("solution", "here")] = 76
 # « a | b | c » fields: (step, field without its digit) → one cap per part
 _PART_CAPS: dict[tuple[str, str], tuple[int, ...]] = {
     ("resume", "row"): (18, 106), ("solution", "row"): (22, 78),
-    ("logique", "card"): (18, 80, 74), ("limites", "card"): (58, 66, 115),
+    ("logique", "card"): (18, 80, 74), ("limites", "card"): (58, 92, 115),
     ("leviers", "lever"): (28, 80), ("leviers", "lever_note"): (6, 50),
 }
 _PART_NAMES = {("resume", "row"): ("label", "text"), ("solution", "row"): ("label", "text"),

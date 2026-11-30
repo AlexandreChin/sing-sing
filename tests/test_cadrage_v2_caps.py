@@ -59,7 +59,7 @@ def worst_case_deck(seed: int = 0) -> dict:
     for c in d["logique"]["cards"]:
         c["tag"], c["claim"], c["clue"] = (_chars(rng, n) for n in parts[("logique", "card")])
     # the pairs of cards that use the whole room (6 lines of claims and details, 3 to 4 of clues): the approved deck's own, and two others
-    pairs = [((52, 49, 115), (57, 66, 50)), ((57, 66, 115), (48, 49, 56)), ((57, 66, 115), (52, 49, 56))]
+    pairs = [((54, 92, 115), (57, 54, 50)), ((57, 66, 115), (48, 49, 56)), ((57, 66, 115), (52, 49, 56))]
     for c, (a, b, clue) in zip(d["limites"]["cards"], rng.sample(list(pairs[seed % 3]), 2)):
         c["claim"], c["detail"], c["clue"] = _chars(rng, a), _chars(rng, b), _chars(rng, clue)
     for lever in d["leviers"]["levers"]:
