@@ -274,7 +274,7 @@ _CAPS: dict[tuple[str, str], int] = {
     ("boussole", "title"): 50, ("boussole", "lead"): 68, ("boussole", "pole1"): 24, ("boussole", "pole2"): 24,
     ("boussole", "question1"): 18, ("boussole", "question2"): 18,
     ("boussole", "pro1"): 62, ("boussole", "con1"): 62, ("boussole", "pro2"): 62, ("boussole", "con2"): 62,
-    ("boussole", "premise_title"): 28, ("boussole", "premise_text"): 170, ("boussole", "premise_reading"): 100, ("boussole", "premise_label"): 38,
+    ("boussole", "premise_title"): 28, ("boussole", "premise_text"): 171, ("boussole", "premise_reading"): 190, ("boussole", "premise_label"): 38,
     ("hook", "title"): 84, ("hook", "signature"): 52, ("hook", "article_title"): 44, ("hook", "article_ref"): 42,
     ("hook", "tagline"): 54,
 }

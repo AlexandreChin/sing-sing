@@ -188,8 +188,8 @@
   ],
   "premise": {
    "title": "Au nom de **quoi** ?",
-   "text": "Ces arguments portent sur la manière. Si partager est **un devoir de justice** et que **le marché ne le garantit pas suffisamment**, un cadre s'impose ; sinon, rien ne l'exige.",
-   "reading": "de Rawls (*Théorie de la justice*) à Nozick (*Anarchie, État et utopie*).",
+   "text": "Ces arguments portent sur la manière. Si partager est **un devoir de justice** et que **le marché n'y suffit pas**, il faut revoir les règles du jeu ; sinon, rien ne le justifie.",
+   "reading": "Rawls (*Théorie de la justice*) : partager les fruits de la coopération au profit des plus défavorisés ; Nozick (*Anarchie, État et utopie*) : ce que chacun a acquis légitimement lui appartient.",
    "label": "La question de fond"
   }
  }
