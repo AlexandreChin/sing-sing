@@ -19,9 +19,9 @@
 .pointer::before { content: ''; position: absolute; inset: 0; background: #d4aa00; clip-path: polygon(0 0, 100% 0, 50% 100%); }
 .pointer .perch { right: auto; left: 50%; top: -55px; transform: translateX(-50%); }
 .poles { display: flex; justify-content: space-between; margin-top: 14px; font-size: 24px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #a8a8a8; }
-.opts { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 18px; }
+.opts { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; margin-top: 18px; }
 .opts .card { margin-top: 0; padding: 20px 26px 22px; }
-.opts .claim { font-size: 32px; white-space: nowrap; }
+.opts .claim { font-size: 28px; white-space: nowrap; }
 .pc { margin-top: 14px; padding-top: 14px; border-top: 1px solid #2c2c2c; display: flex; flex-direction: column; gap: 14px; }
 .pc .it { display: flex; gap: 14px; align-items: flex-start; }
 .pc svg { width: 40px; height: 40px; flex: none; margin-top: 1px; }
@@ -33,7 +33,7 @@
 .trancher .look .src + .src { margin-top: 12px; }
 
 /* under the gauge: the question the arbitrage rests on, set apart by a quiet bar, not a card */
-.premise { margin-top: 22px; padding: 4px 0 6px 24px; border-left: 3px solid rgba(212,170,0,.6); text-align: left; position: relative; }
+.premise { margin-top: 72px; padding: 4px 0 6px 24px; border-left: 3px solid rgba(212,170,0,.6); text-align: left; position: relative; }
 .premise .pl { display: flex; align-items: center; gap: 10px; margin: 0 0 10px 0; font-size: 20px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #d4aa00; }
 .premise .pl svg { width: 24px; height: 24px; flex: none; stroke: #d4aa00; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .premise .pq { font-size: 44px; font-weight: 900; line-height: 1.1; letter-spacing: -0.02em; color: #fff; }
@@ -56,9 +56,9 @@
     <span class="kick"><svg viewBox="0 0 24 24">{{ ICONS.help | safe }}</svg>{{ kicker }}</span>
     <div class="hd"><div class="mt"><h1>{{ title | md_bold }}</h1>{% if lead %}<p>{{ lead | md_bold }}</p>{% endif %}</div></div>
     <div class="gauge"><div class="track"><div class="pointer">{% include '_perch.html' %}</div></div>
-      <div class="poles"><span>{{ pole1 }}</span><span>{{ pole2 }}</span></div></div>
+</div>
     <div class="opts">{% for p in options %}<div class="card">
-      <div class="claim">{{ p.question | md_bold }}</div>
+      <div class="claim">{{ pole1 if loop.first else pole2 }}</div>
       <div class="pc">
         <div class="it"><svg viewBox="0 0 24 24" aria-label="Pour"><circle cx="12" cy="12" r="11" fill="#d4aa00"/><path d="M6.5 12.5l4 4 7-8" fill="none" stroke="#0a0a0a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="detail">{{ p.pro | md_bold }}</div></div>
         <div class="it"><svg viewBox="0 0 24 24" aria-label="Contre"><circle cx="12" cy="12" r="10.2" fill="none" stroke="#d4aa00" stroke-width="1.8"/><path d="M8.2 8.2l7.6 7.6M15.8 8.2l-7.6 7.6" fill="none" stroke="#d4aa00" stroke-width="2.4" stroke-linecap="round"/></svg><div class="detail">{{ p.con | md_bold }}</div></div>
