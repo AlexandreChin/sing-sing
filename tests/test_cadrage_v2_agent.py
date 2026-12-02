@@ -16,6 +16,12 @@ from tests._carousel_steps_fixtures import full
 DECK = json.loads(Path("tests/fixtures/cadrage_v2_deck.json").read_text(encoding="utf-8"))
 ARTICLE = Path("samples/articles/imf_requilibrer_ia/article.txt").read_text(encoding="utf-8")
 PROMPTS = Path("agent/prompts/cadrage_steps")
+PLAN = Path("tests/fixtures/cadrage_plan_dette.md").read_text(encoding="utf-8")
+
+
+def _with_plan(tmp_path: Path, text: str = PLAN) -> None:
+    """The author's plan, beside the step folder: the run writes none of its own once it is there."""
+    (tmp_path / "plan.md").write_text(text, encoding="utf-8")
 
 
 def _note(n: dict | None) -> str:
@@ -90,6 +96,13 @@ def test_the_shared_prompt_lists_every_step():
                  "La boussole", "L'accroche", "La rédaction"):
         assert name in shared, name
     assert "Dix étapes" in shared and "9 slides" in shared
+
+
+def test_the_shared_prompt_tells_every_step_how_to_use_the_plan():
+    shared = (PROMPTS / "0_shared.md").read_text(encoding="utf-8")
+    for rule in ("Écris POUR la ligne de ta slide", "Ne reprends jamais l'idée qu'une autre slide porte",
+                 "Reprends ce que la ligne précédente te passe", "Garde le degré de certitude du média", "Question finale"):
+        assert rule in shared, rule
 
 
 def test_a_prompt_never_types_a_cap():
@@ -325,6 +338,9 @@ class FakeCalls:
 
     def __call__(self, user_message, schema, validator, no_api=False, label="", system=None):
         self.labels.append(label)
+        if label == "plan":
+            self.errors[label] = validator({"plan": PLAN})
+            return {"plan": PLAN}
         fields = copy.deepcopy(FIELDS[label])
         data = ({"options": [{**fields, "reason": "r"}, {**fields, "reason": "r2"}, {**fields, "reason": "r3"}],
                  "recommended": [0]} if label != "writing" else fields)
@@ -340,6 +356,7 @@ def fake(monkeypatch):
 
 
 def test_unattended_runs_ten_steps_and_rebuilds_the_deck(fake, tmp_path):
+    _with_plan(tmp_path)
     pres = agent.adapt(full(), steps_dir=tmp_path / "adapt_steps", article_text=ARTICLE)
     assert fake.labels == [s.name for s in agent.STEPS]
     assert all(e == [] for e in fake.errors.values())
@@ -354,6 +371,7 @@ def test_guided_pauses_at_the_axe(fake, tmp_path, capsys):
 
 
 def test_a_pick_then_a_fix_rewrites_one_field_without_regenerating(fake, tmp_path):
+    _with_plan(tmp_path)
     steps = tmp_path / "adapt_steps"
     agent.adapt(full(), steps_dir=steps)
     before = list(fake.labels)
@@ -365,6 +383,7 @@ def test_a_pick_then_a_fix_rewrites_one_field_without_regenerating(fake, tmp_pat
 
 
 def test_fix_reaches_the_axe_and_the_reflex(fake, tmp_path):
+    _with_plan(tmp_path)
     steps = tmp_path / "adapt_steps"
     agent.adapt(full(), steps_dir=steps)
     before = list(fake.labels)
@@ -376,6 +395,7 @@ def test_fix_reaches_the_axe_and_the_reflex(fake, tmp_path):
 
 
 def test_a_later_step_receives_the_axe(fake, tmp_path, monkeypatch):
+    _with_plan(tmp_path)
     messages = []
     monkeypatch.setattr(agent, "_call_with_retry",
                         lambda msg, *a, **kw: messages.append(msg) or fake(msg, *a, **kw))
@@ -433,6 +453,7 @@ def test_a_folder_from_before_the_axe_is_moved_aside(tmp_path):
 
 
 def test_a_nine_slide_folder_is_left_alone(fake, tmp_path):
+    _with_plan(tmp_path)
     steps = tmp_path / "adapt_steps"
     agent.adapt(full(), steps_dir=steps)
     before = sorted(p.name for p in steps.iterdir())
@@ -453,3 +474,166 @@ def test_a_seven_slide_folder_regenerates_from_the_axe(fake, tmp_path):
 def test_a_picked_step_is_not_compared_with_its_own_reflex():
     fr = {**_fragments_until("solution"), "solution": agent.to_fragment(agent.STEP_BY_NAME["solution"], opt("solution"))}
     assert not any("repeats the reflex" in f for f in flags("solution", fr))
+
+
+# ── the plan: written after the axe, read before every other step ──────────
+
+def test_an_unattended_run_writes_the_plan_after_the_axe_and_stops(fake, tmp_path, capsys):
+    steps = tmp_path / "adapt_steps"
+    assert agent.adapt(full(), steps_dir=steps, article_text=ARTICLE) is None
+    assert fake.labels == ["axe", "plan"]
+    assert (tmp_path / "plan.md").read_text(encoding="utf-8").strip() == PLAN.strip()
+    assert not (steps / "2_resume.json").exists()
+    assert "Awaiting the plan" in capsys.readouterr().err
+
+
+def test_a_guided_run_writes_the_plan_once_the_axe_is_picked_and_stops(fake, tmp_path, capsys):
+    steps = tmp_path / "adapt_steps"
+    assert agent.adapt(full(), steps_dir=steps, guided=True, article_text=ARTICLE) is None
+    assert fake.labels == ["axe"] and not (tmp_path / "plan.md").exists()      # the axe awaits its pick first
+    agent.choose(full(), steps, "axe", ["a"], {}, article_text=ARTICLE)
+    assert agent.adapt(full(), steps_dir=steps, guided=True, article_text=ARTICLE) is None
+    assert fake.labels == ["axe", "plan"] and (tmp_path / "plan.md").exists()
+    assert "Awaiting the plan" in capsys.readouterr().err
+    assert not (steps / "2_resume.json").exists()
+
+
+def test_a_rerun_with_the_plan_present_goes_on_and_writes_no_new_plan(fake, tmp_path):
+    steps = tmp_path / "adapt_steps"
+    agent.adapt(full(), steps_dir=steps, stop_after="axe", article_text=ARTICLE)
+    (tmp_path / "plan.md").write_text(PLAN, encoding="utf-8")
+    pres = agent.adapt(full(), steps_dir=steps, article_text=ARTICLE)
+    assert pres is not None and "plan" not in fake.labels
+    assert fake.labels[:2] == ["axe", "resume"]
+
+
+def test_an_empty_plan_is_written_again(fake, tmp_path):
+    steps = tmp_path / "adapt_steps"
+    (tmp_path / "plan.md").write_text("  \n", encoding="utf-8")
+    assert agent.adapt(full(), steps_dir=steps) is None
+    assert fake.labels == ["axe", "plan"] and (tmp_path / "plan.md").read_text(encoding="utf-8").strip()
+
+
+def test_a_later_step_receives_the_plan_as_text(fake, tmp_path, monkeypatch):
+    _with_plan(tmp_path)
+    messages = []
+    monkeypatch.setattr(agent, "_call_with_retry",
+                        lambda msg, *a, **kw: messages.append(msg) or fake(msg, *a, **kw))
+    agent.adapt(full(), steps_dir=tmp_path / "adapt_steps", stop_after="resume")
+    axe_message, resume_message = messages
+    assert "PLAN (fixé par l'auteur" not in axe_message
+    assert "PLAN (fixé par l'auteur" in resume_message and PLAN.strip() in resume_message
+    chosen = resume_message.split("CHOIX FIXÉS (ne les réécris pas) :")[1].split("PLAN (fixé")[0]
+    assert '"plan"' not in chosen
+
+
+def test_an_edited_plan_reruns_the_later_steps_and_keeps_the_axe(fake, tmp_path):
+    _with_plan(tmp_path)
+    steps = tmp_path / "adapt_steps"
+    agent.adapt(full(), steps_dir=steps, stop_after="resume")
+    assert fake.labels == ["axe", "resume"]
+    (tmp_path / "plan.md").write_text(PLAN.replace("Dette pour des projets communs", "Dette pour investir"),
+                                      encoding="utf-8")
+    agent.adapt(full(), steps_dir=steps, stop_after="resume")
+    assert fake.labels == ["axe", "resume", "resume"]
+    assert any(p.name.startswith("stale_") for p in steps.iterdir())
+
+
+def test_the_same_plan_reruns_nothing(fake, tmp_path):
+    _with_plan(tmp_path)
+    steps = tmp_path / "adapt_steps"
+    agent.adapt(full(), steps_dir=steps)
+    agent.adapt(full(), steps_dir=steps)
+    assert fake.labels == [s.name for s in agent.STEPS]
+
+
+def test_choose_refuses_a_step_after_the_axe_when_there_is_no_plan(fake, tmp_path):
+    steps = tmp_path / "adapt_steps"
+    agent.adapt(full(), steps_dir=steps, stop_after="axe")
+    with pytest.raises(agent.ChoiceError, match="no plan"):
+        agent.choose(full(), steps, "resume", ["a"], {})
+
+
+def test_with_no_folder_the_plan_is_generated_and_used(fake):
+    pres = agent.adapt(full(), article_text=ARTICLE)
+    assert pres is not None and fake.labels[:3] == ["axe", "plan", "resume"]
+
+
+# ── wording the author refuses: a number reference, a recurring formula, a lever's limit, a generic tag ──
+
+def test_a_card_step_or_slide_is_never_cited_by_its_number():
+    for text in ("Dans la carte 2, cherchez le mot.", "L'étape 2 suppose un effort.", "Voir la slide 5.", "À la carte 3 : un chiffre."):
+        assert any("by its number" in e for e in hard("moment", here=text)), text
+    assert not any("by its number" in e for e in hard("moment", here="Regardez la période (2017-2025)."))
+
+
+def test_a_recurring_formula_is_refused_outside_quotes_and_allowed_inside():
+    assert any("argument en petit" in e for e in hard("moment", reading="**C'est l'argument en petit** : le déficit vient des recettes."))
+    assert any("portent sur la manière" in e for e in hard("boussole", premise_text="Ces arguments portent sur la manière. Si le gain suit, la dette monte."))
+    assert any("rien n'y oblige" in e for e in hard("leviers", here="Tous trois reposent sur l'accord : rien n'y oblige."))
+    assert not any("argument en petit" in e for e in hard("moment", reading="Le texte dit : « c'est l'argument en petit »."))
+
+
+def test_the_media_own_words_are_not_checked_for_formulas():
+    assert not any("uses" in e for e in hard("moment", quote="Ces arguments portent sur la manière."))
+    assert not any("uses" in e for e in hard("hook", title="Rien ne les impose."))
+
+
+def test_a_lever_says_how_it_acts_never_its_limit():
+    assert any("never its limit" in e for e in hard("leviers", lever1="Un comité | Cadre la dette. Dépend de son mandat."))
+    assert any("never its limit" in e for e in hard("leviers", lever2="Une règle | Fixe un plafond, mais bride les projets."))
+    assert any("never its limit" in e for e in hard("leviers", lever3="Une revoyure | Révise le rythme ; suppose un accord."))
+    assert not any("never its limit" in e for e in hard("leviers", lever1="Un comité | Un comité indépendant fixe chaque année le plafond de dette."))
+
+
+def test_a_generic_card_tag_is_flagged_not_blocked():
+    card = "Le **mécanisme** | L'écart se creuse. | **2017** : un chiffre."
+    assert hard("logique", card1=card) == [] or not any("generic" in e for e in hard("logique", card1=card))
+    assert any("generic role" in f for f in flags("logique", card1=card))
+    assert not any("generic role" in f for f in flags("logique", card1="L'**écart** de revenus | L'écart se creuse. | **2017** : un chiffre."))
+
+
+# ── a reflex names something precise of its own slide, and asks what the slide does not show ──
+
+def test_a_reflex_that_would_fit_any_article_is_refused():
+    generic = dict(question="Qu'est-ce qui se vérifie, et qu'est-ce qui se choisit ?",
+                   here="Le constat se mesure, l'explication est une lecture, la solution un choix.")
+    assert any("generic" in e for e in hard("resume", **generic))
+
+
+def test_a_reflex_that_names_a_figure_or_term_of_the_slide_passes():
+    precise = dict(question="Que vérifier dans les profits, et que choisir ?",
+                   here="La hausse des profits se vérifie ; égaliser l'imposition est un choix.")
+    assert not any("generic" in e for e in hard("resume", **precise))
+
+
+def test_a_question_restating_the_slide_is_flagged_not_blocked():
+    fields = dict(quote="Un déficit plus élevé pousserait à de nouveaux efforts budgétaires.",
+                  question="Un déficit plus élevé pousse-t-il à de nouveaux efforts budgétaires ?",
+                  here="La phrase enchaîne un déficit plus élevé et de nouveaux efforts.")
+    assert not any("restates" in e for e in hard("moment", **fields))
+    assert any("restates what the slide already says" in f for f in flags("moment", **fields))
+    asking = dict(fields, question="D'où vient le chiffre de ces efforts budgétaires ?")
+    assert not any("restates" in f for f in flags("moment", **asking))
+
+
+# ── the hook: a source line that says something, a promise that is a phrase ──
+
+def test_the_article_title_may_not_repeat_the_hook_title():
+    title = "**La dette** doit être un instrument au service de nos objectifs collectifs"
+    assert any("repeats the hook title" in e for e in hard("hook", title=title,
+               article_title="« La dette doit être un instrument au service de nos objectifs collectifs »"))
+    assert not any("repeats" in e for e in hard("hook", title=title, article_title="Entretien avec Eric Heyer"))
+
+
+def test_the_first_tagline_line_is_a_phrase_not_a_list_of_words():
+    assert any("list of words" in e for e in hard("hook", tagline="Déficit, dette, investir :\n**à vous de trancher**."))
+    assert not any("list of words" in e for e in hard("hook", tagline="Comprendre le risque d'engrenage :\n**à vous de trancher**."))
+
+
+def test_the_summary_reflex_is_never_the_catch_all_lens():
+    fields = dict(lens="Fait ou opinion", question="Que vérifier dans les profits, et que choisir ?",
+                  here="La hausse des profits se vérifie ; égaliser l'imposition est un choix.")
+    assert any("fits any summary" in e for e in hard("resume", **fields))
+    assert not any("fits any summary" in e for e in hard("resume", **dict(fields, lens="Sources")))
+    assert not any("fits any summary" in e for e in hard("logique", **fields))

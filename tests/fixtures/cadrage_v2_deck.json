@@ -41,9 +41,9 @@
    }
   ],
   "reflex": {
-   "lens": "Fait ou opinion",
-   "question": "Qu'est-ce qui se vérifie, et qu'est-ce qui se choisit ?",
-   "here": "Le constat se mesure, l'explication est une lecture, la solution un choix."
+   "lens": "Sources",
+   "question": "Qui a mesuré la hausse des profits ?",
+   "here": "Dans « Le constat », cherchez qui chiffre ces quatre décennies de profits."
   }
  },
  "logique": {
@@ -61,7 +61,7 @@
     "clue": "**Productivité marginale** : ce qu'un salarié de plus ajoute."
    },
    {
-    "tag": "Ce qui en **découle**",
+    "tag": "Les **profits**",
     "claim": "Les gains vont aux profits, sauf si la technologie crée de **nouvelles tâches**.",
     "clue": "**Vers 1970** : l'automatisation continue, les nouvelles tâches se raréfient."
    }
@@ -148,15 +148,15 @@
   "levers": [
    {
     "title": "Négocier **la part du travail**",
-    "detail": "Accords de branche liant salaires et gains. Dépend du rapport de force."
+    "detail": "Des accords de branche fixent la part des gains qui revient aux salaires."
    },
    {
     "title": "Verser **une part du gain**",
-    "detail": "Intéressement : une prime liée aux gains de l'entreprise. Pèse sur les marges."
+    "detail": "Une prime d'intéressement verse aux salariés une part des gains de l'entreprise."
    },
    {
     "title": "Mesurer **par branche**",
-    "detail": "Publier la part des salaires par branche. Suppose des données fines.",
+    "detail": "Chaque branche publie la part des salaires, ce qui rend le partage visible.",
     "note": {
      "kind": "source",
      "text": "Par pays, l'**OIT** et l'**OCDE** la publient déjà."
@@ -166,7 +166,7 @@
   "reflex": {
    "lens": "Équilibre",
    "question": "Ces leviers suffisent-ils sans obligation ?",
-   "here": "Tous trois reposent sur l'accord des parties : rien n'y oblige."
+   "here": "Tous trois reposent sur l'accord des parties."
   }
  },
  "boussole": {
@@ -188,8 +188,8 @@
   ],
   "premise": {
    "title": "Au nom de **quoi** ?",
-   "text": "Ces arguments portent sur la manière. Si partager est **un devoir de justice** et que **le marché n'y suffit pas**, il faut revoir les règles du jeu ; sinon, rien ne le justifie.",
-   "reading": "Rawls (*Théorie de la justice*) : partager les fruits de la coopération au profit des plus défavorisés ; Nozick (*Anarchie, État et utopie*) : ce que chacun a acquis légitimement lui appartient.",
+   "text": "Tout dépend de ce qu'on attend du partage : un devoir de justice, ou ce que le marché fait déjà.",
+   "reading": "",
    "label": "La question de fond"
   }
  }

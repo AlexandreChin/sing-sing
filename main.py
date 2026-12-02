@@ -143,7 +143,7 @@ def _report_stop(steps_dir: Path, stop_after: str | None, guided: bool = False,
     if pending:
         print(f"Awaiting a choice: python main.py choose {steps_dir.parent} {pending} --pick <ids>\n"
               f"then rerun {command} with --guided", file=sys.stderr)
-    else:
+    elif stop_after:
         print(f"Stopped after {stop_after}: review or edit the step files in {steps_dir}, then rerun "
               f"without --stop-after — the steps after it are rebuilt from your version.", file=sys.stderr)
 

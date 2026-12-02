@@ -17,7 +17,8 @@ uv sync
 python main.py produce <article.txt> [--format instagram_carousel_optimized] [--no-api] [--render] [--instructions-file <path>] [--stop-after <step>] [--guided]
 
 # The other carousel archetype, CADRAGE & LOGIQUE (9 slides, for opinion pieces) — same loop,
-# steps: axe resume logique moment solution limites leviers boussole hook (then `writing`, no pause)
+# steps: axe resume logique moment solution limites leviers boussole hook (then `writing`, no pause);
+# after the axe the run writes <fmt_dir>/plan.md and stops: correct it by hand, then rerun the same command
 python main.py produce <video.txt> --format cadrage_logique --guided [--no-api] [--render] [--medium …] [--title …] [--source …]
 
 # The TEMPS LONG archetype (7 slides, for a position that the perspective of time helps analyse; steps: axe position tournants episodes lecture pieges hook, then `writing`, no pause)
@@ -73,12 +74,14 @@ agent/
   instagram_carousel_adapt_agent.py    adapt(): ArticleFullAnalysis → carousel presentation, assembled from the 8 guided steps
   instagram_carousel_simplify_agent.py simplify_carousel(): shrink an existing carousel
   newsletter_adapt_agent.py            adapt(): ArticleFullAnalysis → newsletter prose
-  cadrage_adapt_agent.py               adapt() for cadrage_logique: its own guided steps (prompts/cadrage_steps/), choose/more/fix
+  cadrage_adapt_agent.py               adapt() for cadrage_logique: its own guided steps (prompts/cadrage_steps/), choose/more/fix;
+                                       writes plan.md after the axe (generate_plan) and stops until the author has corrected it
   temps_long_adapt_agent.py            adapt() for temps_long: its own guided steps (prompts/temps_long_steps/), choose/more/fix; write order per move
   temps_long_verify.py                 web check of the picked reference points (tournants, episodes)
   temps_long_deck_check.py             `check` for a temps_long deck: cross-slide rules
   anatomie_chiffre_adapt_agent.py      adapt() for anatomie_chiffre: its own guided steps (prompts/anatomie_chiffre_steps/), choose/more/fix
   trois_regards_adapt_agent.py         adapt() for trois_regards: its own guided steps (prompts/trois_regards_steps/), choose/more/fix; one pick per prism slot
+  tells.py                             the author's refused wording (ai_tells.yml): read by `review` and, for `hard: true` entries, by cadrage generation
   trois_regards_prisms.py              PRISMS: the 7 prisms (name, definition, lens icon)
   trois_regards_verify.py              web check of the sources named in the clues (indices) of the picked tensions grid
   media_trend_agent.py
@@ -208,7 +211,19 @@ samples/<medium>/<stem>/     (medium = articles | podcasts | videos)
   `agent/prompts/cadrage_steps/`): `axe` first — never rendered: a variable the article's solution does NOT fully set (so
   slides 7–8 stay distinct from slide 5), two positions, the thesis, the optional `premise` the last slide questions — then
   `resume`, `logique`, `moment`, `solution`, `limites`, `leviers`, `boussole`, `hook`; `writing` (the caption) follows with no
-  pause. Same guided semantics as the other archetypes (options with a reason and a ★, `choose --pick/--edit/--more`,
+  pause. **The plan** (`<fmt_dir>/plan.md`, mandatory; spec `docs/superpowers/specs/2026-12-02-plan-and-claims-design.md`): once the
+  axe is picked the run writes one page — the promise, the thesis, the deck's final question (it becomes slide 8's title), the
+  threads the deck follows, and a table of slides 1–8 (role, the one idea carried, what it hands to the next slide, `article` or
+  `hors cadre`) — and stops, guided or not (`generate_plan`, prompt `prompts/cadrage_steps/plan.md`; `plan_errors` only lets a
+  generated plan repair itself). The author corrects the file by hand and reruns the same command. There is no parser: the
+  pipeline only checks that the file exists and is not empty. Every later step receives its text as a `PLAN` block, its hash is in
+  every later step's stamp (editing it reruns the steps after `axe`, as editing a step does), `choose`/`--more` refuse a step
+  after the axe when there is no plan, and `0_shared.md` tells each step to write for its own row, never to take up another
+  slide's idea, and to keep the article's degree of certainty. Delete `plan.md` to have it written again; a folder written
+  before the plan stops after its axe and rebuilds the later steps once a plan is in place. The hook's picture: an `image.*` beside the analysis draws a card; a `background.*` beside it (e.g. `article/background.png`) draws
+  the full-bleed photo on slide 1 and again on slide 9, as in the approved IMF deck. The signed hook (signature, the article's card,
+  tagline) has its own height budget (`HOOK_TAIL_SIGNED`, `hook_metrics(…, tail, slot_min, char_w)`), guarded by the worst-case render tests. Same guided semantics as the other
+  archetypes (options with a reason and a ★, `choose --pick/--edit/--more`,
   `fix <fmt_dir> <step>.<field>` — e.g. `limites.card1`, `moment.question`, `boussole.premise_label` — or `caption`, choice
   log in `choices.jsonl`). Flat option strings: a row `row1`…`row5` (`libellé | texte`), a logique card `card1`…`card3`
   (`tag | claim | clue`), a limites card `card1`/`card2` (`claim | détail | clue`), a lever `lever1`…`lever3` and one note among
@@ -220,8 +235,16 @@ samples/<medium>/<stem>/     (medium = articles | podcasts | videos)
   nos » outside « » (the deck speaks of the article); no accusing word; the lens a canonical one or « Qui agit », the question
   ending in « ? », `here` starting with a capital letter (no « Ici : » prefix); at most one lever note; the premise block all or nothing; the hook
   tagline on two lines; room rules the layout forces (the two limits cards together at most 6 lines of claims and details and 4 of
-  clues; with five solution rows at most three may run to two lines); 4 hashtags. Advisory flags: a line sharing no key word
-  with the axis; a reflex question repeating an earlier one; a lens already on two slides; a clue reading as a conclusion; two
+  clues; with five solution rows at most three may run to two lines); 4 hashtags; **wording rules written from the author's
+  corrections** — no card, block, step or slide cited by its number; none of the formulas marked `hard: true` in
+  `agent/prompts/deck_critic/ai_tells.yml` (outside « »; `agent/tells.py` loads that list for generation and for `review`, so add a phrase
+  you keep rewriting there); a lever's detail says how it acts, never its limit (no « mais », no « ; dépend… »); a reflex (`question` +
+  `here`) must name something precise of its own slide, not only the structural words every slide has (`_STRUCTURAL`); the hook's
+  `article_title` (cap 84, shown in full, the card shrinks its text to hold two lines) may not repeat the hook title, and the first
+  line of the tagline is a phrase, not a list of words (two commas or more). Prompts never quote a sentence for the model to
+  copy: the stock phrases found in decks came from the prompts' own examples. Advisory flags: a line sharing no key word
+  with the axis; a reflex question repeating an earlier one or restating what its slide already says; a lens already on two slides;
+  a generic card tag (« Le mécanisme », « Ce qui en découle »…); a clue reading as a conclusion; two
   clues saying the same thing. Slides 2–5 stay in the article's frame; slides 6–7 rest on the model's general knowledge (no
   figure, no URL, organisations named, unverified). `check` does not cover this format; `review` does (see below). An old
   `adapt_steps/` folder of the 7-slide cascade is moved to `stale_v1/` (and a pre-axe one to `stale_legacy/`) and the deck

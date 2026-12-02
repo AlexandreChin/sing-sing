@@ -132,7 +132,9 @@ def test_only_what_comes_from_outside_the_article_is_tagged_to_verify(tmp_path):
 
 
 def test_the_premise_block_italicises_titles_and_vanishes_when_empty(tmp_path):
-    texts = _render(tmp_path)
+    with_reading = copy.deepcopy(DECK)      # a new deck leaves the reading empty; the renderer still draws one (older decks)
+    with_reading["boussole"]["premise"]["reading"] = "Rawls (*Théorie de la justice*) : partager les fruits de la coopération."
+    texts = _render(tmp_path, with_reading)
     assert "Au nom de <strong>quoi</strong>" in texts["08_boussole"]
     assert "<em>Théorie de la justice</em>" in texts["08_boussole"]
     deck = copy.deepcopy(DECK)

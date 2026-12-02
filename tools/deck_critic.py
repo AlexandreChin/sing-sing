@@ -14,6 +14,7 @@ import yaml
 from pydantic import BaseModel, Field
 
 from agent._base import _call_with_retry
+from agent.tells import load_tells  # noqa: F401  (re-exported: the review and generation read the same list)
 from tools.deck_manifest import Manifest, load
 from tools.deck_view import Element, SlideView, view_deck
 
@@ -128,16 +129,6 @@ _TRICOLONS_FROM = 5       # « A, B et C » on this many elements in the deck ma
 _OPENING_WORDS = 3        # an opening of this many words...
 _OPENING_SLIDES = 3       # ...starting body text on this many slides is a pattern
 _TRICOLON = re.compile(r"\b[\w'’-]+, [\w'’-]+ et [\w'’-]+\b", re.I)
-
-
-def load_tells(path: Path = _TELLS) -> list[tuple[re.Pattern, str, str]]:
-    data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
-    out = []
-    for entry in [*data.get("phrases", []), *data.get("structures", [])]:
-        if not entry.get("pattern") or not entry.get("why"):
-            raise ValueError(f"{path.name}: every entry needs a pattern and a why: {entry}")
-        out.append((re.compile(entry["pattern"], re.I), entry["why"], entry.get("hint", "")))
-    return out
 
 
 def _own_words(text: str) -> str:

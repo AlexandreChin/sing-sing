@@ -1,7 +1,20 @@
-# Wording that reads as machine-written or padded. Read by tools/deck_critic.py (`voice_findings`), advisory only.
+# Wording that reads as machine-written or padded. Read by tools/deck_critic.py (`voice_findings`), advisory in the review;
+# an entry marked `hard: true` is also refused when a deck is generated (agent/cadrage_adapt_agent.py): the option is repaired.
 # Edit freely: each entry is a regex (case-insensitive, matched outside « ») with the reason shown in the report and,
 # when there is one, a plain way to say it. Add the phrases you rewrite by hand.
 phrases:
+  - pattern: "\\bc['’]est l['’]argument en petit\\b"
+    why: "Formule d'ouverture qui revient dans chaque carrousel : elle annonce que le cas illustre la thèse au lieu de dire ce qu'il montre."
+    hint: "Dire directement ce que le cas montre de la thèse."
+    hard: true
+  - pattern: "\\bportent? sur la manière\\b"
+    why: "Phrase d'attaque du bloc final reprise à l'identique d'un carrousel à l'autre."
+    hint: "Dire de quoi dépend le choix."
+    hard: true
+  - pattern: "\\brien ne (?:les|le|la|l['’])\\s?impose\\b|\\brien n['’]y oblige\\b"
+    why: "Constat vague : il dit qu'aucune règle n'existe sans dire laquelle ni pour qui."
+    hint: "Dire qui décide, ou ce qui manque précisément."
+    hard: true
   - pattern: "\\bil est (?:important|essentiel|crucial|utile) de (?:noter|souligner|rappeler|comprendre)\\b"
     why: "Formule d'annonce : elle prévient qu'une chose importante va être dite au lieu de la dire."
     hint: "Dire la chose directement."

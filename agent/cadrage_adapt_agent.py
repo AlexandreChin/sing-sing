@@ -35,6 +35,7 @@ from agent.carousel_steps.steps import Option
 from agent.carousel_steps.store import digest, log_choice, stamp_for
 from agent.instagram_carousel_adapt_agent import _full_analysis_context, _plain, _stems
 from agent.lenses import CANONICAL_LENSES
+from agent.tells import load_hard_tells
 from models.cadrage_presentation import CadragePresentation
 from models.full_analysis import ArticleFullAnalysis
 
@@ -49,6 +50,13 @@ class AwaitingChoice(Exception):
     def __init__(self, step: str):
         super().__init__(step)
         self.step = step
+
+
+class AwaitingPlan(Exception):
+    """The plan was just written: the author reads and corrects it before any slide is written."""
+    def __init__(self, path: Path):
+        super().__init__(str(path))
+        self.path = path
 
 
 # ── Option models and the step table ────────────────────────────────────────
@@ -275,7 +283,7 @@ _CAPS: dict[tuple[str, str], int] = {
     ("boussole", "question1"): 18, ("boussole", "question2"): 18,
     ("boussole", "pro1"): 62, ("boussole", "con1"): 62, ("boussole", "pro2"): 62, ("boussole", "con2"): 62,
     ("boussole", "premise_title"): 28, ("boussole", "premise_text"): 171, ("boussole", "premise_reading"): 190, ("boussole", "premise_label"): 38,
-    ("hook", "title"): 84, ("hook", "signature"): 52, ("hook", "article_title"): 44, ("hook", "article_ref"): 42,
+    ("hook", "title"): 84, ("hook", "signature"): 52, ("hook", "article_title"): 84, ("hook", "article_ref"): 42,
     ("hook", "tagline"): 54,
 }
 for _step in ("resume", "logique", "solution", "limites", "leviers"):
@@ -418,6 +426,19 @@ def _note_error(step: str, name: str, value: str) -> str | None:
     return None
 
 
+_HARD_TELLS = load_hard_tells()     # the author's recurring formulas (ai_tells.yml, `hard: true`)
+_VERBATIM = {("moment", "quote"), ("hook", "title")}   # the media's own words: no wording rule applies
+_REFERENCE = re.compile(r"\b(?:carte|cartes|slide|slides|étape|étapes|bloc|blocs)\s+(?:n°\s*)?\d", re.I)
+_LEVER_LIMIT = re.compile(r"\bmais\b|[;.]\s*(?:dépend|suppose|exige|demande|prend|pèse)\b", re.I)
+_STRUCTURAL = {"const", "expli", "solut", "enjeu", "artic", "slide", "carte", "ligne", "texte", "lectu", "choix", "vérif"}   # words of every slide
+_GENERIC_TAGS = {"le mécanisme", "ce qui en découle", "pourquoi", "le point de départ", "le risque", "la cause",
+                 "le constat", "la conséquence", "le choix"}
+
+
+def _outside_quotes(text: str) -> str:
+    return re.sub(r"«[^»]*»", lambda m: " " * len(m.group()), text)
+
+
 def field_errors(step: str, fields: dict[str, Any], fragments: dict[str, dict],
                  article: str | None) -> tuple[list[str], list[str]]:
     """(hard, flags) on one step's fields, given the earlier fragments."""
@@ -427,6 +448,12 @@ def field_errors(step: str, fields: dict[str, Any], fragments: dict[str, dict],
             continue
         if (cap := _CAPS.get((step, name))) is not None and _plain_len(value) > cap:
             hard.append(f"{step}.{name} is {_plain_len(value)} characters (max {cap})")
+        if (step, name) not in _VERBATIM:
+            if (m := _REFERENCE.search(value)):
+                hard.append(f"{step}.{name} cites a card, step or slide by its number (« {m.group()} »): say it with the words of the slide")
+            for pattern, why in _HARD_TELLS:
+                if (m := pattern.search(_outside_quotes(value))):
+                    hard.append(f"{step}.{name} uses « {m.group()} »: {why}")
         key = re.sub(r"\d+(_note)?$", r"\1", name)      # « lever2_note » → « lever_note »
         parts = _PART_CAPS.get((step, key))
         if parts and value.strip():
@@ -466,18 +493,36 @@ def field_errors(step: str, fields: dict[str, Any], fragments: dict[str, dict],
             hard.append(f"solution: with five rows, at most {_LONG_ROWS_OF_FIVE} may run to two lines "
                         f"(a text over {_LONG_ROW} characters, or a label over {_LONG_LABEL}): the slide has no room")
     if step == "leviers":
+        for n in ("lever1", "lever2", "lever3"):
+            if str(fields.get(n, "")).strip() and (m := _LEVER_LIMIT.search(_parts(fields[n], 2)[1] if len(_parts(fields[n], 2)) > 1 else "")):
+                hard.append(f"leviers.{n}: the detail says how the lever acts, never its limit (« {m.group().strip()} »): the limits are slide 6's")
         notes = [n for n in ("lever1_note", "lever2_note", "lever3_note") if str(fields.get(n, "")).strip()]
         for n in notes:
             if (e := _note_error(step, n, fields[n])):
                 hard.append(e)
         if len(notes) > 1:
             hard.append("leviers: one note at most under the three levers")
+    if step == "logique":
+        for n in ("card1", "card2", "card3"):
+            tag = _plain(_parts(str(fields.get(n, "")), 3)[0]).strip().lower() if str(fields.get(n, "")).strip() else ""
+            if tag in _GENERIC_TAGS:
+                flags.append(f"logique.{n}: the tag « {tag} » is a generic role, not what the card says")
     if step in _CONTENT:
         lens = str(fields.get("lens", "")).strip()
         if lens and lens not in _LENSES:
             hard.append(f"{step}.lens must be one of {', '.join(sorted(_LENSES))}")
         if str(fields.get("question", "")).strip() and not fields["question"].strip().endswith("?"):
             hard.append(f"{step}.question must end with « ? »")
+        if step == "resume" and str(fields.get("lens", "")).strip() == "Fait ou opinion":
+            hard.append("resume.lens « Fait ou opinion » fits any summary: ask where to check the slide's most precise claim (« Sources » or « Chiffres »)")
+        body = _stems(_plain(" ".join(str(v) for k, v in fields.items()
+                                      if isinstance(v, str) and k not in ("lens", "question", "here")))) - _STRUCTURAL
+        asked = _stems(_plain(f"{fields.get('question', '')} {fields.get('here', '')}")) - _STRUCTURAL
+        if str(fields.get("question", "")).strip() and str(fields.get("here", "")).strip() and not asked & body:
+            hard.append(f"{step}: the reflex names nothing precise from the slide (a figure, a term, a name it holds): it is generic")
+        qs = _stems(_plain(str(fields.get("question", "")))) - _STRUCTURAL
+        if len(qs) >= 3 and len(qs & body) / len(qs) >= 0.8:
+            flags.append(f"{step}.question restates what the slide already says: ask about what it does not show")
         here = str(fields.get("here", "")).strip()
         if here and not here[0].isupper():
             hard.append(f"{step}.here must start with a capital letter — it is a sentence of its own, the slide prints no prefix")
@@ -488,6 +533,13 @@ def field_errors(step: str, fields: dict[str, Any], fragments: dict[str, dict],
             hard.append("hook.title is not in the source word for word — it is the author's own claim")
         if str(fields.get("tagline", "")).strip() and "\n" not in fields["tagline"]:
             hard.append("hook.tagline must be on two lines (a line break between)")
+        if str(fields.get("tagline", "")).strip() and "\n" in fields["tagline"]:
+            first = fields["tagline"].split("\n")[0]
+            if first.count(",") >= 2:
+                hard.append("hook.tagline: the first line is a list of words — write a phrase with a verb that says what the reader gets")
+        flat = lambda s: re.sub(r"[«»\"'’\s]+", " ", _plain(str(s))).strip().lower()   # noqa: E731
+        if fields.get("article_title") and fields.get("title") and flat(fields["article_title"]) == flat(fields["title"]):
+            hard.append("hook.article_title repeats the hook title — say what the source is (an interview, a column…) and with whom")
     if step == "boussole":
         given = [str(fields.get(n, "")).strip() for n in ("premise_title", "premise_text")]
         if any(given) and not all(given):
@@ -643,8 +695,12 @@ def _message(step: Step, full: ArticleFullAnalysis, fragments: dict, article_tex
     parts = [_full_analysis_context(full, step.analysis_slice)]
     if article_text:
         parts.append(f"MÉDIA (transcription ou texte) :\n{article_text.strip()}")
-    if fragments:
-        parts.append(f"CHOIX FIXÉS (ne les réécris pas) :\n{_j(fragments)}")
+    plan = (fragments.get("plan") or {}).get("text")
+    chosen = {k: v for k, v in fragments.items() if k != "plan"}
+    if chosen:
+        parts.append(f"CHOIX FIXÉS (ne les réécris pas) :\n{_j(chosen)}")
+    if plan:
+        parts.append(f"PLAN (fixé par l'auteur : écris POUR la ligne de ta slide) :\n{plan.strip()}")
     parts += [fill_caps((_PROMPTS / "0_shared.md").read_text(encoding="utf-8")), _prompt(step)]
     if rejected:
         parts.append(f"DÉJÀ PROPOSÉES ET ÉCARTÉES :\n{_j([o.fields for o in rejected])}")
@@ -653,6 +709,86 @@ def _message(step: Step, full: ArticleFullAnalysis, fragments: dict, article_tex
     if (directive := medium_directive(full.article_metadata.medium)):
         parts.append(directive)
     return "\n\n---\n\n".join(parts)
+
+
+# ── The plan ────────────────────────────────────────────────────────────────
+# One page written once the axe is picked and before any slide: what each slide is for. The author edits it by hand;
+# the pipeline only passes its text on (no parser). The few checks below only let a generated plan repair itself.
+
+class PlanCopy(BaseModel):
+    plan: str
+
+
+_PLAN_LABELS = ("Promesse", "Thèse", "Question finale", "Dans le cadre")
+
+
+def plan_errors(text: str) -> list[str]:
+    """What a generated plan must have to be worth the author's time: its four labelled lines, the question ending
+    in « ? » within the slide-8 title's cap, and one table row for each of slides 1 to 8."""
+    errors = []
+    for label in _PLAN_LABELS:
+        if not re.search(rf"^{label} : \S", text, re.M):
+            errors.append(f"plan: the line « {label} : … » is missing")
+    if (q := re.search(r"^Question finale : (.+)$", text, re.M)):
+        question = q.group(1).strip()
+        if not question.endswith("?"):
+            errors.append("plan: « Question finale » must end in « ? »")
+        if _plain_len(question) > (cap := _CAPS[("boussole", "title")]):
+            errors.append(f"plan: « Question finale » is {_plain_len(question)} characters (max {cap})")
+    rows = re.findall(r"^\|\s*(\d+)\s*\|", text, re.M)
+    if rows != [str(n) for n in range(1, 9)]:
+        errors.append(f"plan: the table must have one row for each of slides 1 to 8, in order (found {rows})")
+    return errors
+
+
+def generate_plan(full: ArticleFullAnalysis, fragments: dict[str, dict], article_text: str | None,
+                  no_api: bool) -> str:
+    """One model call for the deck's plan, from the analysis, the media and the picked axe. Returns the Markdown;
+    an answer still breaking `plan_errors` after the retries raises."""
+    parts = [_full_analysis_context(full, 3)]
+    if article_text:
+        parts.append(f"MÉDIA (transcription ou texte) :\n{article_text.strip()}")
+    parts.append(f"CHOIX FIXÉS (ne les réécris pas) :\n{_j(fragments)}")
+    parts += [fill_caps((_PROMPTS / "0_shared.md").read_text(encoding="utf-8")),
+              fill_caps((_PROMPTS / "plan.md").read_text(encoding="utf-8"))]
+    if (directive := medium_directive(full.article_metadata.medium)):
+        parts.append(directive)
+    data = _call_with_retry("\n\n---\n\n".join(parts), PlanCopy.model_json_schema(),
+                            validator=lambda d: plan_errors(PlanCopy.model_validate(d).plan),
+                            no_api=no_api, label="plan")
+    return PlanCopy.model_validate(data).plan.strip() + "\n"
+
+
+def plan_path(steps_dir: Path) -> Path:
+    return steps_dir.parent / "plan.md"
+
+
+def read_plan(steps_dir: Path | None) -> str | None:
+    """The author's plan, or None when there is none yet (or it is empty)."""
+    if steps_dir is None:
+        return None
+    path = plan_path(steps_dir)
+    text = path.read_text(encoding="utf-8").strip() if path.exists() else ""
+    return text or None
+
+
+def _ensure_plan(full, fragments: dict[str, dict], article_text: str | None, no_api: bool,
+                 steps_dir: Path | None) -> str:
+    """The plan every step after the axe is written for. With none on disk, write it and stop: it is the author's
+    file, in guided and in unattended runs alike. With no folder to keep it in, it is generated and used."""
+    if (plan := read_plan(steps_dir)):
+        return plan
+    print("Adaptation cadrage — le plan…", file=sys.stderr, flush=True)
+    text = generate_plan(full, {"axe": fragments["axe"]}, article_text, no_api)
+    if steps_dir is None:
+        return text
+    plan_path(steps_dir).write_text(text, encoding="utf-8")
+    raise AwaitingPlan(plan_path(steps_dir))
+
+
+def _stamp(base: str, before: list[dict], plan: str | None) -> str:
+    """A step's stamp: the inputs, the earlier picks, and the plan (every step after the axe depends on it)."""
+    return stamp_for(base, before + ([{"plan": plan}] if plan else []))
 
 
 def _failed(step: Step, steps_dir: Path | None, data, errors: list[str]) -> RuntimeError:
@@ -747,8 +883,12 @@ def _run(full, no_api, article_text, steps_dir, stop_after, guided) -> CadragePr
         _retire_legacy(steps_dir)
     base = base_inputs(full, article_text)
     fragments: dict[str, dict] = {}
+    plan: str | None = None
     for step in STEPS:
-        stamp = stamp_for(base, [fragments[s.name] for s in STEPS if s.n < step.n])
+        if step.name != "axe" and plan is None:
+            plan = _ensure_plan(full, fragments, article_text, no_api, steps_dir)
+            fragments["plan"] = {"text": plan}
+        stamp = _stamp(base, [fragments[s.name] for s in STEPS if s.n < step.n], plan)
         sf, saved = _load(steps_dir, step) if steps_dir is not None else (None, "")
         tag = f"Adaptation cadrage — étape {step.n}/{len(STEPS)} ({step.name})"
         if sf is None or saved != stamp:
@@ -790,6 +930,9 @@ def adapt(full: ArticleFullAnalysis, no_api: bool = False, article_text: str | N
     except AwaitingChoice as e:
         print(f"Awaiting a choice at step {STEP_BY_NAME[e.step].n} ({e.step})", file=sys.stderr)
         return None
+    except AwaitingPlan as e:
+        print(f"Awaiting the plan: read and correct {e.path}, then rerun the same command", file=sys.stderr)
+        return None
 
 
 # ── Choosing, asking for more, fixing ───────────────────────────────────────
@@ -803,8 +946,13 @@ def _earlier(full, steps_dir: Path, step: Step, article_text: str | None) -> tup
         if sf is None or not sf.picked:
             raise ChoiceError(f"{s.name} has no pick: run `produce --guided` to reach step {step.n} ({step.name})")
         fragments[s.name] = sf.fragment
+    plan = read_plan(steps_dir) if step.n > 1 else None
+    if step.n > 1:
+        if plan is None:
+            raise ChoiceError(f"no plan: run `produce` to write {plan_path(steps_dir)} before step {step.n} ({step.name})")
+        fragments["plan"] = {"text": plan}
     sf, saved = _load(steps_dir, step)
-    stamp = stamp_for(base_inputs(full, article_text), [fragments[s.name] for s in STEPS if s.n < step.n])
+    stamp = _stamp(base_inputs(full, article_text), [fragments[s.name] for s in STEPS if s.n < step.n], plan)
     if sf is None or saved != stamp:
         raise ChoiceError(f"step {step.n} ({step.name}) is missing or stale: run `produce --guided` to regenerate it")
     return fragments, sf, stamp
@@ -886,7 +1034,7 @@ def fix(full, steps_dir: Path, field: str, text: str, article_text: str | None =
             before_frags = fragments[:s.n - 1]
             if None in before_frags:
                 break
-            _path(steps_dir, s).with_suffix(".sha256").write_text(stamp_for(base, before_frags))
+            _path(steps_dir, s).with_suffix(".sha256").write_text(_stamp(base, before_frags, read_plan(steps_dir)))
     log_choice(steps_dir.parent, {"step": owner_name, "event": "fix", "field": field,
                                   "before": before, "after": text})
     return owner_name
