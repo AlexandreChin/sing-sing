@@ -170,8 +170,47 @@ def test_the_hook_on_a_photo_keeps_the_article_card_inside_it(tmp_path, seed):
         m = page.evaluate("""() => { const r = s => document.querySelector(s).getBoundingClientRect();
           return {zoneBottom: r('.photo-zone').bottom, cardBottom: r('.art-card').bottom, cardTop: r('.art-card').top,
                   sigBottom: r('.sig').bottom, taglineBottom: r('.tagline').bottom, swipeTop: r('.swipe').top,
+                  artLines: (e => Math.round(e.getBoundingClientRect().height / (parseFloat(getComputedStyle(e).fontSize) * 1.12)))(document.querySelector('.art-title')),
                   inside: document.querySelector('.photo-zone').contains(document.querySelector('.art-card'))}; }""")
         browser.close()
     assert m["inside"], "the card is not inside the photo"
+    assert m["artLines"] <= 2, ("the article's title takes more than two lines", m)
     assert m["cardTop"] >= m["sigBottom"] - 1 and m["cardBottom"] <= m["zoneBottom"], m
     assert m["taglineBottom"] <= m["swipeTop"] - 8, ("the tagline runs into « Glissez »", m)
+
+
+@pytest.mark.parametrize("seed", range(3))
+@pytest.mark.parametrize("size", [(1280, 720), (1000, 1000)])
+def test_the_hook_with_a_capture_keeps_the_title_clear_of_it(tmp_path, seed, size):
+    """The capture layout (an `image.*` beside the analysis, drawn as a card): with the longest title the hook takes, the
+    picture must not cover the title, the title must clear the signature, and the tagline must clear « Glissez »."""
+    from PIL import Image
+    root = tmp_path / "deck"
+    root.mkdir()
+    Image.new("RGB", size, (200, 160, 40)).save(root / "image.png")
+    doc = extract(full(), CadragePresentation.model_validate(worst_case_deck(seed)))
+    renderer.generate_html(doc, root / "cadrage_logique" / "html")
+    with sync_playwright() as p:
+        browser = p.chromium.launch()
+        page = browser.new_page(viewport={"width": 1080, "height": 1350})
+        page.set_content((root / "cadrage_logique" / "html" / "01_hook.html").read_text(encoding="utf-8"), wait_until="load")
+        page.evaluate("document.fonts.ready")
+        m = page.evaluate("""() => { const r = s => document.querySelector(s).getBoundingClientRect();
+          return {shotBottom: r('.shot').bottom, headTop: r('.cover-head').top, headBottom: r('.cover-head').bottom,
+                  headScroll: document.querySelector('.cover-head').scrollHeight - document.querySelector('.cover-head').clientHeight,
+                  sigTop: r('.sig').top, taglineBottom: r('.tagline').bottom, swipeTop: r('.swipe').top,
+                  artLines: (e => Math.round(e.getBoundingClientRect().height / (parseFloat(getComputedStyle(e).fontSize) * 1.12)))(document.querySelector('.art-title'))}; }""")
+        browser.close()
+    assert m["headTop"] >= m["shotBottom"] - 1, ("the picture covers the title", m)
+    assert m["headScroll"] <= 8, ("the title is cut", m)     # a few px are the glyphs' own overflow; a squeezed title shows 20 or more
+    assert m["headBottom"] <= m["sigTop"] + 1, ("the title runs into the signature", m)
+    assert m["artLines"] <= 2, ("the article's title takes more than two lines", m)
+    assert m["taglineBottom"] <= m["swipeTop"] + 1, ("the tagline runs into « Glissez »", m)     # its own 24px of padding is the gap
+
+
+def test_a_deck_without_a_background_picture_says_so(tmp_path, capsys):
+    root = tmp_path / "deck"
+    root.mkdir()
+    doc = extract(full(), CadragePresentation.model_validate(DECK))
+    renderer.generate_html(doc, root / "cadrage_logique" / "html")
+    assert "no background picture" in capsys.readouterr().err

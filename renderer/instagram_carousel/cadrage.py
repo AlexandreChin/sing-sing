@@ -8,13 +8,14 @@ screenshotted by `renderer.shoot`. Two layouts, picked by the deck:
 Registered as the `cadrage_logique` format."""
 import json
 import re
+import sys
 from pathlib import Path
 
 from agent.lenses import CANONICAL_LENSES
 from models.cadrage_presentation import CadrageDocument
 from ._shared import (
     ICONS, _env, _fr_spacing, _LOGO_DATA_URL, _LOGO_TIGHT_DATA_URL, background_image, cover_dims, cover_layers,
-    cover_thumb, duration_label, hook_metrics, medium_labels, pill_parts,
+    HOOK_CARD_LINE, HOOK_CARD_ONE_LINE, HOOK_CHAR_W_SIGNED, HOOK_SLOT_MIN_SIGNED, HOOK_TAIL_SIGNED, cover_thumb, duration_label, hook_metrics, medium_labels, pill_parts,
 )
 
 TPL = "article_carousel_cadrage_v1"
@@ -74,14 +75,17 @@ def generate_html_v2(doc: CadrageDocument, out_dir: Path) -> list[Path]:
     meta, pres = doc.analysis.article_metadata, doc.presentation
     base = Path(out_dir).resolve().parent.parent
     background = background_image(base)
+    if not background:
+        print(f"⚠ no background picture beside the analysis ({base}/ or {base}/article/): add background.png — slides 1 and 9 share it", file=sys.stderr)
     noun = _lowered(medium_labels(meta.medium)["source_noun"])
     h = pres.hook
     quoted = f"«\u00a0{h.title}\u00a0»"     # the title is the author's claim, word for word
+    signed_tail = HOOK_TAIL_SIGNED - (HOOK_CARD_LINE if len(h.article_title) <= HOOK_CARD_ONE_LINE else 0)
     hook = {"pill": [part for part in pill_parts(meta) if part != duration_label(meta, short=True)],
             "sub_topic": quoted, "subtitle": "", "headline": quoted, "tagline": h.tagline,
             "signature": h.signature, "article_title": h.article_title, "article_ref": h.article_ref,
             "background": background, "thumb": cover_thumb(base),
-            **hook_metrics(cover_dims(base), quoted), **cover_layers(meta, quoted)}
+            **hook_metrics(cover_dims(base), quoted, signed_tail, HOOK_SLOT_MIN_SIGNED, HOOK_CHAR_W_SIGNED), **cover_layers(meta, quoted)}
     dump = lambda m, **kw: _nobreak(m.model_dump(**kw))        # noqa: E731
     resume, logique, moment, solution = pres.resume, pres.logique, pres.moment, pres.solution
     limites, leviers, boussole = pres.limites, pres.leviers, pres.boussole

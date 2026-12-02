@@ -290,6 +290,11 @@ def _find_thumb(base_dir: Path) -> tuple[Path, str] | None:
 _HOOK_TOP = 150          # .slide padding-top
 _HOOK_FIXED = 90         # source pill above the capture + the slot's margin
 _HOOK_TAIL = 260         # gap + two-line subtitle + « Glissez → »
+HOOK_TAIL_SIGNED = 560   # the signed hook (cadrage): signature + the article's card (two lines at most) + two-line tagline + « Glissez → »
+HOOK_CARD_LINE = 51      # ... the card is one line shorter when the article's title fits on one
+HOOK_CARD_ONE_LINE = 30  # characters of `article_title` that fit on one line of the card
+HOOK_SLOT_MIN_SIGNED = 180   # ... which leaves a long title less room for the capture
+HOOK_CHAR_W_SIGNED = 0.42    # Inter 900 at the signed hook's width, measured: the optimized hook's 0.66 counts a line too many
 _HEAD_GAP = 90           # between capture and headline: divider (44px margin + 2px rule) + .cover-head margin-top (44px)
 _HOOK_BOX = 1270 - _HOOK_TOP
 _HEAD_LADDER = (85, 78, 70, 62)   # px; 85 is the deck's headline size
@@ -300,34 +305,37 @@ _SLOT_MAX = 720
 _SLOT_MIN = 300
 
 
-def _head_lines(text: str, size: int) -> int:
+def _head_lines(text: str, size: int, char_w: float = _HEAD_CHAR_W) -> int:
     """Rough line count for the headline at `size`, markup stripped."""
     plain = text.replace("**", "")
-    per_line = max(1, int(_SLOT_W / (size * _HEAD_CHAR_W)))
+    per_line = max(1, int(_SLOT_W / (size * char_w)))
     return max(1, -(-len(plain) // per_line))
 
 
-def hook_metrics(dims: tuple[int, int] | None, headline: str) -> dict:
+def hook_metrics(dims: tuple[int, int] | None, headline: str, tail: int = _HOOK_TAIL, slot_min: int = _SLOT_MIN,
+                 char_w: float = _HEAD_CHAR_W) -> dict:
     """How tall the capture may be, and how big the headline can be beside it.
 
     The two share one budget: a 2.5:1 capture leaves room for the full 85px
     headline, a 1.4:1 one does not. Without a capture the headline keeps the
-    deck's size. Returns {"slot_max": px | None, "head_size": px}.
+    deck's size. `tail` is what sits under the headline: the optimized hook's subtitle and « Glissez », or for a signed
+    hook (`HOOK_TAIL_SIGNED`) the signature, the article's card and the tagline too.
+    Returns {"slot_max": px | None, "head_size": px}.
     """
     if not dims:
         return {"slot_max": None, "head_size": _HEAD_LADDER[0]}
     width, height = dims
     slot = min(_SLOT_MAX, round(_SLOT_W * height / width))
-    room = _HOOK_BOX - _HOOK_FIXED - _HOOK_TAIL - _HEAD_GAP
+    room = _HOOK_BOX - _HOOK_FIXED - tail - _HEAD_GAP
     for size in _HEAD_LADDER:
-        need = _head_lines(headline, size) * round(size * _HEAD_LINE)
+        need = _head_lines(headline, size, char_w) * round(size * _HEAD_LINE)
         if room - slot >= need:
             return {"slot_max": slot, "head_size": size}
     # A tall capture and a long question cannot both be big: hold the headline at
     # the smallest ladder step and give the capture whatever is left.
     size = _HEAD_LADDER[-1]
-    need = _head_lines(headline, size) * round(size * _HEAD_LINE)
-    return {"slot_max": max(_SLOT_MIN, room - need), "head_size": size}
+    need = _head_lines(headline, size, char_w) * round(size * _HEAD_LINE)
+    return {"slot_max": max(slot_min, room - need), "head_size": size}
 
 
 def cover_dims(base_dir: Path) -> tuple[int, int] | None:
