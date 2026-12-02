@@ -1,0 +1,69 @@
+{
+  "guide": {
+    "pre_reading": [
+      "Gardez à l'esprit que l'entretien donne la parole à un seul économiste, dont la thèse est une critique d'une réduction rapide du déficit : ce n'est pas un panorama des positions.",
+      "Repérez dès le début comment l'argument va des recettes au déficit, puis de la dette à l'investissement : c'est la chaîne qui porte tout l'entretien.",
+      "Prévoyez de confronter les chiffres avancés à une source de référence comme l'Insee ou la Cour des comptes, car l'interviewé n'en cite aucune."
+    ],
+    "watch_out": {
+      "items": [
+        {
+          "id": "w1",
+          "text": "Plusieurs chiffres comparés ne sont accompagnés d'aucune source, et l'un d'eux met en regard un chiffre constaté et une prévision sans le signaler. Vérifiez la nature de chaque chiffre avant de comparer deux années.",
+          "references": [
+            "pr_0",
+            "claim_1",
+            "lr_0"
+          ]
+        },
+        {
+          "id": "w2",
+          "text": "Des formules d'urgence présentent une option comme la seule possible et opposent la dette à l'inaction. Cette alternative à deux branches laisse de côté d'autres voies, comme un niveau de dette intermédiaire ou un rythme différent d'ajustement.",
+          "references": [
+            "bias_1",
+            "er_1",
+            "bs_1"
+          ]
+        },
+        {
+          "id": "w3",
+          "text": "L'idée que les investisseurs seront rassurés par un projet plus que par une cible chiffrée est tenue pour acquise, alors que les agences et les marchés regardent aussi la trajectoire. Aucune voix contradictoire ne la met à l'épreuve.",
+          "references": [
+            "ia_1",
+            "bs_3",
+            "bs_0"
+          ]
+        },
+        {
+          "id": "w4",
+          "text": "Le coût et le financement des investissements évoqués ne sont pas chiffrés, de même que l'effet d'une hausse des prélèvements sur l'activité. Le lecteur ne peut donc pas juger de l'ampleur des bénéfices annoncés.",
+          "references": [
+            "ia_2",
+            "ia_3",
+            "bs_2"
+          ]
+        },
+        {
+          "id": "w5",
+          "text": "Sur le RSA, le passage d'une catégorie administrative à une autre est utilisé pour parler de la capacité de travailler de tous les bénéficiaires. Le même chiffre pourrait aussi traduire un meilleur repérage des obstacles à l'emploi.",
+          "references": [
+            "lr_3",
+            "bias_2"
+          ]
+        }
+      ]
+    },
+    "after_reading": [
+      "Demandez-vous quel niveau de dette vous semblerait supportable et ce que l'entretien vous a réellement donné pour en juger.",
+      "Retenez que l'angle annoncé par le titre, la dette comme outil d'investissement, n'occupe qu'une petite place dans l'entretien.",
+      "Cherchez une autre voix, par exemple celle d'un économiste favorable à une baisse plus forte des dépenses, avant de vous faire une opinion.",
+      "Comparez les chiffres cités avec les données publiques de l'Insee ou de la Cour des comptes."
+    ],
+    "title_note": "Le titre met en avant la dette comme instrument et un « nos » qui présente des objectifs comme partagés, alors que ce thème n'arrive qu'en fin d'entretien.",
+    "perspective": {
+      "framing": "L'entretien place au centre les recettes publiques et l'usage de la dette comme outil d'investissement, plutôt que la cible de déficit. Il adopte un registre d'urgence, et s'exprime depuis la position d'un économiste critique de l'austérité dans un média proche de ces thèses.",
+      "blind_spots": "Aucun économiste favorable à une baisse plus forte des dépenses n'est entendu, et les critiques adressées au gouvernement restent sans réponse. Le coût et le financement des investissements, ainsi que le niveau de dette acceptable, ne sont pas chiffrés.",
+      "balance": "Un entretien avec un seul expert n'a pas vocation à être exhaustif, et un média à la ligne éditoriale assumée n'est pas tenu de donner la parole à tous les camps. Ces limites sont réelles, mais elles relèvent du genre : elles invitent à compléter la lecture plutôt qu'à écarter l'argumentation."
+    }
+  }
+}

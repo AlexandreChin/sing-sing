@@ -1,0 +1,83 @@
+{
+  "step": "axe",
+  "options": [
+    {
+      "id": "a",
+      "slot": "a",
+      "reason": "Le média oppose la cible des « 5 % » à une trajectoire de dépenses conforme aux règles européennes. La solution du média ne dit pas à quel point la contrainte doit être stricte quand la conjoncture change.",
+      "fields": {
+        "title": "Cible de déficit fixe ou trajectoire de dépenses",
+        "variable": "Le degré de contrainte de la cible budgétaire",
+        "position1": "Une trajectoire de dépenses pluriannuelle",
+        "position2": "Une cible de déficit annuelle tenue",
+        "thesis": "Viser un déficit à tout prix aggrave les finances ; la dette doit servir l'investissement d'avenir.",
+        "premise": "Une cible chiffrée rassure moins les investisseurs qu'un projet."
+      },
+      "edited": false,
+      "flags": []
+    },
+    {
+      "id": "b",
+      "slot": "a",
+      "reason": "Le média impute le creusement du déficit à la baisse des recettes (54,3 % à 52,2 % du PIB). Il dit « nous n'aurons pas le choix » sans chiffrer l'équilibre entre hausse des recettes et économies.",
+      "fields": {
+        "title": "Relever les recettes ou réduire les dépenses",
+        "variable": "La part de l'effort qui passe par les recettes",
+        "position1": "Un effort surtout porté par les recettes",
+        "position2": "Un effort surtout porté par les dépenses",
+        "thesis": "Le déficit vient de la baisse des recettes, pas des dépenses : il faudra relever les prélèvements.",
+        "premise": "Le niveau actuel de dépense publique n'est pas à corriger en priorité."
+      },
+      "edited": false,
+      "flags": []
+    },
+    {
+      "id": "c",
+      "slot": "a",
+      "reason": "Le média oppose le coût de la dette au coût de l'inaction et accepte une dette plus élevée. Il ne chiffre ni les investissements ni le niveau de dette acceptable : c'est ce que la boussole peut laisser au lecteur.",
+      "fields": {
+        "title": "Dette pour investir ou dette plafonnée",
+        "variable": "Le niveau de dette jugé acceptable",
+        "position1": "Accepter une dette plus élevée si elle finance des investissements utiles",
+        "position2": "Plafonner la dette d'avance pour prioriser la réduction du déficit",
+        "thesis": "La dette publique est un instrument au service d'objectifs collectifs, pas une fin en soi.",
+        "premise": "Les investissements d'avenir financés par la dette rapportent davantage à la société que ce qu'ils ne coûtent."
+      },
+      "edited": true,
+      "flags": []
+    },
+    {
+      "id": "d",
+      "slot": "a",
+      "reason": "Le média décrit des allégements de cotisations passés de 0,2 à 2,7 points de PIB et appelle à rééquilibrer le rapport de force. Il ne dit pas jusqu'où l'État doit continuer à compléter les salaires pendant la transition.",
+      "fields": {
+        "title": "Le partage se règle dans l'entreprise ou par l'État",
+        "variable": "Qui décide du partage de la valeur",
+        "position1": "Les employeurs et les salariés négocient",
+        "position2": "L'État corrige via les finances publiques",
+        "thesis": "Les finances publiques complètent les salaires ; le partage doit se négocier dans l'entreprise.",
+        "premise": "L'État ne doit pas prendre en charge le coût du travail."
+      },
+      "edited": false,
+      "flags": []
+    }
+  ],
+  "rejected": [],
+  "recommended": [
+    "a"
+  ],
+  "picked": [
+    "c"
+  ],
+  "fragment": {
+    "axe": {
+      "title": "Dette pour investir ou dette plafonnée",
+      "variable": "Le niveau de dette jugé acceptable",
+      "position1": "Accepter une dette plus élevée si elle finance des investissements utiles",
+      "position2": "Plafonner la dette d'avance pour prioriser la réduction du déficit",
+      "thesis": "La dette publique est un instrument au service d'objectifs collectifs, pas une fin en soi.",
+      "premise": "Les investissements d'avenir financés par la dette rapportent davantage à la société que ce qu'ils ne coûtent."
+    }
+  },
+  "remarks": []
+}

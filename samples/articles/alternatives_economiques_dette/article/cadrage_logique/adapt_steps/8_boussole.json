@@ -1,0 +1,108 @@
+{
+  "step": "boussole",
+  "options": [
+    {
+      "id": "a",
+      "slot": "a",
+      "reason": "Pose l'arbitrage tel que le plan le formule : une règle posée d'avance contre un jugement sur le gain, en reprenant la limite sur le gain et la charge d'intérêts des slides précédentes.",
+      "fields": {
+        "title": "Dette pour investir ou dette **plafonnée** ?",
+        "lead": "Fixer la limite avant l'emprunt, ou **juger** chaque usage après.",
+        "pole1": "Dette plafonnée",
+        "pole2": "Dette pour investir",
+        "question1": "La **règle** tranche",
+        "pro1": "Un **plafond connu** rassure les prêteurs sur la trajectoire.",
+        "con1": "Un plafond peut **couper** un projet utile dont le gain tarde.",
+        "question2": "Le **gain** tranche",
+        "pro2": "Chaque projet est **jugé sur son gain**, pas sur un seuil unique.",
+        "con2": "Si le gain tarde, les **intérêts** restent à la charge de demain.",
+        "premise_title": "Au nom de **quoi** investir ?",
+        "premise_text": "Tout dépend de ce que **rapporte** un investissement à la société, et de la façon dont on le mesure : en recettes, ou en bénéfices que le marché ne paie pas.",
+        "premise_reading": "",
+        "premise_label": "La question de fond"
+      },
+      "edited": false,
+      "flags": []
+    },
+    {
+      "id": "b",
+      "slot": "a",
+      "reason": "Met en jeu le niveau acceptable lui-même : un repère chiffré, simple à suivre, contre une souplesse qui dépend de l'usage.",
+      "fields": {
+        "title": "Jusqu'où la dette est-elle **acceptable** ?",
+        "lead": "Un niveau fixé en amont, ou ajusté selon ce que la dette finance.",
+        "pole1": "Dette plafonnée",
+        "pole2": "Dette pour investir",
+        "question1": "Le **chiffre** d'abord",
+        "pro1": "Une limite **chiffrée** donne un repère clair à chaque budget.",
+        "con1": "Le même **chiffre** vaut pour une dépense utile ou superflue.",
+        "question2": "L'**usage** d'abord",
+        "pro2": "La dette suit les **besoins** du moment, climat ou santé.",
+        "con2": "Sans borne, chaque besoin peut **justifier** un emprunt de plus.",
+        "premise_title": "C'est quoi un **bon** gain ?",
+        "premise_text": "Le choix dépend de ce que l'on retient comme **bénéfice** : une rentabilité financière, ou un gain pour la société qui ne se chiffre pas toujours en euros.",
+        "premise_reading": "",
+        "premise_label": ""
+      },
+      "edited": false,
+      "flags": []
+    },
+    {
+      "id": "c",
+      "slot": "a",
+      "reason": "Angle du temps et des générations : le garde-fou protège l'avenir, la souplesse le sert, et la question de principe porte sur qui en profite et quand.",
+      "fields": {
+        "title": "Le niveau de dette se fixe-t-il **d'avance** ?",
+        "lead": "Se donner un garde-fou, ou garder la **souplesse** de s'adapter.",
+        "pole1": "Dette plafonnée",
+        "pole2": "Dette pour investir",
+        "question1": "Un **cadre** fixe",
+        "pro1": "Un cadre fixe **limite le poids** des intérêts futurs.",
+        "con1": "Un cadre **rigide** peut retarder des investissements urgents.",
+        "question2": "Au **cas** par cas",
+        "pro2": "Chaque **emprunt** est pesé selon ce qu'il rapporte à la société.",
+        "con2": "Sans repère, la dette peut **glisser** sans que nul ne l'arrête.",
+        "premise_title": "Pour qui, et pour **quand** ?",
+        "premise_text": "Tout dépend de qui bénéficie de l'investissement et à quelle échéance : les générations présentes ou futures, avec des gains qui peuvent tarder à venir.",
+        "premise_reading": "",
+        "premise_label": ""
+      },
+      "edited": false,
+      "flags": []
+    }
+  ],
+  "rejected": [],
+  "recommended": [
+    "a"
+  ],
+  "picked": [
+    "a"
+  ],
+  "fragment": {
+    "boussole": {
+      "title": "Dette pour investir ou dette **plafonnée** ?",
+      "lead": "Fixer la limite avant l'emprunt, ou **juger** chaque usage après.",
+      "pole1": "Dette plafonnée",
+      "pole2": "Dette pour investir",
+      "options": [
+        {
+          "question": "La **règle** tranche",
+          "pro": "Un **plafond connu** rassure les prêteurs sur la trajectoire.",
+          "con": "Un plafond peut **couper** un projet utile dont le gain tarde."
+        },
+        {
+          "question": "Le **gain** tranche",
+          "pro": "Chaque projet est **jugé sur son gain**, pas sur un seuil unique.",
+          "con": "Si le gain tarde, les **intérêts** restent à la charge de demain."
+        }
+      ],
+      "premise": {
+        "title": "Au nom de **quoi** investir ?",
+        "text": "Tout dépend de ce que **rapporte** un investissement à la société, et de la façon dont on le mesure : en recettes, ou en bénéfices que le marché ne paie pas.",
+        "reading": "",
+        "label": "La question de fond"
+      }
+    }
+  },
+  "remarks": []
+}

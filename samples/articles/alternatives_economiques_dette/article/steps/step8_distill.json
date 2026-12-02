@@ -1,0 +1,59 @@
+{
+  "distill": {
+    "points": [
+      {
+        "text": "Le cadrage « la dette comme instrument » et la formule « nous n'aurons pas le choix » reposent sur des bénéfices collectifs jamais chiffrés et sur un niveau de dette acceptable jamais défini : l'urgence tient lieu de démonstration. Les formules binaires dette/inaction masquent en outre que la hausse des prélèvements est supposée ne pas freiner l'activité.",
+        "references": [
+          "ia_2",
+          "bs_1",
+          "er_1",
+          "bias_1",
+          "bias_0",
+          "ia_3",
+          "bs_2"
+        ]
+      },
+      {
+        "text": "La confiance des investisseurs, supposée acquise par un projet plutôt que par une cible chiffrée, est l'hypothèse la plus fragile de l'argument. Aucune voix contradictoire ne la teste, alors que les agences et les marchés regardent aussi la trajectoire.",
+        "references": [
+          "ia_1",
+          "bs_3",
+          "obs_4",
+          "bs_0"
+        ]
+      },
+      {
+        "text": "Les chiffres comparés portent toute la démonstration sans être sourcés, et l'un met en regard un constaté et une prévision. Ce manquement, relevé par plusieurs couches de l'analyse, affaiblit la solidité des preuves sur lesquelles le lecteur est invité à s'appuyer.",
+        "references": [
+          "pr_0",
+          "claim_1",
+          "claim_2",
+          "lr_0"
+        ]
+      },
+      {
+        "text": "Une voix unique, sans réponse aux critiques du gouvernement et dans un média proche de ces thèses : le cadrage critique de l'austérité n'est jamais éprouvé par la contradiction. L'idée directrice du titre n'arrive en outre qu'en fin d'entretien, si bien que l'angle annoncé pèse plus que l'argumentation déployée.",
+        "references": [
+          "obs_3",
+          "cb_1",
+          "bs_0",
+          "obs_0",
+          "cb_0",
+          "lr_2"
+        ]
+      },
+      {
+        "text": "Sur le RSA, le glissement entre catégories administratives sert à conclure sur la capacité de travailler de l'ensemble des bénéficiaires, alors que le même chiffre peut refléter un meilleur repérage des freins.",
+        "references": [
+          "lr_3",
+          "bias_2"
+        ]
+      }
+    ],
+    "open_questions": [
+      "Quel niveau de dette publique reste supportable sans perte de confiance des investisseurs, et sur quelle trajectoire ?",
+      "Quels bénéfices collectifs précis, et de quelle ampleur, les investissements publics évoqués produiraient-ils ?",
+      "Une hausse des prélèvements de l'ampleur évoquée freinerait-elle l'activité, et dans quelle mesure ?"
+    ]
+  }
+}

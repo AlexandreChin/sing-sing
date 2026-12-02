@@ -1,0 +1,27 @@
+{
+  "deontology": {
+    "violations": [
+      {
+        "category": "right_of_reply",
+        "label": "Right of Reply",
+        "severity": "minor",
+        "status": "caution",
+        "evidence": "Les gouvernements en attendaient un surcroît de croissance susceptible de compenser, grâce aux recettes fiscales supplémentaires, une partie de leur coût budgétaire. Mais ce choc fiscal n’a pas produit les effets escomptés.",
+        "explanation": "Des critiques sévères visent le gouvernement et Emmanuel Macron sans aucune réponse sollicitée ni contradiction de l'intervieweur."
+      },
+      {
+        "category": "false_statistics",
+        "label": "False Statistics",
+        "severity": "significant",
+        "status": "caution",
+        "evidence": "En 2017, la dépense publique représentait 57,7 % du PIB. Elle serait de 57,8 % cette année.",
+        "explanation": "Comparaison entre un chiffre constaté et une prévision, sans source ni méthode, qui appuie la thèse d'absence de dérapage."
+      }
+    ],
+    "verdict": {
+      "overall": "passable",
+      "editorial_note": "Compléter l'entretien par une voix contradictoire ou une réponse du gouvernement, et préciser les sources des chiffres cités."
+    },
+    "summary": "Aucun manquement déontologique grave n'a été relevé. Deux points de vigilance : l'absence de réponse aux critiques visant le gouvernement et des chiffres cités sans source."
+  }
+}

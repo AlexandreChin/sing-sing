@@ -1,0 +1,205 @@
+{
+  "article_type": "interview",
+  "key_claims": [
+    {
+      "quote": "Elle a augmenté de plus de 21 points de PIB.",
+      "source": "Eric Heyer",
+      "type": "statistical"
+    },
+    {
+      "quote": "Le creusement du déficit public depuis 2017 s’explique donc avant tout par la baisse des recettes, et non par un dérapage des dépenses publiques.",
+      "source": "Eric Heyer",
+      "type": "attributed"
+    },
+    {
+      "quote": "En 2017, la dépense publique représentait 57,7 % du PIB. Elle serait de 57,8 % cette année.",
+      "source": "Eric Heyer",
+      "type": "statistical"
+    },
+    {
+      "quote": "les recettes publiques sont passées de 54,3 % du PIB en 2017 à 52,2 % en 2025, soit une baisse de 2,1 points.",
+      "source": "Eric Heyer",
+      "type": "statistical"
+    },
+    {
+      "quote": "l’écart de taux avec l’Allemagne, ce qu’on appelle le spread, qui oscillait généralement entre 0,2 et 0,4 point, s’est lui aussi creusé pour atteindre aujourd’hui environ 1,5 point.",
+      "source": "Eric Heyer",
+      "type": "statistical"
+    },
+    {
+      "quote": "notre engagement européen implique un effort budgétaire d’environ 31 milliards d’euros. Or, le projet de loi de finances en prévoit 40, soit près de 9 milliards supplémentaires.",
+      "source": "Eric Heyer",
+      "type": "statistical"
+    },
+    {
+      "quote": "Les multiplicateurs budgétaires sont plus élevés lorsque l’activité est déprimée.",
+      "source": "Eric Heyer",
+      "type": "attributed"
+    },
+    {
+      "quote": "Au départ, il y avait un million de personnes en catégorie G et aucune en F. Au fur et à mesure des rendez-vous, la catégorie G est descendue à 400 000 personnes et la catégorie F est montée à 600 000.",
+      "source": "Eric Heyer",
+      "type": "statistical"
+    },
+    {
+      "quote": "Mis en place sous Balladur au début des années 1990, ils représentaient alors environ 0,2 point de PIB. Aujourd’hui, nous en sommes à 2,7 points.",
+      "source": "Eric Heyer",
+      "type": "statistical"
+    },
+    {
+      "quote": "Nous n’aurons pas le choix. Nous sommes dans cette situation notamment parce que nous avons baissé les prélèvements obligatoires.",
+      "source": "Eric Heyer",
+      "type": "attributed"
+    },
+    {
+      "quote": "Nous avons dépensé massivement sans suffisamment cibler les aides, ce qui a coûté extrêmement cher.",
+      "source": "Eric Heyer",
+      "type": "attributed"
+    },
+    {
+      "quote": "il s’agit d’un instrument au service de nos objectifs collectifs, ce n’est pas une fin en soi.",
+      "source": "Eric Heyer",
+      "type": "attributed"
+    }
+  ],
+  "key_quotes": [
+    "Le creusement du déficit public depuis 2017 s’explique donc avant tout par la baisse des recettes, et non par un dérapage des dépenses publiques.",
+    "Un budget doit d’abord exprimer un projet : à quoi servent la dépense publique et les prélèvements obligatoires ? Quelle est notre stratégie pour l’avenir ?",
+    "Aujourd’hui, on ne parle du budget qu’à travers une question : allons-nous atteindre 5 % de déficit ? C’est la pire façon de l’aborder.",
+    "Ce qui m’inquiète le plus, c’est que nous sommes en train de répéter les erreurs commises lors de la crise des dettes souveraines européennes de 2012-2013.",
+    "Il faut poursuivre la consolidation budgétaire, mais sans s’imposer des efforts supplémentaires au-delà de nos engagements européens, surtout lorsque la conjoncture se dégrade",
+    "Les finances publiques sont devenues, en quelque sorte, un complément de salaire.",
+    "Le partage de la valeur dépend du rapport de force entre employeurs et salariés. Il faut donc rééquilibrer ce rapport",
+    "Nous n’allons pas mourir de la dette, alors que nous risquons de payer beaucoup plus cher notre incapacité à investir dans la transition écologique",
+    "C’est cette distinction entre le coût de la dette et le coût de l’inaction qu’il faudrait davantage mettre en avant."
+  ],
+  "key_actors": [
+    {
+      "name": "Eric Heyer",
+      "role": "Économiste, directeur du département Analyse et prévision à l’Institut français d’économie (IFE), interviewé"
+    },
+    {
+      "name": "Christian Chavagneux",
+      "role": "Journaliste d’Alternatives économiques, auteur de l’entretien"
+    },
+    {
+      "name": "Emmanuel Macron",
+      "role": "Président de la République depuis 2017, dont les politiques fiscales et sociales sont critiquées"
+    },
+    {
+      "name": "Gouvernement",
+      "role": "Auteur du projet de loi de finances 2027, visé pour son objectif de déficit de 5 %"
+    },
+    {
+      "name": "Banque centrale européenne",
+      "role": "Institution qui n’aurait pas à intervenir dans la situation actuelle selon l’interviewé"
+    }
+  ],
+  "authority_anchors": [
+    {
+      "entity": "Institut français d’économie (IFE)",
+      "used_for": "Légitimer le diagnostic sur les causes du déficit et les risques de l’austérité, via le titre de directeur du département Analyse et prévision d’Eric Heyer"
+    },
+    {
+      "entity": "Travail de l’IFE arrêté en 2023",
+      "used_for": "Appuyer l’idée d’un partage à peu près équitable des responsabilités entre crises et décisions de politique économique"
+    },
+    {
+      "entity": "Crise des dettes souveraines de 2012-2013",
+      "used_for": "Servir de précédent pour avertir du risque d’un engrenage austéritaire, et de point de comparaison pour relativiser le spread actuel"
+    },
+    {
+      "entity": "Nouvelles règles budgétaires européennes",
+      "used_for": "Justifier une trajectoire de dépenses limitée aux engagements européens, sans effort supplémentaire"
+    },
+    {
+      "entity": "France Travail (catégories F et G)",
+      "used_for": "Contredire le diagnostic d’un manque d’incitation au travail chez les bénéficiaires du RSA"
+    }
+  ],
+  "notable_omissions": [
+    "Aucune voix contradictoire : l’entretien ne confronte pas l’économiste à des économistes défendant un effort de réduction des dépenses plus important.",
+    "Les sources et la méthode des chiffres cités (recettes, dépenses, multiplicateurs, catégories F et G) ne sont pas précisées.",
+    "L’article ne chiffre pas le coût de la stratégie d’investissements proposée ni son financement, ni le niveau de dette jugé acceptable.",
+    "Les effets possibles d’une hausse des prélèvements sur l’activité et la compétitivité ne sont pas discutés.",
+    "Les causes de la hausse de la charge d’intérêts autres que les taux et le spread (niveau de la dette, trajectoire de déficit) restent peu détaillées.",
+    "Les propositions sur la codétermination et la révision des allégements de cotisations ne sont pas assorties d’exemples ou de calendrier."
+  ],
+  "rhetorical_patterns": [
+    "Structure question-réponse où chaque question introduit directement la thèse de l’interviewé, sans contradiction ni relance critique.",
+    "Recours aux chiffres comparés (2017 vs 2025, 1990 vs aujourd’hui, spread France vs Italie et Espagne en 2012) pour appuyer chaque affirmation.",
+    "Analogie historique avec la crise des dettes souveraines de 2012-2013 pour dramatiser le risque d’une austérité renouvelée.",
+    "Reformulation du débat : on passe de la question « atteindre 5 % de déficit ? » à celle du projet collectif et de l’investissement.",
+    "Formules à l’impératif ou au modal d’obligation (« il faut », « nous n’aurons pas le choix ») pour présenter les mesures comme nécessaires.",
+    "Opposition entre coût de la dette et coût de l’inaction, qui cadre l’investissement comme moins risqué que l’abstention.",
+    "Usage du « nous » collectif qui inclut le lecteur dans les responsabilités et les efforts."
+  ],
+  "context": {
+    "contexts": [
+      {
+        "text": "La France enchaîne des déficits supérieurs à 5 % du PIB, ce qui fait grimper rapidement la dette."
+      },
+      {
+        "text": "Les taux d’intérêt à dix ans ont fortement remonté dans les pays développés depuis 2022, ce qui alourdit le coût de la dette."
+      },
+      {
+        "text": "Le projet de loi de finances pour 2027 prévoit un effort budgétaire supérieur à celui exigé par les règles européennes."
+      },
+      {
+        "text": "L’entretien s’inscrit dans une série d’Alternatives économiques consacrée aux choix de politique économique, dont il est le 7e volet sur 11."
+      }
+    ],
+    "who_is_speaking": [
+      "Alternatives économiques est un magazine économique français, connu pour une ligne éditoriale critique de l’austérité et des politiques de l’offre.",
+      "Eric Heyer dirige le département Analyse et prévision de l’IFE, institut de conjoncture issu de l’OFCE, centre de recherche réputé keynésien.",
+      "L’entretien est mené par Christian Chavagneux, journaliste du même magazine, sans contradiction notable des thèses de l’interviewé."
+    ],
+    "important_facts": [
+      {
+        "text": "Le Pacte de stabilité européen réformé fixe aux États une trajectoire de dépenses nettes pluriannuelle plutôt qu’une cible annuelle de déficit."
+      },
+      {
+        "text": "Le plafond de déficit public de l’Union européenne est fixé à 3 % du PIB, et celui de la dette à 60 % du PIB."
+      },
+      {
+        "text": "Les agences de notation et les investisseurs évaluent aussi la dette française selon sa trajectoire et sa crédibilité politique, pas seulement le niveau du spread."
+      },
+      {
+        "text": "Les allégements de cotisations sociales visent surtout les salaires proches du Smic et sont financés par le budget de l’État et la Sécurité sociale."
+      }
+    ],
+    "key_terms": [
+      {
+        "term": "Spread",
+        "definition": "Écart entre le taux d’emprunt de la France et celui de l’Allemagne, qui mesure la méfiance des investisseurs."
+      },
+      {
+        "term": "Multiplicateur budgétaire",
+        "definition": "Effet d’un euro de dépense ou d’économie publique sur la croissance de l’économie."
+      },
+      {
+        "term": "Prélèvements obligatoires",
+        "definition": "Ensemble des impôts et cotisations sociales que la loi impose de payer."
+      },
+      {
+        "term": "Consolidation budgétaire",
+        "definition": "Politique visant à réduire le déficit public par des économies ou des hausses de recettes."
+      },
+      {
+        "term": "Allégements de cotisations sociales",
+        "definition": "Réductions de charges versées par les employeurs sur les bas salaires, compensées par l’État."
+      },
+      {
+        "term": "Codétermination",
+        "definition": "Système où les salariés participent aux décisions de l’entreprise, par exemple via des sièges au conseil d’administration."
+      },
+      {
+        "term": "Catégories F et G de France Travail",
+        "definition": "Classement des inscrits : G attend un rendez-vous, F rencontre des freins à l’emploi qui empêchent de reprendre un travail."
+      }
+    ]
+  },
+  "article_metadata": {
+    "title": "Contenu de l'article :"
+  }
+}

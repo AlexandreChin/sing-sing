@@ -1,0 +1,96 @@
+{
+  "step": "logique",
+  "options": [
+    {
+      "id": "a",
+      "slot": "a",
+      "reason": "Fil central du plan : l'origine du déficit, le risque d'engrenage, puis la dette comme instrument ; le lien supposé est l'effet de l'effort sur la croissance.",
+      "fields": {
+        "title": "Du **déficit** au projet",
+        "lead": "Selon l'article, la **dette** doit servir un projet",
+        "card1": "Les **recettes** | Depuis 2017, le déficit vient avant tout de la **baisse des recettes**. | **Recettes** : 54,3 % du PIB en 2017, 52,2 % en 2025",
+        "card2": "L'**austérité** | Un effort au-delà des engagements européens **risque de freiner** la croissance. | Le précédent de la crise des dettes **de 2012-2013**",
+        "card3": "La **dette** outil | La dette peut financer des **investissements d'avenir**, non une fin en soi. | La transition écologique, sans **rentabilité financière** immédiate",
+        "lens": "Logique",
+        "question": "Freiner la croissance aggrave-t-il forcément le déficit ?",
+        "here": "Entre austérité et déficit, l'effet sur la croissance est supposé."
+      },
+      "edited": false,
+      "flags": []
+    },
+    {
+      "id": "b",
+      "slot": "a",
+      "reason": "Fil fiscal : une baisse qui n'a pas produit la croissance attendue, son coût, puis le relèvement qui en découle.",
+      "fields": {
+        "title": "Moins de recettes",
+        "lead": "Selon l'article, il faudra **relever** des recettes",
+        "card1": "L'**attente** | Les gouvernements espéraient des **baisses de prélèvements** un surcroît de croissance. | Aucune **surperformance** française face aux partenaires européens",
+        "card2": "Le **coût** fiscal | Les baisses de prélèvements ont **coûté cher** aux finances publiques. | **Recettes** en recul de 2,1 points de PIB depuis 2017",
+        "card3": "Le **relèvement** | Il faudra **relever** une partie des prélèvements, sans revenir à 2017. | Besoins : écologie, défense, santé, **éducation**",
+        "lens": "Logique",
+        "question": "Faut-il relever les prélèvements parce qu'ils ont baissé ?",
+        "here": "Relever est supposé réparer ce que la baisse a coûté."
+      },
+      "edited": false,
+      "flags": [
+        "logique.lead shares no key word with the axis (« Le niveau de dette jugé acceptable »)"
+      ]
+    },
+    {
+      "id": "c",
+      "slot": "a",
+      "reason": "Fil du cadrage : la cible de déficit occupe le débat, risque d'engrenage, puis comparaison entre coût de la dette et coût de l'inaction.",
+      "fields": {
+        "title": "Du **risque** à l'avenir",
+        "lead": "Selon l'article, **l'inaction** pourrait coûter plus",
+        "card1": "La **cible** | Le budget se résume à une **cible de déficit**, sans projet d'avenir. | La question du jour : « allons-nous atteindre **5 %** de déficit ? »",
+        "card2": "L'**engrenage** | Tenir la cible coûte que coûte **risque de peser** sur la croissance. | L'exemple de la crise des dettes souveraines de **2012-2013**",
+        "card3": "L'**inaction** | Ne pas investir dans la transition écologique **coûterait** plus que la dette. | La **transition écologique**, sans rentabilité financière immédiate",
+        "lens": "Logique",
+        "question": "Comment mesure-t-on le coût de l'inaction ?",
+        "here": "Le passage du risque au coût de l'inaction reste à chiffrer."
+      },
+      "edited": false,
+      "flags": [
+        "logique.lead shares no key word with the axis (« Le niveau de dette jugé acceptable »)"
+      ]
+    }
+  ],
+  "rejected": [],
+  "recommended": [
+    "a"
+  ],
+  "picked": [
+    "a"
+  ],
+  "fragment": {
+    "logique": {
+      "title": "Du **déficit** au projet",
+      "lead": "Selon l'article, la **dette** doit servir un projet",
+      "cards": [
+        {
+          "tag": "Les **recettes**",
+          "claim": "Depuis 2017, le déficit vient avant tout de la **baisse des recettes**.",
+          "clue": "**Recettes** : 54,3 % du PIB en 2017, 52,2 % en 2025"
+        },
+        {
+          "tag": "L'**austérité**",
+          "claim": "Un effort au-delà des engagements européens **risque de freiner** la croissance.",
+          "clue": "Le précédent de la crise des dettes **de 2012-2013**"
+        },
+        {
+          "tag": "La **dette** outil",
+          "claim": "La dette peut financer des **investissements d'avenir**, non une fin en soi.",
+          "clue": "La transition écologique, sans **rentabilité financière** immédiate"
+        }
+      ],
+      "reflex": {
+        "lens": "Logique",
+        "question": "Freiner la croissance aggrave-t-il forcément le déficit ?",
+        "here": "Entre austérité et déficit, l'effet sur la croissance est supposé."
+      }
+    }
+  },
+  "remarks": []
+}

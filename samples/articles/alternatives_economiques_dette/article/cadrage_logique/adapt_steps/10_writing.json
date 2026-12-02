@@ -1,0 +1,26 @@
+{
+  "step": "writing",
+  "options": [
+    {
+      "id": "a",
+      "slot": "a",
+      "reason": "",
+      "fields": {
+        "caption": "Au nom de quoi investir à crédit ? Tout dépend de ce que rapporte vraiment un investissement à la société, et de la façon dont on le mesure.\n\nDans « La dette doit être un instrument au service de nos objectifs collectifs », l'économiste Eric Heyer, interrogé par Christian Chavagneux dans Alternatives économiques, défend qu'un objectif de déficit poursuivi à tout prix risque d'aggraver les finances publiques, et qu'une dette tournée vers des investissements d'avenir pourrait coûter moins cher que l'inaction.\n\nCe carrousel suit le raisonnement de l'article, le teste sur un exemple cité mot pour mot, sort du texte pour en examiner les limites, puis propose des leviers pour encadrer une dette d'investissement. Au bout : une dette plafonnée d'avance, ou une dette jugée projet par projet ? Chaque voie a ses atouts et ses coûts.\n\nOn sélectionne, on éclaire, vous jugez. Enregistrez et partagez ce carrousel pour en discuter.\n\n#Dette #FinancesPubliques #Économie #LectureCritique"
+      },
+      "edited": false,
+      "flags": []
+    }
+  ],
+  "rejected": [],
+  "recommended": [
+    "a"
+  ],
+  "picked": [
+    "a"
+  ],
+  "fragment": {
+    "caption": "Au nom de quoi investir à crédit ? Tout dépend de ce que rapporte vraiment un investissement à la société, et de la façon dont on le mesure.\n\nDans « La dette doit être un instrument au service de nos objectifs collectifs », l'économiste Eric Heyer, interrogé par Christian Chavagneux dans Alternatives économiques, défend qu'un objectif de déficit poursuivi à tout prix risque d'aggraver les finances publiques, et qu'une dette tournée vers des investissements d'avenir pourrait coûter moins cher que l'inaction.\n\nCe carrousel suit le raisonnement de l'article, le teste sur un exemple cité mot pour mot, sort du texte pour en examiner les limites, puis propose des leviers pour encadrer une dette d'investissement. Au bout : une dette plafonnée d'avance, ou une dette jugée projet par projet ? Chaque voie a ses atouts et ses coûts.\n\nOn sélectionne, on éclaire, vous jugez. Enregistrez et partagez ce carrousel pour en discuter.\n\n#Dette #FinancesPubliques #Économie #LectureCritique"
+  },
+  "remarks": []
+}

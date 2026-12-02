@@ -1,0 +1,104 @@
+{
+  "step": "leviers",
+  "options": [
+    {
+      "id": "a",
+      "slot": "a",
+      "reason": "Du choix à la correction : évaluer avant, réviser pendant, rendre visible la charge après, ce qui répond aux deux limites.",
+      "fields": {
+        "title": "Trois leviers **en aval**",
+        "lead": "Ce qui se vérifie et se corrige après le choix de la dette",
+        "lever1": "**Évaluer** avant d'investir | Un organisme indépendant chiffre le **gain attendu** avant chaque projet.",
+        "lever2": "**Réviser** en cours de route | Un **bilan public** à échéance fixe permet d'ajuster ou d'arrêter un projet.",
+        "lever3": "Isoler la **charge d'intérêts** | Une **ligne budgétaire dédiée** rend visibles les intérêts à venir.",
+        "lever1_note": "source | France Stratégie évalue déjà des projets publics",
+        "lever2_note": "",
+        "lever3_note": "",
+        "lens": "Équilibre",
+        "question": "Qui déciderait d'arrêter un projet dont le gain tarde ?",
+        "here": "Trois outils de suivi ; aucun ne désigne qui arrête un projet."
+      },
+      "edited": false,
+      "flags": []
+    },
+    {
+      "id": "b",
+      "slot": "a",
+      "reason": "Trois temps de la décision, du choix à la vérification, avec un acteur différent à chaque fois.",
+      "fields": {
+        "title": "Trois **garde-fous**",
+        "lead": "Qui choisit, qui finance, qui vérifie : au-delà de l'article",
+        "lever1": "Faire **choisir** les projets | Une **conférence citoyenne** classe les projets avant l'arbitrage du budget.",
+        "lever2": "Flécher un **fonds dédié** | Un fonds alimenté par l'impôt ne finance que les **projets retenus**.",
+        "lever3": "Publier un **suivi annuel** | Un tableau public compare le **gain observé** au gain annoncé.",
+        "lever1_note": "",
+        "lever2_note": "",
+        "lever3_note": "",
+        "lens": "Équilibre",
+        "question": "Que change le suivi si le fonds a déjà tout engagé ?",
+        "here": "Choix, fonds, suivi : rien ne dit quoi faire d'un écart constaté."
+      },
+      "edited": false,
+      "flags": []
+    },
+    {
+      "id": "c",
+      "slot": "a",
+      "reason": "Les trois leviers agissent sur la charge d'intérêts : sa durée, son financeur, son réexamen.",
+      "fields": {
+        "title": "Répartir **la charge**",
+        "lead": "Qui porte les intérêts et quand : ce que l'article ne règle pas",
+        "lever1": "Allonger la **maturité** | Des emprunts à long terme étalent les intérêts sur la **durée du bénéfice**.",
+        "lever2": "Ouvrir une **épargne citoyenne** | Un livret d'État pour particuliers finance **directement** des projets.",
+        "lever3": "Fixer un **point d'étape** | Un point d'étape fixé d'avance où le **Parlement** réexamine l'effort.",
+        "lever1_note": "",
+        "lever2_note": "source | Le Livret A finance déjà le logement social.",
+        "lever3_note": "",
+        "lens": "Équilibre",
+        "question": "Qui porte la charge si le point d'étape révèle un retard ?",
+        "here": "Maturité, épargne et point d'étape : aucun ne désigne qui paie."
+      },
+      "edited": false,
+      "flags": [
+        "leviers.lead shares no key word with the axis (« Le niveau de dette jugé acceptable »)"
+      ]
+    }
+  ],
+  "rejected": [],
+  "recommended": [
+    "a"
+  ],
+  "picked": [
+    "a"
+  ],
+  "fragment": {
+    "leviers": {
+      "title": "Trois leviers **en aval**",
+      "lead": "Ce qui se vérifie et se corrige après le choix de la dette",
+      "levers": [
+        {
+          "title": "**Évaluer** avant d'investir",
+          "detail": "Un organisme indépendant chiffre le **gain attendu** avant chaque projet.",
+          "note": {
+            "kind": "source",
+            "text": "France Stratégie évalue déjà des projets publics"
+          }
+        },
+        {
+          "title": "**Réviser** en cours de route",
+          "detail": "Un **bilan public** à échéance fixe permet d'ajuster ou d'arrêter un projet."
+        },
+        {
+          "title": "Isoler la **charge d'intérêts**",
+          "detail": "Une **ligne budgétaire dédiée** rend visibles les intérêts à venir."
+        }
+      ],
+      "reflex": {
+        "lens": "Équilibre",
+        "question": "Qui déciderait d'arrêter un projet dont le gain tarde ?",
+        "here": "Trois outils de suivi ; aucun ne désigne qui arrête un projet."
+      }
+    }
+  },
+  "remarks": []
+}

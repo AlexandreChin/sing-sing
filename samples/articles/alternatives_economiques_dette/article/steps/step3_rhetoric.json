@@ -1,0 +1,65 @@
+{
+  "emotional_register": [
+    {
+      "emotion": "inquiétude mesurée",
+      "how": "L'entretien déroule des chiffres comparés et un précédent historique (crise de 2012-2013) pour présenter un risque d'engrenage, tout en relativisant la gravité actuelle du spread.",
+      "effect": "Le lecteur est préparé à juger l'austérité renforcée plus risquée que la dette elle-même.",
+      "seeds": {
+        "source": "context",
+        "index": 1,
+        "excerpt": "Les taux d’intérêt à dix ans ont fortement remonté dans les pays développés depuis 2022",
+        "strength": 0.6,
+        "nature": "inference"
+      }
+    },
+    {
+      "emotion": "urgence",
+      "how": "Les formules d'obligation (« nous n'aurons pas le choix », « il faut ») et l'opposition entre coût de la dette et coût de l'inaction présentent l'investissement comme une nécessité.",
+      "effect": "Le lecteur est amené à considérer la hausse des prélèvements et d'une dette plus élevée comme des décisions à prendre sans attendre.",
+      "seeds": {
+        "source": "context",
+        "index": 0,
+        "excerpt": "La France enchaîne des déficits supérieurs à 5 % du PIB, ce qui fait grimper rapidement la dette.",
+        "strength": 0.6,
+        "nature": "inference"
+      }
+    }
+  ],
+  "cui_bono": [
+    {
+      "beneficiary": "Les partisans d'une politique de relance et d'investissement public",
+      "explanation": "Le cadrage déplace le débat de la cible de déficit vers le projet collectif, ce qui sert l'argument en faveur de dépenses d'avenir et d'une dette plus élevée.",
+      "seeds": {
+        "source": "context",
+        "index": 2,
+        "excerpt": "effort budgétaire supérieur à celui exigé par les règles européennes",
+        "strength": 0.7,
+        "nature": "specification"
+      }
+    },
+    {
+      "beneficiary": "La ligne éditoriale critique de l'austérité",
+      "explanation": "L'entretien, sans voix contradictoire, dans un magazine et auprès d'un institut proches de ces thèses, renforce un point de vue déjà défendu par le média.",
+      "seeds": {
+        "source": "context",
+        "index": 3,
+        "excerpt": "7e volet sur 11 d'une série consacrée aux choix de politique économique",
+        "strength": 0.6,
+        "nature": "specification"
+      }
+    }
+  ],
+  "cadrage": {
+    "title_analysis": [
+      {
+        "label": "Reformulation",
+        "observation": "Le titre présente la dette comme un moyen au service d'objectifs, et non comme un problème en soi."
+      },
+      {
+        "label": "Nous collectif",
+        "observation": "Le « nos » du titre inclut le lecteur dans des objectifs présentés comme partagés."
+      }
+    ],
+    "body": "L'article prend la forme d'un entretien question-réponse où un économiste de l'IFE expose sa lecture des finances publiques françaises. L'angle est macroéconomique : il met au centre l'évolution des recettes, des dépenses et des taux d'intérêt depuis 2017. Le registre est celui de l'expertise chiffrée, avec des comparaisons de dates et un appel final à un projet d'investissement. L'interlocuteur parle depuis une position d'économiste de conjoncture, critique d'une réduction rapide du déficit."
+  }
+}

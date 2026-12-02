@@ -1,0 +1,198 @@
+{
+  "caption": "Au nom de quoi investir à crédit ? Tout dépend de ce que rapporte vraiment un investissement à la société, et de la façon dont on le mesure.\n\nDans « La dette doit être un instrument au service de nos objectifs collectifs », l'économiste Eric Heyer, interrogé par Christian Chavagneux dans Alternatives économiques, défend qu'un objectif de déficit poursuivi à tout prix risque d'aggraver les finances publiques, et qu'une dette tournée vers des investissements d'avenir pourrait coûter moins cher que l'inaction.\n\nCe carrousel suit le raisonnement de l'article, le teste sur un exemple cité mot pour mot, sort du texte pour en examiner les limites, puis propose des leviers pour encadrer une dette d'investissement. Au bout : une dette plafonnée d'avance, ou une dette jugée projet par projet ? Chaque voie a ses atouts et ses coûts.\n\nOn sélectionne, on éclaire, vous jugez. Enregistrez et partagez ce carrousel pour en discuter.\n\n#Dette #FinancesPubliques #Économie #LectureCritique",
+  "axe": {
+    "title": "Dette pour investir ou dette plafonnée",
+    "variable": "Le niveau de dette jugé acceptable",
+    "position1": "Accepter une dette plus élevée si elle finance des investissements utiles",
+    "position2": "Plafonner la dette d'avance pour prioriser la réduction du déficit",
+    "thesis": "La dette publique est un instrument au service d'objectifs collectifs, pas une fin en soi.",
+    "premise": "Les investissements d'avenir financés par la dette rapportent davantage à la société que ce qu'ils ne coûtent."
+  },
+  "hook": {
+    "title": "**La dette** doit être un instrument au service de nos objectifs collectifs",
+    "promise": "",
+    "signature": "Eric Heyer",
+    "article_title": "« La dette doit être un instrument au service de nos objectifs collectifs »",
+    "article_ref": "Alternatives économiques · 28 nov. 2026",
+    "tagline": "Déficit, dette, investir :\n**à vous de trancher**."
+  },
+  "constat": null,
+  "these": null,
+  "angle_mort": null,
+  "depassement": null,
+  "resume": {
+    "title": "Le **déficit** et la dette",
+    "lead": "Selon Eric Heyer, viser un **déficit à tout prix** risque d'aggraver les finances publiques",
+    "rows": [
+      {
+        "label": "Le constat",
+        "text": "Le déficit s'est creusé depuis 2017 surtout par la **baisse des recettes**, la dépense restant stable.",
+        "icon": ""
+      },
+      {
+        "label": "L'explication",
+        "text": "Un effort au-delà des engagements européens risque de **freiner la croissance**, donc d'en exiger d'autres.",
+        "icon": ""
+      },
+      {
+        "label": "La solution",
+        "text": "Garder les engagements européens, **relever des recettes** et présenter une stratégie d'investissement.",
+        "icon": ""
+      },
+      {
+        "label": "Ce qui est en jeu",
+        "text": "Le **coût de l'inaction**, notamment écologique, que l'économiste juge supérieur à celui de la dette.",
+        "icon": ""
+      }
+    ],
+    "reflex": {
+      "lens": "Fait ou opinion",
+      "question": "Les recettes se mesurent ; qu'est-ce qui se choisit ici ?",
+      "here": "Le constat sur les recettes se vérifie ; la solution relève d'un choix."
+    }
+  },
+  "logique": {
+    "title": "Du **déficit** au projet",
+    "lead": "Selon l'article, la **dette** doit servir un projet",
+    "cards": [
+      {
+        "tag": "Les **recettes**",
+        "claim": "Depuis 2017, le déficit vient avant tout de la **baisse des recettes**.",
+        "clue": "**Recettes** : 54,3 % du PIB en 2017, 52,2 % en 2025"
+      },
+      {
+        "tag": "L'**austérité**",
+        "claim": "Un effort au-delà des engagements européens **risque de freiner** la croissance.",
+        "clue": "Le précédent de la crise des dettes **de 2012-2013**"
+      },
+      {
+        "tag": "La **dette** outil",
+        "claim": "La dette peut financer des **investissements d'avenir**, non une fin en soi.",
+        "clue": "La transition écologique, sans **rentabilité financière** immédiate"
+      }
+    ],
+    "reflex": {
+      "lens": "Logique",
+      "question": "Freiner la croissance aggrave-t-il forcément le déficit ?",
+      "here": "Entre austérité et déficit, l'effet sur la croissance est supposé."
+    }
+  },
+  "moment": {
+    "title": "Le cas des **40 milliards**",
+    "lead": "Le **projet de budget 2027**, comparé à l'engagement européen.",
+    "quote": "Ces 40 milliards risquent de **peser sur la croissance**, qui serait alors inférieure au 1 % prévu par le gouvernement.",
+    "reading": "L'effort ajouté au-delà de l'engagement européen est présenté comme un **risque pour la croissance**.",
+    "reflex": {
+      "lens": "Causalité",
+      "question": "Comment 40 milliards d'effort réduiraient-ils la croissance ?",
+      "here": "La citation avance un risque ; le « 1 % prévu » est le seul chiffre de croissance donné."
+    }
+  },
+  "solution": {
+    "title": "Quatre axes pour **tenir le cap**",
+    "lead": "Pour **réduire le déficit** sans freiner la croissance ni l'investissement.",
+    "rows": [
+      {
+        "label": "Respecter l'Europe",
+        "text": "S'en tenir aux **engagements européens**, sans effort supplémentaire.",
+        "icon": ""
+      },
+      {
+        "label": "Suivre une trajectoire",
+        "text": "Fixer une **trajectoire de dépenses**, pas une cible de déficit.",
+        "icon": ""
+      },
+      {
+        "label": "Relever les recettes",
+        "text": "**Relever des prélèvements**, d'abord auprès des plus aisés.",
+        "icon": ""
+      },
+      {
+        "label": "Investir",
+        "text": "Présenter une **stratégie d'investissements** d'avenir, dette à l'appui.",
+        "icon": ""
+      }
+    ],
+    "reflex": {
+      "lens": "Causalité",
+      "question": "Ces axes suffisent-ils à faire baisser le déficit ?",
+      "here": "Quatre leviers distincts ; aucun montant n'est donné pour les chiffrer."
+    }
+  },
+  "limites": {
+    "title": "Les objections **possibles**",
+    "lead": "Deux réserves possibles sur **la dette pour investir** : le gain attendu, et qui en supporte le coût.",
+    "cards": [
+      {
+        "claim": "Un gain **plus lent** ou plus mince qu'espéré",
+        "detail": "Un investissement peut rapporter moins ou plus tard que prévu, quand la dette court déjà.",
+        "clue": "**France Stratégie** : méthodes d'évaluation des projets d'investissement public et gains qu'elles retiennent",
+        "icon": ""
+      },
+      {
+        "claim": "Une **charge d'intérêts** laissée aux contribuables futurs",
+        "detail": "Avec des taux élevés, les intérêts peuvent peser sur les contribuables de demain.",
+        "clue": "**Agence France Trésor** : coût de la dette de l'État et taux d'emprunt, année après année",
+        "icon": ""
+      }
+    ],
+    "reflex": {
+      "lens": "Angles morts",
+      "question": "Qui paiera les intérêts si le gain tarde ?",
+      "here": "Deux réserves : la taille du gain d'un côté, qui paie de l'autre."
+    }
+  },
+  "leviers": {
+    "title": "Trois leviers **en aval**",
+    "lead": "Ce qui se vérifie et se corrige après le choix de la dette",
+    "levers": [
+      {
+        "title": "**Évaluer** avant d'investir",
+        "detail": "Un organisme indépendant chiffre le **gain attendu** avant chaque projet.",
+        "note": {
+          "kind": "source",
+          "text": "France Stratégie évalue déjà des projets publics"
+        }
+      },
+      {
+        "title": "**Réviser** en cours de route",
+        "detail": "Un **bilan public** à échéance fixe permet d'ajuster ou d'arrêter un projet.",
+        "note": null
+      },
+      {
+        "title": "Isoler la **charge d'intérêts**",
+        "detail": "Une **ligne budgétaire dédiée** rend visibles les intérêts à venir.",
+        "note": null
+      }
+    ],
+    "reflex": {
+      "lens": "Équilibre",
+      "question": "Qui déciderait d'arrêter un projet dont le gain tarde ?",
+      "here": "Trois outils de suivi ; aucun ne désigne qui arrête un projet."
+    }
+  },
+  "boussole": {
+    "title": "Dette pour investir ou dette **plafonnée** ?",
+    "options": [
+      {
+        "question": "La **règle** tranche",
+        "pro": "Un **plafond connu** rassure les prêteurs sur la trajectoire.",
+        "con": "Un plafond peut **couper** un projet utile dont le gain tarde."
+      },
+      {
+        "question": "Le **gain** tranche",
+        "pro": "Chaque projet est **jugé sur son gain**, pas sur un seuil unique.",
+        "con": "Si le gain tarde, les **intérêts** restent à la charge de demain."
+      }
+    ],
+    "lead": "Fixer la limite avant l'emprunt, ou **juger** chaque usage après.",
+    "pole1": "Dette plafonnée",
+    "pole2": "Dette pour investir",
+    "premise": {
+      "title": "Au nom de **quoi** investir ?",
+      "text": "Tout dépend de ce que **rapporte** un investissement à la société, et de la façon dont on le mesure : en recettes, ou en bénéfices que le marché ne paie pas.",
+      "reading": "",
+      "label": "La question de fond"
+    }
+  }
+}

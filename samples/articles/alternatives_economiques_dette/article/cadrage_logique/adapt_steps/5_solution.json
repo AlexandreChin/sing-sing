@@ -1,0 +1,99 @@
+{
+  "step": "solution",
+  "options": [
+    {
+      "id": "a",
+      "slot": "a",
+      "reason": "Met en avant le fil de la solution : tenir l'effort européen, accepter plus de recettes, investir.",
+      "fields": {
+        "title": "Quatre axes pour **tenir le cap**",
+        "lead": "Pour **réduire le déficit** sans freiner la croissance ni l'investissement.",
+        "row1": "Respecter l'Europe | S'en tenir aux **engagements européens**, sans effort supplémentaire.",
+        "row2": "Suivre une trajectoire | Fixer une **trajectoire de dépenses**, pas une cible de déficit.",
+        "row3": "Relever les recettes | **Relever des prélèvements**, d'abord auprès des plus aisés.",
+        "row4": "Investir | Présenter une **stratégie d'investissements** d'avenir, dette à l'appui.",
+        "row5": "",
+        "lens": "Causalité",
+        "question": "Ces axes suffisent-ils à faire baisser le déficit ?",
+        "here": "Quatre leviers distincts ; aucun montant n'est donné pour les chiffrer."
+      },
+      "edited": false,
+      "flags": []
+    },
+    {
+      "id": "b",
+      "slot": "a",
+      "reason": "Élargit à l'équité et aux allégements de cotisations, que l'entretien traite longuement.",
+      "fields": {
+        "title": "Cinq axes pour **réorienter**",
+        "lead": "Pour que la dette serve des **objectifs collectifs** plutôt qu'une cible.",
+        "row1": "Cap européen | **Pas d'effort au-delà** des engagements européens.",
+        "row2": "Recettes | **Relever une partie** des prélèvements, sans revenir à 2017.",
+        "row3": "Équité | Faire contribuer d'abord **les plus aisés**.",
+        "row4": "Salaires | **Revoir les allégements** de cotisations, sans à-coups.",
+        "row5": "Investissement | Dette **plus élevée** possible pour la transition.",
+        "lens": "Chiffres",
+        "question": "Quels montants chiffrent la hausse des prélèvements ?",
+        "here": "Aucun axe ne donne de montant ; seul le niveau de 2017 sert de repère."
+      },
+      "edited": false,
+      "flags": []
+    },
+    {
+      "id": "c",
+      "slot": "a",
+      "reason": "Distingue ce qui relève de l'État de ce qui relève des entreprises, pour montrer la portée de la solution.",
+      "fields": {
+        "title": "Quatre axes pour **investir**",
+        "lead": "Pour que la dette finance l'avenir plutôt qu'une **cible de déficit**.",
+        "row1": "Règles européennes | Respecter les règles, **sans effort au-delà** des engagements.",
+        "row2": "Prélèvements | **Relever des recettes**, sans nécessairement revenir au niveau de 2017.",
+        "row3": "Partage de la valeur | **Rééquilibrer** le rapport de force entre employeurs et salariés.",
+        "row4": "Dette utile | Voir la dette comme **un instrument**, pas comme une fin en soi.",
+        "row5": "",
+        "lens": "Qui agit",
+        "question": "Qui porte chaque axe : l'État ou les entreprises ?",
+        "here": "Trois axes relèvent de l'État ; le partage de la valeur, des entreprises."
+      },
+      "edited": false,
+      "flags": []
+    }
+  ],
+  "rejected": [],
+  "recommended": [
+    "a"
+  ],
+  "picked": [
+    "a"
+  ],
+  "fragment": {
+    "solution": {
+      "title": "Quatre axes pour **tenir le cap**",
+      "lead": "Pour **réduire le déficit** sans freiner la croissance ni l'investissement.",
+      "rows": [
+        {
+          "label": "Respecter l'Europe",
+          "text": "S'en tenir aux **engagements européens**, sans effort supplémentaire."
+        },
+        {
+          "label": "Suivre une trajectoire",
+          "text": "Fixer une **trajectoire de dépenses**, pas une cible de déficit."
+        },
+        {
+          "label": "Relever les recettes",
+          "text": "**Relever des prélèvements**, d'abord auprès des plus aisés."
+        },
+        {
+          "label": "Investir",
+          "text": "Présenter une **stratégie d'investissements** d'avenir, dette à l'appui."
+        }
+      ],
+      "reflex": {
+        "lens": "Causalité",
+        "question": "Ces axes suffisent-ils à faire baisser le déficit ?",
+        "here": "Quatre leviers distincts ; aucun montant n'est donné pour les chiffrer."
+      }
+    }
+  },
+  "remarks": []
+}

@@ -1,0 +1,78 @@
+{
+  "step": "moment",
+  "options": [
+    {
+      "id": "a",
+      "slot": "a",
+      "reason": "Le passage montre en petit la thèse : un effort budgétaire de trop risque de freiner la croissance. Il prépare la solution (s'en tenir aux engagements européens).",
+      "fields": {
+        "title": "Le cas des **40 milliards**",
+        "lead": "Le **projet de budget 2027**, comparé à l'engagement européen.",
+        "quote": "Ces 40 milliards risquent de **peser sur la croissance**, qui serait alors inférieure au 1 % prévu par le gouvernement.",
+        "reading": "L'effort ajouté au-delà de l'engagement européen est présenté comme un **risque pour la croissance**.",
+        "lens": "Causalité",
+        "question": "Comment 40 milliards d'effort réduiraient-ils la croissance ?",
+        "here": "La citation avance un risque ; le « 1 % prévu » est le seul chiffre de croissance donné."
+      },
+      "edited": false,
+      "flags": [
+        "moment.reading shares no key word with the axis (« Le niveau de dette jugé acceptable »)"
+      ]
+    },
+    {
+      "id": "b",
+      "slot": "a",
+      "reason": "Le passage ancre le constat de départ de la logique : l'origine du déficit. Il montre le cadrage chiffré sur lequel repose toute la thèse.",
+      "fields": {
+        "title": "Le cas des **recettes**",
+        "lead": "Le chiffre sur lequel **s'appuie** le constat de l'économiste.",
+        "quote": "En revanche, les recettes publiques sont passées de **54,3 % du PIB** en 2017 à 52,2 % en 2025, soit une baisse de 2,1 points.",
+        "reading": "Le déficit est d'abord lu comme une **baisse de recettes**, non comme une hausse de dépenses.",
+        "lens": "Cadrage",
+        "question": "Pourquoi mesurer les recettes en part de PIB et non en euros ?",
+        "here": "La comparaison porte sur deux années, 2017 et 2025, sans source citée."
+      },
+      "edited": false,
+      "flags": []
+    },
+    {
+      "id": "c",
+      "slot": "a",
+      "reason": "Le passage illustre la dernière étape de la logique : la dette comme instrument d'investissement, au service d'un projet plutôt que d'une cible.",
+      "fields": {
+        "title": "Le cas de l'**inaction**",
+        "lead": "L'article oppose le coût de la dette à celui de l'**inaction**.",
+        "quote": "Nous n’allons pas mourir de la dette, alors que nous risquons de payer **beaucoup plus cher notre incapacité à investir** dans la transition écologique",
+        "reading": "La dette est présentée comme un outil, dont le coût se compare à celui de ne pas investir.",
+        "lens": "Cadrage",
+        "question": "Que coûterait l'inaction, comparée au coût de la dette ?",
+        "here": "La phrase compare deux coûts sans en donner aucun chiffre."
+      },
+      "edited": false,
+      "flags": [
+        "moment.question restates what the slide already says: ask about what it does not show"
+      ]
+    }
+  ],
+  "rejected": [],
+  "recommended": [
+    "a"
+  ],
+  "picked": [
+    "a"
+  ],
+  "fragment": {
+    "moment": {
+      "title": "Le cas des **40 milliards**",
+      "lead": "Le **projet de budget 2027**, comparé à l'engagement européen.",
+      "quote": "Ces 40 milliards risquent de **peser sur la croissance**, qui serait alors inférieure au 1 % prévu par le gouvernement.",
+      "reading": "L'effort ajouté au-delà de l'engagement européen est présenté comme un **risque pour la croissance**.",
+      "reflex": {
+        "lens": "Causalité",
+        "question": "Comment 40 milliards d'effort réduiraient-ils la croissance ?",
+        "here": "La citation avance un risque ; le « 1 % prévu » est le seul chiffre de croissance donné."
+      }
+    }
+  },
+  "remarks": []
+}

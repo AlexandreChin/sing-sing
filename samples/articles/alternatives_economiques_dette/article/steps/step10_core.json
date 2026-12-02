@@ -1,0 +1,64 @@
+{
+  "elements": [
+    {
+      "statement": "Le creusement du déficit depuis 2017 vient surtout de la baisse des recettes (54,3 % à 52,2 % du PIB), la dépense restant stable.",
+      "kind": "affirmation",
+      "centrality": 5,
+      "seeds": {
+        "source": "premisse",
+        "index": 0,
+        "excerpt": "Le creusement du déficit depuis 2017 vient surtout de la baisse des recettes",
+        "strength": 0.9,
+        "nature": "illustration"
+      }
+    },
+    {
+      "statement": "Viser une cible de déficit à tout prix, au-delà des engagements européens, risquerait de freiner la croissance et d'enclencher un engrenage d'austérité.",
+      "kind": "enjeu",
+      "centrality": 5,
+      "seeds": {
+        "source": "context",
+        "index": 2,
+        "excerpt": "effort budgétaire supérieur à celui exigé par les règles européennes",
+        "strength": 0.9,
+        "nature": "illustration"
+      }
+    },
+    {
+      "statement": "La dette est présentée comme un instrument au service d'investissements d'avenir, notamment écologiques, dont le coût de l'inaction dépasserait celui de la dette.",
+      "kind": "angle",
+      "centrality": 4,
+      "seeds": {
+        "source": "logical_reasoning",
+        "index": 2,
+        "excerpt": "Les besoins d'investissement sont considérables et la dette est un instrument",
+        "strength": 0.8,
+        "nature": "inference"
+      }
+    },
+    {
+      "statement": "Les finances publiques compléteraient désormais les salaires : allégements de cotisations passés de 0,2 à 2,7 points de PIB, partage de la valeur à rééquilibrer.",
+      "kind": "fait",
+      "centrality": 4,
+      "seeds": {
+        "source": "context",
+        "index": 3,
+        "excerpt": "consacrée aux choix de politique économique",
+        "strength": 0.5,
+        "nature": "specification"
+      }
+    },
+    {
+      "statement": "Le texte ne confronte l'économiste à aucune voix contraire et ne chiffre ni le coût des investissements ni le niveau de dette acceptable.",
+      "kind": "enjeu",
+      "centrality": 3,
+      "seeds": {
+        "source": "blind_spot",
+        "index": 1,
+        "excerpt": "Le coût et le financement de la stratégie d'investissements ne sont pas chiffrés.",
+        "strength": 0.7,
+        "nature": "specification"
+      }
+    }
+  ]
+}

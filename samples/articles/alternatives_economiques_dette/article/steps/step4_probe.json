@@ -1,0 +1,150 @@
+{
+  "facts_vs_opinions": {
+    "claims_and_sources": [
+      {
+        "quote": "Le creusement du déficit public depuis 2017 s’explique donc avant tout par la baisse des recettes, et non par un dérapage des dépenses publiques.",
+        "presentation": "opinion_stated_as_fact",
+        "proves": {
+          "type": "observation",
+          "label": "Cadrage",
+          "strength": 0.8,
+          "nature": "illustration"
+        },
+        "explanation": "Les chiffres de départ sont attribuables à l'interviewé, mais la conclusion « avant tout » est une interprétation qui écarte l'effet des crises.",
+        "external_sources": [
+          {
+            "name": "Insee, comptes nationaux des administrations publiques",
+            "supports": "neutral",
+            "evidence_type": "official_data"
+          },
+          {
+            "name": "Cour des comptes, rapport sur la situation et les perspectives des finances publiques",
+            "supports": "neutral",
+            "evidence_type": "official_data"
+          }
+        ],
+        "confidence": 62
+      },
+      {
+        "quote": "En 2017, la dépense publique représentait 57,7 % du PIB. Elle serait de 57,8 % cette année.",
+        "presentation": "attributed_to_source",
+        "proves": {
+          "type": "observation",
+          "label": "Cadrage",
+          "strength": 0.7,
+          "nature": "illustration"
+        },
+        "explanation": "Chiffres donnés par l'économiste sans source citée ; la valeur de 2026 est une prévision, non un résultat constaté.",
+        "external_sources": [
+          {
+            "name": "Insee, comptes nationaux",
+            "supports": "neutral",
+            "evidence_type": "official_data"
+          },
+          {
+            "name": "Projet de loi de finances 2027, rapport économique, social et financier",
+            "supports": "neutral",
+            "evidence_type": "official_data"
+          }
+        ],
+        "confidence": 72
+      },
+      {
+        "quote": "Mis en place sous Balladur au début des années 1990, ils représentaient alors environ 0,2 point de PIB. Aujourd’hui, nous en sommes à 2,7 points.",
+        "presentation": "attributed_to_source",
+        "proves": {
+          "type": "observation",
+          "label": "Marchés",
+          "strength": 0.6,
+          "nature": "illustration"
+        },
+        "explanation": "Les deux ordres de grandeur sont donnés sans source ; la comparaison porte sur des périmètres qui ont pu évoluer entre-temps.",
+        "external_sources": [
+          {
+            "name": "Direction de la Sécurité sociale, annexes au PLFSS sur les exonérations",
+            "supports": "neutral",
+            "evidence_type": "official_data"
+          },
+          {
+            "name": "Conseil des prélèvements obligatoires",
+            "supports": "neutral",
+            "evidence_type": "academic"
+          }
+        ],
+        "confidence": 68
+      },
+      {
+        "quote": "Les multiplicateurs budgétaires sont plus élevés lorsque l’activité est déprimée.",
+        "presentation": "presented_as_established_fact",
+        "proves": {
+          "type": "observation",
+          "label": "Règles",
+          "strength": 0.6,
+          "nature": "nuance"
+        },
+        "explanation": "Le principe est largement discuté dans la littérature, mais l'ampleur de l'effet varie selon les études et les pays.",
+        "external_sources": [
+          {
+            "name": "FMI, World Economic Outlook 2012 (encadré sur les multiplicateurs budgétaires)",
+            "supports": "validates",
+            "evidence_type": "academic"
+          },
+          {
+            "name": "OFCE, travaux sur les multiplicateurs budgétaires",
+            "supports": "validates",
+            "evidence_type": "academic"
+          }
+        ],
+        "confidence": 78
+      }
+    ]
+  },
+  "biases_and_focus": {
+    "biases_and_rhetoric": [
+      {
+        "quote": "Nous n’allons pas mourir de la dette, alors que nous risquons de payer beaucoup plus cher notre incapacité à investir dans la transition écologique",
+        "item_type": "bias",
+        "label": "formule choc et opposition binaire",
+        "effect": "Remarquez comment l'image de la mort fait paraître la dette secondaire face à un coût de l'inaction présenté comme plus lourd.",
+        "proves": {
+          "type": "emotional_register",
+          "label": "urgence",
+          "strength": 0.6,
+          "nature": "illustration"
+        }
+      },
+      {
+        "quote": "Nous n’aurons pas le choix.",
+        "item_type": "bias",
+        "label": "présenter une option comme la seule possible",
+        "effect": "Remarquez comment cette formule ferme d'emblée la discussion sur d'autres moyens de rééquilibrer les comptes.",
+        "proves": {
+          "type": "emotional_register",
+          "label": "urgence",
+          "strength": 0.6,
+          "nature": "illustration"
+        }
+      },
+      {
+        "quote": "Au fur et à mesure des rendez-vous, la catégorie G est descendue à 400 000 personnes et la catégorie F est montée à 600 000. Le problème n’est pas que ces personnes refusent de travailler, mais qu’elles ne le peuvent pas dans leurs conditions actuelles.",
+        "item_type": "fallacy",
+        "label": "conclusion plus large que les chiffres",
+        "effect": "Remarquez comment un glissement entre deux catégories administratives sert à conclure sur la capacité de travailler de l'ensemble des bénéficiaires.",
+        "proves": {
+          "type": "observation",
+          "label": "Cadrage",
+          "strength": 0.5,
+          "nature": "nuance"
+        }
+      }
+    ],
+    "focus": {
+      "quote": "Il nous faut changer notre façon de regarder la dette publique : il s’agit d’un instrument au service de nos objectifs collectifs, ce n’est pas une fin en soi.",
+      "proves": {
+        "type": "observation",
+        "label": "Cadrage"
+      },
+      "analysis": "La phrase reprend le titre et déplace la question de la taille de la dette vers l'usage qu'on en fait. Elle suppose que les objectifs sont partagés et que les investissements visés les atteindront, sans en donner le coût ni le niveau de dette acceptable. Jusqu'où une dette peut-elle monter tant que l'usage est jugé bon, et qui en décide ?"
+    }
+  }
+}

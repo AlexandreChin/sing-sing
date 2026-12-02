@@ -1,0 +1,86 @@
+{
+  "step": "limites",
+  "options": [
+    {
+      "id": "a",
+      "slot": "a",
+      "reason": "Vise l'axe le plus proche de la thèse, la dette au service d'investissements : taille du gain, puis partage de la charge.",
+      "fields": {
+        "title": "Les objections **possibles**",
+        "lead": "Deux réserves possibles sur **la dette pour investir** : le gain attendu, et qui en supporte le coût.",
+        "card1": "Un gain **plus lent** ou plus mince qu'espéré | Un investissement peut rapporter moins ou plus tard que prévu, quand la dette court déjà. | **France Stratégie** : méthodes d'évaluation des projets d'investissement public et gains qu'elles retiennent",
+        "card2": "Une **charge d'intérêts** laissée aux contribuables futurs | Avec des taux élevés, les intérêts peuvent peser sur les contribuables de demain. | **Agence France Trésor** : coût de la dette de l'État et taux d'emprunt, année après année",
+        "lens": "Angles morts",
+        "question": "Qui paiera les intérêts si le gain tarde ?",
+        "here": "Deux réserves : la taille du gain d'un côté, qui paie de l'autre."
+      },
+      "edited": false,
+      "flags": []
+    },
+    {
+      "id": "b",
+      "slot": "a",
+      "reason": "Part de l'axe « relever des recettes », que l'article juge nécessaire et ne chiffre pas : effet sur le gain, puis sur son partage.",
+      "fields": {
+        "title": "Les objections **possibles**",
+        "lead": "Deux réserves possibles sur **la hausse des prélèvements**, pour financer investissements et réduire le déficit.",
+        "card1": "Des recettes **moins élevées** que prévu | Plus d'impôts et de cotisations peut freiner l'activité, donc réduire les recettes. | **Conseil d'analyse économique** : notes sur les effets de la fiscalité sur l'activité et l'emploi",
+        "card2": "Un coût qui **se répercute** sur d'autres | Une hausse sur les entreprises peut se répercuter sur les prix ou les salaires. | **Conseil des prélèvements obligatoires** : études sur qui supporte finalement impôts et cotisations",
+        "lens": "Causalité",
+        "question": "Qui supporte vraiment une hausse des prélèvements ?",
+        "here": "Deux effets possibles : sur le montant récolté, puis sur qui paie."
+      },
+      "edited": false,
+      "flags": [
+        "limites.lens (Causalité) is already the lens of two slides — vary the lens"
+      ]
+    },
+    {
+      "id": "c",
+      "slot": "a",
+      "reason": "Part de l'axe du cadre européen : le coût de la dette peut ne pas baisser, et l'effort reste sans porteur désigné.",
+      "fields": {
+        "title": "Les objections **possibles**",
+        "lead": "Deux réserves possibles sur **la trajectoire de dépenses** européenne, sans cible de déficit à atteindre.",
+        "card1": "Une **confiance** des investisseurs qui tarde | Sans cible de déficit, les investisseurs peuvent rester méfiants et les taux élevés. | **Banque de France** : analyses de l'écart de taux avec l'Allemagne et de la confiance des investisseurs",
+        "card2": "Un effort **sans répartition** annoncée | Une trajectoire peut laisser ouvert quels ménages ou services en portent l'effort. | **Cour des comptes** : rapports sur les finances publiques et la répartition des efforts entre administrations",
+        "lens": "Angles morts",
+        "question": "Qui porte l'effort si la confiance ne revient pas ?",
+        "here": "Deux risques : taux qui restent hauts, effort sans porteur."
+      },
+      "edited": false,
+      "flags": []
+    }
+  ],
+  "rejected": [],
+  "recommended": [
+    "a"
+  ],
+  "picked": [
+    "a"
+  ],
+  "fragment": {
+    "limites": {
+      "title": "Les objections **possibles**",
+      "lead": "Deux réserves possibles sur **la dette pour investir** : le gain attendu, et qui en supporte le coût.",
+      "cards": [
+        {
+          "claim": "Un gain **plus lent** ou plus mince qu'espéré",
+          "detail": "Un investissement peut rapporter moins ou plus tard que prévu, quand la dette court déjà.",
+          "clue": "**France Stratégie** : méthodes d'évaluation des projets d'investissement public et gains qu'elles retiennent"
+        },
+        {
+          "claim": "Une **charge d'intérêts** laissée aux contribuables futurs",
+          "detail": "Avec des taux élevés, les intérêts peuvent peser sur les contribuables de demain.",
+          "clue": "**Agence France Trésor** : coût de la dette de l'État et taux d'emprunt, année après année"
+        }
+      ],
+      "reflex": {
+        "lens": "Angles morts",
+        "question": "Qui paiera les intérêts si le gain tarde ?",
+        "here": "Deux réserves : la taille du gain d'un côté, qui paie de l'autre."
+      }
+    }
+  },
+  "remarks": []
+}

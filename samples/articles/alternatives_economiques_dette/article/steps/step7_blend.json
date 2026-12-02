@@ -1,0 +1,102 @@
+{
+  "blend": {
+    "patterns": [
+      {
+        "text": "Le cadrage « la dette comme instrument » repose sur l'hypothèse que les investissements produisent des bénéfices collectifs, hypothèse jamais chiffrée ni discutée dans l'entretien. La formule d'urgence « nous n'aurons pas le choix » ferme la discussion à l'endroit même où le coût et le niveau de dette acceptable manquent.",
+        "layers": [
+          "logic",
+          "rhetoric",
+          "probe"
+        ],
+        "references": [
+          "ia_2",
+          "bs_1",
+          "er_1",
+          "bias_1"
+        ]
+      },
+      {
+        "text": "L'entretien déplace le débat de la cible de déficit vers le projet collectif, ce qui sert les partisans de l'investissement public. Or l'idée directrice du titre n'arrive qu'en fin d'entretien : l'angle annoncé pèse plus que l'argumentation réellement déployée.",
+        "layers": [
+          "logic",
+          "rhetoric",
+          "review"
+        ],
+        "references": [
+          "obs_0",
+          "cb_0",
+          "bs_1",
+          "lr_2"
+        ]
+      },
+      {
+        "text": "Les chiffres comparés occupent la place centrale de la démonstration (recettes, dépenses, allégements), mais aucun n'est sourcé, et l'un compare un constaté à une prévision. Ce défaut est relevé par Probe, qualifié de manquement significatif par Ethics et pèse sur la note de rigueur des sources.",
+        "layers": [
+          "logic",
+          "probe",
+          "ethics",
+          "review"
+        ],
+        "references": [
+          "pr_0",
+          "claim_1",
+          "claim_2",
+          "lr_0"
+        ]
+      },
+      {
+        "text": "La confiance des investisseurs est posée comme acquise par un projet plutôt que par une cible chiffrée, alors que les agences et les marchés regardent aussi la trajectoire. Ce point, qui ne fait l'objet d'aucune voix contradictoire, est à la fois l'hypothèse la plus fragile de l'argument et un angle mort du texte.",
+        "layers": [
+          "logic",
+          "rhetoric",
+          "review"
+        ],
+        "references": [
+          "ia_1",
+          "bs_3",
+          "obs_4",
+          "bs_0"
+        ]
+      },
+      {
+        "text": "Voix unique, absence de réponse aux critiques du gouvernement et média proche de ces thèses se renforcent : le cadrage critique de l'austérité n'est jamais testé par une contradiction. Le défaut apparaît dans le sourçage, dans l'éthique (droit de réponse) et dans le cui bono.",
+        "layers": [
+          "logic",
+          "rhetoric",
+          "ethics",
+          "review"
+        ],
+        "references": [
+          "obs_3",
+          "cb_1",
+          "bs_0"
+        ]
+      },
+      {
+        "text": "Les formules fortes (« Nous n'allons pas mourir de la dette », « Nous n'aurons pas le choix ») opposent dette et inaction de façon binaire, ce qui masque que la hausse des prélèvements repose sur l'hypothèse qu'elle ne freine pas l'activité, hypothèse non discutée.",
+        "layers": [
+          "rhetoric",
+          "probe",
+          "logic"
+        ],
+        "references": [
+          "bias_0",
+          "er_1",
+          "ia_3",
+          "bs_2"
+        ]
+      },
+      {
+        "text": "Dans l'échange sur le RSA, un glissement entre catégories administratives sert à conclure sur la capacité de travailler de l'ensemble des bénéficiaires. Probe y voit une conclusion plus large que les chiffres, et Logic montre que le même glissement peut refléter un meilleur repérage des freins.",
+        "layers": [
+          "logic",
+          "probe"
+        ],
+        "references": [
+          "lr_3",
+          "bias_2"
+        ]
+      }
+    ]
+  }
+}

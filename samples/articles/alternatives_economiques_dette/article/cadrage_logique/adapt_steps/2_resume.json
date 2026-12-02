@@ -1,0 +1,116 @@
+{
+  "step": "resume",
+  "options": [
+    {
+      "id": "a",
+      "slot": "a",
+      "reason": "Suit le plan : le déficit, l'austérité, l'investissement, l'enjeu, en quatre lignes qui préparent la dette comme outil sans la dire.",
+      "fields": {
+        "title": "Le **déficit** et la dette",
+        "lead": "Selon Eric Heyer, viser un **déficit à tout prix** risque d'aggraver les finances publiques",
+        "row1": "Le constat | Le déficit s'est creusé depuis 2017 surtout par la **baisse des recettes**, la dépense restant stable.",
+        "row2": "L'explication | Un effort au-delà des engagements européens risque de **freiner la croissance**, donc d'en exiger d'autres.",
+        "row3": "La solution | Garder les engagements européens, **relever des recettes** et présenter une stratégie d'investissement.",
+        "row4": "Ce qui est en jeu | Le **coût de l'inaction**, notamment écologique, que l'économiste juge supérieur à celui de la dette.",
+        "lens": "Fait ou opinion",
+        "question": "Les recettes se mesurent ; qu'est-ce qui se choisit ici ?",
+        "here": "Le constat sur les recettes se vérifie ; la solution relève d'un choix."
+      },
+      "edited": false,
+      "flags": []
+    },
+    {
+      "id": "b",
+      "slot": "a",
+      "reason": "Met en avant le mécanisme d'engrenage et le précédent de 2012-2013, le risque central de l'entretien.",
+      "fields": {
+        "title": "L'**austérité** en question",
+        "lead": "Selon Eric Heyer, un effort **au-delà de l'Europe** risque de freiner la croissance",
+        "row1": "Le constat | Les déficits dépassent 5 % ; la dépense reste stable, ce sont les **recettes qui ont baissé**.",
+        "row2": "L'explication | Un même effort pèse **davantage sur la croissance** quand l'activité ralentit.",
+        "row3": "La solution | Suivre la trajectoire européenne **sans effort supplémentaire**, et relever en partie les prélèvements.",
+        "row4": "Ce qui est en jeu | Des efforts qui **en appellent d'autres**, comme lors de la crise de 2012-2013.",
+        "lens": "Fait ou opinion",
+        "question": "Quel chiffre étaye l'effet de l'effort sur la croissance ?",
+        "here": "La croissance freinée est un risque, la trajectoire européenne un choix."
+      },
+      "edited": false,
+      "flags": [
+        "resume.title shares no key word with the axis (« Le niveau de dette jugé acceptable »)"
+      ]
+    },
+    {
+      "id": "c",
+      "slot": "a",
+      "reason": "Met en avant le cadrage de la dette comme instrument, au plus près de la thèse que la boussole questionnera.",
+      "fields": {
+        "title": "La **dette** comme outil",
+        "lead": "Selon Eric Heyer, la dette doit servir des **investissements d'avenir**, pas une cible",
+        "row1": "Le constat | Le déficit vient **surtout des recettes** : la dépense reste stable depuis 2017.",
+        "row2": "L'explication | Le débat se réduit à une cible de 5 % de déficit, au lieu d'un **projet pour l'avenir**.",
+        "row3": "La solution | Présenter une **stratégie d'investissements**, financée par la dette et des prélèvements en hausse.",
+        "row4": "Ce qui est en jeu | Le coût de l'inaction, notamment écologique, peut dépasser **le coût de la dette**.",
+        "lens": "Fait ou opinion",
+        "question": "Le coût de l'inaction se calcule-t-il, ou se juge-t-il ?",
+        "here": "Le coût de l'inaction est une comparaison, pas un chiffre donné ici."
+      },
+      "edited": false,
+      "flags": []
+    },
+    {
+      "id": "d",
+      "slot": "a",
+      "reason": "Angle du partage de la valeur : la part de l'entretien qui touche aux salaires plutôt qu'à la dette.",
+      "fields": {
+        "title": "Finances publiques et salaires",
+        "lead": "Selon Eric Heyer, les finances publiques sont devenues un **complément de salaire**",
+        "row1": "Le constat | Les allégements de cotisations sont passés de **0,2 à 2,7 points de PIB** depuis les années 1990.",
+        "row2": "L'explication | Les entreprises ont transféré à l'État une part du **coût du travail**.",
+        "row3": "La solution | Revoir ces allégements avec prudence et rééquilibrer le **rapport de force** entre salariés et employeurs.",
+        "row4": "Ce qui est en jeu | Savoir jusqu'où les finances publiques doivent **se substituer aux entreprises**.",
+        "lens": "Chiffres",
+        "question": "D'où vient le calcul des 2,7 points, et que compte-t-il ?",
+        "here": "Les points de PIB n'ont pas de source ; le rééquilibrage est un choix."
+      },
+      "edited": false,
+      "flags": []
+    }
+  ],
+  "rejected": [],
+  "recommended": [
+    "a"
+  ],
+  "picked": [
+    "a"
+  ],
+  "fragment": {
+    "resume": {
+      "title": "Le **déficit** et la dette",
+      "lead": "Selon Eric Heyer, viser un **déficit à tout prix** risque d'aggraver les finances publiques",
+      "rows": [
+        {
+          "label": "Le constat",
+          "text": "Le déficit s'est creusé depuis 2017 surtout par la **baisse des recettes**, la dépense restant stable."
+        },
+        {
+          "label": "L'explication",
+          "text": "Un effort au-delà des engagements européens risque de **freiner la croissance**, donc d'en exiger d'autres."
+        },
+        {
+          "label": "La solution",
+          "text": "Garder les engagements européens, **relever des recettes** et présenter une stratégie d'investissement."
+        },
+        {
+          "label": "Ce qui est en jeu",
+          "text": "Le **coût de l'inaction**, notamment écologique, que l'économiste juge supérieur à celui de la dette."
+        }
+      ],
+      "reflex": {
+        "lens": "Fait ou opinion",
+        "question": "Les recettes se mesurent ; qu'est-ce qui se choisit ici ?",
+        "here": "Le constat sur les recettes se vérifie ; la solution relève d'un choix."
+      }
+    }
+  },
+  "remarks": []
+}

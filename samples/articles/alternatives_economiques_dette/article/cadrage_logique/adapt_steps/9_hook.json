@@ -1,0 +1,78 @@
+{
+  "step": "hook",
+  "options": [
+    {
+      "id": "a",
+      "slot": "a",
+      "reason": "Met en avant la position la plus nette de l'économiste : accepter plus de dette, ce qui pose directement l'arbitrage final.",
+      "fields": {
+        "title": "Nous pourrions parfaitement avoir une **dette plus élevée** qu’aujourd’hui",
+        "signature": "Eric Heyer",
+        "article_title": "« La dette doit être un instrument au service de nos objectifs collectifs »",
+        "article_ref": "Alternatives économiques · 28 nov. 2026",
+        "tagline": "Déficit, dette, investir :\n**à vous de trancher**."
+      },
+      "edited": false,
+      "flags": []
+    },
+    {
+      "id": "b",
+      "slot": "a",
+      "reason": "Phrase la plus frappante : elle minimise le risque de la dette et ouvre sur le coût de l'inaction.",
+      "fields": {
+        "title": "**Nous n’allons pas mourir** de la dette",
+        "signature": "Eric Heyer",
+        "article_title": "« La dette doit être un instrument au service de nos objectifs collectifs »",
+        "article_ref": "Alternatives économiques · 28 nov. 2026",
+        "tagline": "Déficit, dette, investir :\n**à vous de trancher**."
+      },
+      "edited": false,
+      "flags": []
+    },
+    {
+      "id": "c",
+      "slot": "a",
+      "reason": "Pose le cadrage contesté du débat, la cible de déficit, d'où part tout le raisonnement de l'entretien.",
+      "fields": {
+        "title": "Aujourd’hui, on ne parle du budget qu’à travers **une question**",
+        "signature": "Eric Heyer",
+        "article_title": "« La dette doit être un instrument au service de nos objectifs collectifs »",
+        "article_ref": "Alternatives économiques · 28 nov. 2026",
+        "tagline": "Déficit, dette, investir :\n**à vous de trancher**."
+      },
+      "edited": false,
+      "flags": []
+    },
+    {
+      "id": "d",
+      "slot": "a",
+      "reason": "Reprend la thèse du média et le titre de l'article ; formulation la plus directe de ce que le carrousel va examiner.",
+      "fields": {
+        "title": "**La dette** doit être un instrument au service de nos objectifs collectifs",
+        "signature": "Eric Heyer",
+        "article_title": "« La dette doit être un instrument au service de nos objectifs collectifs »",
+        "article_ref": "Alternatives économiques · 28 nov. 2026",
+        "tagline": "Déficit, dette, investir :\n**à vous de trancher**."
+      },
+      "edited": false,
+      "flags": []
+    }
+  ],
+  "rejected": [],
+  "recommended": [
+    "d"
+  ],
+  "picked": [
+    "d"
+  ],
+  "fragment": {
+    "hook": {
+      "title": "**La dette** doit être un instrument au service de nos objectifs collectifs",
+      "signature": "Eric Heyer",
+      "article_title": "« La dette doit être un instrument au service de nos objectifs collectifs »",
+      "article_ref": "Alternatives économiques · 28 nov. 2026",
+      "tagline": "Déficit, dette, investir :\n**à vous de trancher**."
+    }
+  },
+  "remarks": []
+}
