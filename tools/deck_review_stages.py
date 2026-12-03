@@ -208,3 +208,11 @@ def run_stage(target: Path, n: int, source: Path | None = None, no_api: bool = F
         path.replace(review_dir / filename(stage, previous=True))
     path.write_text(render(stage, manifest.title, findings, plan), encoding="utf-8")
     return StageResult(path, len(findings))
+
+
+def next_hint(n: int, deck: str, source: str | None, no_api: bool) -> str:
+    """The exact command for the stage after `n`, or the sentence saying the last one is done."""
+    if n >= max(STAGES):
+        return "Les quatre étapes sont terminées."
+    return (f"python main.py review {deck} --stage {n + 1}" + (f" --source {source}" if source else "")
+            + (" --no-api" if no_api else ""))

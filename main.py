@@ -566,6 +566,21 @@ async def cmd_review(args: argparse.Namespace) -> None:
     from tools.deck_manifest import ManifestError, load, to_markdown as manifest_md
 
     target = Path(args.deck)
+    if args.stage:
+        from tools.deck_review_stages import StageError, next_hint, run_stage
+        if args.rules_only:
+            print("review: --rules-only belongs to the flat review, not to --stage", file=sys.stderr)
+            sys.exit(2)
+        try:
+            res = await asyncio.to_thread(run_stage, target, args.stage, Path(args.source) if args.source else None,
+                                          args.no_api)
+        except (StageError, ManifestError) as e:
+            print(f"review: {e}", file=sys.stderr)
+            sys.exit(2)
+        print(f"{res.count} constat(s) écrit(s) dans {res.path}. Gardez, supprimez ou réécrivez, puis relancez "
+              f"l'étape suivante :")
+        print(next_hint(args.stage, args.deck, args.source, args.no_api))
+        return
     try:
         if target.is_dir() and args.write_manifest:
             manifest = load(target, Path(args.source) if args.source else None)
@@ -753,6 +768,9 @@ def _build_parser() -> argparse.ArgumentParser:
     p.add_argument("--no-api", action="store_true", help="use the local claude CLI instead of the API")
     p.add_argument("--out", help="where review.md and review.json go (default: beside the deck)")
     p.add_argument("--write-manifest", action="store_true", help="write deck.md for a deck folder and stop")
+    p.add_argument("--stage", type=int, choices=[1, 2, 3, 4],
+                   help="staged review, from the whole deck to the wording: 1 plan, 2 flow, 3 content, 4 wording; "
+                        "writes review/N_*.md to edit (keep, delete or rewrite each suggestion), then run the next stage")
     p.set_defaults(func=cmd_review)
 
     return parser

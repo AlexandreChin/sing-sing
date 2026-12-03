@@ -53,6 +53,7 @@ python main.py fetch <article-url>         # scrape into samples/articles/<slug>
 # Review a finished carousel — any archetype, or slides mixed from several (report only, nothing is changed)
 python main.py review <deck folder | deck.md> [--source <article.txt>] [--rules-only] [--no-api] [--out <dir>]
 python main.py review <deck folder> --write-manifest      # writes deck.md: edit it, then review it
+python main.py review <deck folder | deck.md> --stage {1,2,3,4} [--source <article.txt>] [--no-api]   # staged review, global to detail: writes review/N_*.md to edit, then run the next stage
 
 # Utilities
 python main.py simplify <analysis.json>              # reduce an existing carousel
@@ -117,6 +118,7 @@ tools/
   deck_manifest.py                 the Markdown manifest of a deck to review (deck.md) and the default one for a folder
   deck_view.py                     a rendered HTML slide as its elements in reading order (Playwright, no archetype knowledge)
   deck_critic.py                   `review`: rules + one model pass per slide + one for the deck → review.md / review.json
+  deck_review_stages.py            `review --stage N`: the four staged passes → review/N_*.md (prompts: agent/prompts/deck_critic/stage*.md)
   scrape.py, search.py, validate.py, verify.py, graph_generator.py
   feeds.py                         curated free FR news feeds → candidates / fetch
 ```
@@ -166,6 +168,19 @@ ranked recommendations). Every finding quotes the text it is about, and a quote 
 repair. The report (`review.md` + `review.json`, in French) has an overview, a verdict per criterion in words (never a
 score), recommendations, and per slide what works / what can be improved / what is wrong. Report only. `--no-api` means
 the local `claude` CLI, as everywhere else. Roughly one call per slide plus one.
+
+**Staged review (`review --stage N`, `tools/deck_review_stages.py`):** the same reader (rendered HTML, any archetype), run from the
+whole deck down to the wording instead of in one flat pass. Four stages, launched in turn, each writing a file in `review/` beside
+the deck: `1_plan.md` (the deck's promise, through-line and ending, inferred as a plan the author edits, and whether every slide serves
+it), `2_flow.md` (hand-overs, repetition and contradictions across slides), `3_content.md` (per slide: relevance, logic inside the
+slide, accuracy against the source), `4_wording.md` (per slide: language, clarity, repetition, tone, naturalness, plus the voice, echo
+and layout checks). At most 7 findings per file (`MAX_FINDINGS`; problems first, the checks that need no model fill the rest). Stages
+1–2 judge structure (`Constat` / `Pourquoi` / `Piste`, no quote needed); stages 3–4 quote the passage. The author decides by editing the
+file: keep a finding to accept it, delete it to reject it, rewrite its `Piste` to modify it. There is no parser: stage N is given the
+files of stages 1…N-1 exactly as they stand (a missing file of N-1 is refused). Rerunning a stage overwrites its file (the previous one
+is kept as `N_*.previous.md`); changing an earlier stage means rerunning the later ones, which start fresh. The review never renders:
+after editing the deck run `render` before the next stage. Every run prints the exact next command. The flat `review` is unchanged.
+Spec `docs/superpowers/specs/2026-12-03-staged-review-design.md`.
 
 **Instructions (editorial angle):** `--instructions`/`--instructions-file` on `analyze` or `produce`
 reach every analysis step and are kept in `analysis.json` (`article_metadata.extra_instructions`),

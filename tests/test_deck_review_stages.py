@@ -15,6 +15,9 @@ from tools import deck_review_stages as stages
 from tools.deck_review_stages import (MAX_FINDINGS, STAGES, StageError, StageFinding, build_message, earlier_context,
                                       filename, quote_errors, render, run_stage, select)
 from tools.deck_view import Element, SlideView, view_deck
+import asyncio
+
+import main
 
 DECK = json.loads(Path("tests/fixtures/cadrage_v2_deck.json").read_text(encoding="utf-8"))
 ARTICLE = Path("samples/articles/imf_requilibrer_ia/article.txt").read_text(encoding="utf-8")
@@ -269,3 +272,43 @@ def test_stage_three_adds_the_hard_rule_findings_and_stage_four_the_advisory_one
     t4 = run_stage(deck, 4).path.read_text(encoding="utf-8")
     assert "MARQUE-DUR" in t3 and "MARQUE-VOIX" not in t3 and "MARQUE-REPET" not in t3
     assert "MARQUE-VOIX" in t4 and "MARQUE-REPET" in t4 and "MARQUE-DUR" not in t4
+
+
+# ── the command line ────────────────────────────────────────────────────────
+
+def test_next_hint_gives_the_exact_next_command_or_says_it_is_done():
+    assert stages.next_hint(1, "d", None, False) == "python main.py review d --stage 2"
+    assert stages.next_hint(2, "d", "a.txt", True) == "python main.py review d --stage 3 --source a.txt --no-api"
+    assert stages.next_hint(4, "d", None, False) == "Les quatre étapes sont terminées."
+
+
+def test_the_review_parser_takes_a_stage_and_refuses_rules_only_with_it(deck, monkeypatch):
+    parser = main._build_parser()
+    assert parser.parse_args(["review", "d", "--stage", "2"]).stage == 2
+    with pytest.raises(SystemExit):
+        parser.parse_args(["review", "d", "--stage", "5"])
+    monkeypatch.setattr(stages, "_call_with_retry", lambda *a, **k: pytest.fail("no model call expected"))
+    with pytest.raises(SystemExit) as e:
+        asyncio.run(main.cmd_review(parser.parse_args(["review", str(deck), "--stage", "1", "--rules-only"])))
+    assert e.value.code == 2
+
+
+def test_stage_two_without_stage_one_exits_2_and_names_the_missing_file(deck, capsys):
+    args = main._build_parser().parse_args(["review", str(deck), "--stage", "2"])
+    with pytest.raises(SystemExit) as e:
+        asyncio.run(main.cmd_review(args))
+    assert e.value.code == 2 and "1_plan.md" in capsys.readouterr().err
+
+
+def test_a_stage_prints_its_count_and_the_next_command(deck, slide_text, monkeypatch, capsys):
+    _fake(monkeypatch, slide_text)
+    asyncio.run(main.cmd_review(main._build_parser().parse_args(["review", str(deck), "--stage", "1"])))
+    out = capsys.readouterr().out
+    assert "1 constat(s) écrit(s)" in out and f"python main.py review {deck} --stage 2" in out
+
+
+def test_a_review_without_stage_is_still_the_flat_report(deck, monkeypatch):
+    from tests.test_deck_critic import Fake
+    monkeypatch.setattr(critic, "_call_with_retry", Fake())
+    asyncio.run(main.cmd_review(main._build_parser().parse_args(["review", str(deck)])))
+    assert (deck / "review.md").exists() and not (deck / "review").exists()
