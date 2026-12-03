@@ -105,6 +105,16 @@ def test_a_repeated_text_a_placeholder_and_a_false_quote_are_found(views):
     assert "déjà sur la slide" in why and "gabarit" in why and "mot pour mot" in why
 
 
+def test_rule_findings_is_the_hard_checks_then_the_advisory_ones(views):
+    import copy
+    v = copy.deepcopy(views)
+    v[4].elements[0].text = "Les gains ne se partagent pas seuls : quand les machines font le travail"
+    v[1].elements[1].text = "Les gains ne se partagent pas seuls : quand les machines font le travail"
+    v[5].elements[1].text = "Une phrase {{ lead }} oubliée"
+    v[3].elements[1].text = "« Une citation longue que personne n'a jamais écrite dans cet article »"
+    assert critic.rule_findings(v, ARTICLE) == critic.hard_rule_findings(v, ARTICLE) + critic.advisory_findings(v)
+    assert all(f.criterion != "voice" for f in critic.hard_rule_findings(v, ARTICLE))
+
 # ── the model passes, the call faked ────────────────────────────────────────
 
 class Fake:

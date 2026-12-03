@@ -95,7 +95,7 @@ def clean(views: list[SlideView]) -> list[SlideView]:
     return views
 
 
-def rule_findings(views: list[SlideView], source: str | None) -> list[Finding]:
+def hard_rule_findings(views: list[SlideView], source: str | None) -> list[Finding]:
     out: list[Finding] = []
     seen: dict[str, int] = {}
     for v in views:
@@ -118,7 +118,15 @@ def rule_findings(views: list[SlideView], source: str | None) -> list[Finding]:
                     if _norm(re.sub(r"[…]|\.\.\.", " ", q)) not in _norm(source) and not _pieces_in(q, source):
                         out.append(Finding(slide=v.n, criterion="accuracy", severity="problem", quote=q,
                                            why="Un passage entre « » ne figure pas mot pour mot dans le texte source."))
-    return out + voice_findings(views) + echo_findings(views) + layout_findings(views)
+    return out
+
+
+def advisory_findings(views: list[SlideView]) -> list[Finding]:
+    return voice_findings(views) + echo_findings(views) + layout_findings(views)
+
+
+def rule_findings(views: list[SlideView], source: str | None) -> list[Finding]:
+    return hard_rule_findings(views, source) + advisory_findings(views)
 
 
 # ── wording that reads as machine-written (advisory, no model) ─────────────
