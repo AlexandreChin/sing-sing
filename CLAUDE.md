@@ -171,16 +171,26 @@ the local `claude` CLI, as everywhere else. Roughly one call per slide plus one.
 
 **Staged review (`review --stage N`, `tools/deck_review_stages.py`):** the same reader (rendered HTML, any archetype), run from the
 whole deck down to the wording instead of in one flat pass. Four stages, launched in turn, each writing a file in `review/` beside
-the deck: `1_plan.md` (the deck's promise, through-line and ending, inferred as a plan the author edits, and whether every slide serves
-it), `2_flow.md` (hand-overs, repetition and contradictions across slides), `3_content.md` (per slide: relevance, logic inside the
-slide, accuracy against the source), `4_wording.md` (per slide: language, clarity, repetition, tone, naturalness, plus the voice, echo
-and layout checks). At most 7 findings per file (`MAX_FINDINGS`; problems first, the checks that need no model fill the rest). Stages
-1–2 judge structure (`Constat` / `Pourquoi` / `Piste`, no quote needed); stages 3–4 quote the passage. The author decides by editing the
-file: keep a finding to accept it, delete it to reject it, rewrite its `Piste` to modify it. There is no parser: stage N is given the
-files of stages 1…N-1 exactly as they stand (a missing file of N-1 is refused). Rerunning a stage overwrites its file (the previous one
-is kept as `N_*.previous.md`); changing an earlier stage means rerunning the later ones, which start fresh. The review never renders:
-after editing the deck run `render` before the next stage. Every run prints the exact next command. The flat `review` is unchanged.
-Spec `docs/superpowers/specs/2026-12-03-staged-review-design.md`.
+the deck: `1_goal.md` (the deck's goal in three elements — promesse, fil (the question it follows), arrivée —, inferred and shown with a
+`Suggestion` line under each element to revise: one rewritten line, never alternatives; cap 3; promesse and arrivée start from a line of the deck quoted word for word with its place (checked by `goal_errors`), so their suggestion is a replacement to paste; the file says it sets the target and does not edit the deck: stage 2 checks the slides against it), `2_flow.md` (« Enchaînement », the
+slide-sorter check: the model sees only each slide's **title and subtitle** and the confirmed goal, never the body text or the
+source; it writes the story the titles tell, one `### N. Title` per slide with its role, and a `Suggestion` where the structure
+breaks — retitle, remove, merge (attached to the first slide), move, add (`after:N`) —; it is the only stage that touches the list of
+slides), `3_content.md` (per slide, up to 3 findings each (`Stage.slide_cap`): relevance, logic inside the slide, accuracy against the
+source, comprehension, links to the previous and next slides (both given as read-only context; the fix edits this slide's text), one
+idea per slide (cut the second idea, never split: the list of slides is stage 2's), figures (a table of every figure of the deck and
+its slides is built without a model and given to each call) and pruning (a shorter version keeping the key points); up to 3 problems and at most 1 improvement per slide, no quota (zero is the normal case); the file opens with a per-slide tally, lists the problems (`## À corriger`) then the optional improvements (`## Améliorations facultatives`, to delete as a whole if unwanted: what stays counts as accepted); one short extra call (`stage3_merge.md`) groups findings that ask for the same correction and the code keeps one, naming the other slides in its `Pourquoi`), `4_wording.md`
+(per slide, polish only: language, repeated words, tone, naturalness, plus the voice, echo and layout checks; a rewrite never adds or
+removes information, and a finding whose quote overlaps one in `3_content.md` is dropped by the code, the run says how many). At most
+7 findings per file for stage 4. Stages 1–2 judge structure (`Actuel` / `Suggestion` / `Pourquoi`, no quote needed); stages 3–4 quote the passage
+(`Pourquoi` / `Suggestion`). One suggestion per finding in every stage (never « ou », never « par exemple »); every slide is named
+« slide N (Titre) » and every element by its place and a quote. The author decides by editing the file: keep a finding to accept it,
+delete it to reject it, rewrite its `Suggestion` to modify it. There is no parser: stage N is given the files of stages 1…N-1 exactly
+as they stand (a missing file of N-1 is refused). Rerunning a stage overwrites its file (the previous one is kept as
+`N_*.previous.md`); changing an earlier stage means rerunning the later ones, which start fresh. The review never renders: after
+editing the deck run `render` before the next stage. Every run prints the exact next command, and a ⚠ when the deck is unchanged
+since the previous stage while that stage's file still holds findings (`review/deck_state.json` keeps a hash of the deck per stage; a
+warning, never a refusal). The flat `review` is unchanged. Spec `docs/superpowers/specs/2026-12-03-staged-review-design.md`.
 
 **Instructions (editorial angle):** `--instructions`/`--instructions-file` on `analyze` or `produce`
 reach every analysis step and are kept in `analysis.json` (`article_metadata.extra_instructions`),

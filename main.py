@@ -579,6 +579,12 @@ async def cmd_review(args: argparse.Namespace) -> None:
             sys.exit(2)
         print(f"{res.count} constat(s) écrit(s) dans {res.path}. Gardez, supprimez ou réécrivez, puis relancez "
               f"l'étape suivante :")
+        if res.warning:
+            print(res.warning, file=sys.stderr)
+        if res.merged:
+            print(f"{res.merged} constat(s) fusionné(s) : la même correction était demandée à plusieurs endroits.", file=sys.stderr)
+        if res.dropped:
+            print(f"{res.dropped} constat(s) de formulation écarté(s) : l'étape 3 vise déjà ce passage.", file=sys.stderr)
         print(next_hint(args.stage, args.deck, args.source, args.no_api))
         return
     try:
