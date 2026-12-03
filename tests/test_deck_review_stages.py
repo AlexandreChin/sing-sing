@@ -1,12 +1,23 @@
 """The staged review: the stage table, the finding model, the cap, the stage file, the context built from earlier
 files, and the run of a stage with the model call faked."""
+import json
 from pathlib import Path
 
 import pytest
 
+from extractors.cadrage import extract
+from models.cadrage_presentation import CadragePresentation
+from renderer.instagram_carousel import cadrage as renderer
+from tests._carousel_steps_fixtures import full
+from tools import deck_critic as critic
+from tools import deck_manifest as mf
+from tools import deck_review_stages as stages
 from tools.deck_review_stages import (MAX_FINDINGS, STAGES, StageError, StageFinding, build_message, earlier_context,
-                                      filename, quote_errors, render, select)
-from tools.deck_view import Element, SlideView
+                                      filename, quote_errors, render, run_stage, select)
+from tools.deck_view import Element, SlideView, view_deck
+
+DECK = json.loads(Path("tests/fixtures/cadrage_v2_deck.json").read_text(encoding="utf-8"))
+ARTICLE = Path("samples/articles/imf_requilibrer_ia/article.txt").read_text(encoding="utf-8")
 
 PROMPTS = Path("agent/prompts/deck_critic")
 
@@ -115,3 +126,146 @@ def test_quote_errors():
     assert any("needs a quote" in e for e in quote_errors(STAGES[3], [_f(slides=[1])], texts))
     assert quote_errors(STAGES[2], [_f(slides=[1])], texts) == []
     assert quote_errors(STAGES[2], [_f(slides=[3, 4], quote="lien rompu")], texts) == []
+
+
+# ── running a stage, the model call faked ───────────────────────────────────
+
+@pytest.fixture(scope="module")
+def deck_dir(tmp_path_factory):
+    root = tmp_path_factory.mktemp("deck") / "article" / "cadrage_logique"
+    renderer.generate_html(extract(full(), CadragePresentation.model_validate(DECK)), root / "html")
+    (root.parent.parent / "article.txt").write_text(ARTICLE, encoding="utf-8")
+    return root
+
+
+@pytest.fixture
+def deck(deck_dir):
+    """The deck folder with a clean review/ folder for each test."""
+    import shutil
+    shutil.rmtree(deck_dir / "review", ignore_errors=True)
+    return deck_dir
+
+
+@pytest.fixture(scope="module")
+def slide_text(deck_dir):
+    return {v.n: v.elements[0].text for v in critic.clean(view_deck(mf.load(deck_dir)))}
+
+
+class FakeStageCall:
+    def __init__(self, slide_text, structure_findings=None, bad_quote=False, silent_slides=False):
+        self.labels, self.messages, self.errors = [], {}, []
+        self.slide_text, self.structure, self.bad, self.silent = slide_text, structure_findings, bad_quote, silent_slides
+
+    def __call__(self, message, schema, validator, no_api=False, label="", system=None):
+        self.labels.append(label)
+        self.messages[label] = message
+        if label == "stage1":
+            data = {"plan": "Promesse : p", "findings": [{"slides": [2], "criterion": "flow", "severity": "problem",
+                                                          "constat": "c", "why": "w", "piste": "r"}]}
+        elif label == "stage2":
+            data = {"plan": "", "findings": self.structure if self.structure is not None else
+                    [{"slides": [3, 4], "criterion": "flow", "severity": "problem", "constat": "c", "why": "w", "piste": "r"}]}
+        else:
+            n = int(label.split()[-1])
+            quote = "Texte introuvable" if self.bad else self.slide_text[n]
+            data = {"findings": [] if self.silent else [{"slides": [n], "criterion": "relevance", "severity": "improvement",
+                                                         "quote": quote, "why": "w", "piste": "r"}]}
+        self.errors += validator(data)
+        return data
+
+
+def _fake(monkeypatch, slide_text, **kw):
+    fake = FakeStageCall(slide_text, **kw)
+    monkeypatch.setattr(stages, "_call_with_retry", fake)
+    return fake
+
+
+def test_stage_one_writes_the_plan_and_its_findings_in_the_review_folder(deck, slide_text, monkeypatch):
+    fake = _fake(monkeypatch, slide_text)
+    assert not (deck / "review").exists()
+    res = run_stage(deck, 1)
+    text = (deck / "review" / "1_plan.md").read_text(encoding="utf-8")
+    assert res.path == deck / "review" / "1_plan.md" and "## Plan" in text and "Promesse : p" in text
+    assert res.count == text.count("\n## 1.") == 1 and fake.labels == ["stage1"]
+
+
+def test_stage_two_is_refused_without_stage_one_and_calls_no_model(deck, slide_text, monkeypatch):
+    fake = _fake(monkeypatch, slide_text)
+    with pytest.raises(StageError, match="1_plan.md"):
+        run_stage(deck, 2)
+    assert fake.labels == []
+
+
+def test_stage_two_receives_the_edited_stage_one_file(deck, slide_text, monkeypatch):
+    fake = _fake(monkeypatch, slide_text)
+    run_stage(deck, 1)
+    f = deck / "review" / "1_plan.md"
+    f.write_text(f.read_text(encoding="utf-8") + "\nPiste : ma version\n", encoding="utf-8")
+    run_stage(deck, 2)
+    assert "ma version" in fake.messages["stage2"]
+
+
+def test_an_empty_stage_one_file_does_not_stop_stage_two(deck, slide_text, monkeypatch):
+    _fake(monkeypatch, slide_text)
+    run_stage(deck, 1)
+    (deck / "review" / "1_plan.md").write_text("", encoding="utf-8")
+    assert run_stage(deck, 2).path.exists()
+
+
+def test_stages_three_and_four_call_the_model_once_per_slide(deck, slide_text, monkeypatch):
+    fake = _fake(monkeypatch, slide_text)
+    run_stage(deck, 1)
+    run_stage(deck, 2)
+    run_stage(deck, 3)
+    assert sorted(l for l in fake.labels if l.startswith("stage3")) == sorted(f"stage3 slide {i}" for i in range(1, 10))
+    assert slide_text[2] not in fake.messages["stage3 slide 1"].split("SLIDE 1", 1)[1]
+    assert not fake.errors
+
+
+def test_more_than_seven_findings_are_cut_to_seven(deck, slide_text, monkeypatch):
+    many = [{"slides": [3], "criterion": "flow", "severity": "improvement", "constat": f"c{i}", "why": "w", "piste": "r"}
+            for i in range(12)]
+    _fake(monkeypatch, slide_text, structure_findings=many)
+    run_stage(deck, 1)
+    assert run_stage(deck, 2).count == 7
+
+
+def test_zero_findings_writes_a_file_that_says_so(deck, slide_text, monkeypatch):
+    _fake(monkeypatch, slide_text, structure_findings=[])
+    run_stage(deck, 1)
+    res = run_stage(deck, 2)
+    assert res.count == 0 and "Aucun constat" in res.path.read_text(encoding="utf-8")
+
+
+def test_a_quote_not_on_the_slide_is_sent_back(deck, slide_text, monkeypatch):
+    fake = _fake(monkeypatch, slide_text, bad_quote=True)
+    run_stage(deck, 1)
+    run_stage(deck, 2)
+    run_stage(deck, 3)
+    assert any("not on the slide" in e for e in fake.errors)
+
+
+def test_a_rerun_keeps_one_previous_holding_the_edited_text(deck, slide_text, monkeypatch):
+    _fake(monkeypatch, slide_text)
+    f, prev = deck / "review" / "1_plan.md", deck / "review" / "1_plan.previous.md"
+    run_stage(deck, 1)
+    f.write_text(f.read_text(encoding="utf-8") + "ÉDITÉ-1", encoding="utf-8")
+    run_stage(deck, 1)
+    assert "ÉDITÉ-1" in prev.read_text(encoding="utf-8")
+    f.write_text(f.read_text(encoding="utf-8") + "ÉDITÉ-2", encoding="utf-8")
+    run_stage(deck, 1)
+    assert "ÉDITÉ-2" in prev.read_text(encoding="utf-8") and "ÉDITÉ-1" not in prev.read_text(encoding="utf-8")
+    assert "ÉDITÉ" not in f.read_text(encoding="utf-8")
+
+
+def test_stage_three_adds_the_hard_rule_findings_and_stage_four_the_advisory_ones(deck, slide_text, monkeypatch):
+    _fake(monkeypatch, slide_text, silent_slides=True)
+    marked = lambda c, m: [critic.Finding(slide=2, criterion=c, severity="problem", why=m, quote="", suggestion="")]   # noqa: E731
+    monkeypatch.setattr(stages, "hard_rule_findings", lambda v, s: marked("accuracy", "MARQUE-DUR") + marked("non_repetition", "MARQUE-REPET"))
+    monkeypatch.setattr(stages, "advisory_findings", lambda v: marked("voice", "MARQUE-VOIX"))
+    run_stage(deck, 1)
+    run_stage(deck, 2)
+    t3 = run_stage(deck, 3).path.read_text(encoding="utf-8")
+    t4 = run_stage(deck, 4).path.read_text(encoding="utf-8")
+    assert "MARQUE-DUR" in t3 and "MARQUE-VOIX" not in t3 and "MARQUE-REPET" not in t3
+    assert "MARQUE-VOIX" in t4 and "MARQUE-REPET" in t4 and "MARQUE-DUR" not in t4
