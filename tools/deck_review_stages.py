@@ -3,13 +3,16 @@ editable Markdown file in `review/` (keep a suggestion to accept it, delete it t
 modify it). A stage is given the files of the earlier stages exactly as the author left them: there is no parser and no
 decision log. Report only: nothing in the deck is changed."""
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Literal
 
 from pydantic import BaseModel
 
-from tools.deck_critic import _LABEL, Finding
+from tools.deck_critic import _LABEL, Finding, _norm, _outline, _slide_block
+from tools.deck_view import SlideView
 
 MAX_FINDINGS = 7
+_PROMPTS = Path(__file__).parent.parent / "agent" / "prompts" / "deck_critic"
 
 
 class StageError(ValueError):
@@ -92,3 +95,49 @@ def render(stage: Stage, deck_title: str, findings: list[StageFinding], plan: st
             out.append(f"« {f.quote} »")
         out += [f"Pourquoi : {f.why}", f"Piste : {f.piste}", ""]
     return "\n".join(out).rstrip() + "\n"
+
+
+# ── what a stage is given ───────────────────────────────────────────────────
+
+_CONTEXT_HEAD = ("CE QUE L'AUTEUR A DÉCIDÉ JUSQU'ICI (les fichiers des étapes précédentes, tels qu'il les a laissés ; "
+                 "un constat absent a été écarté ; un texte qu'il a ajouté ou réécrit est une décision) :")
+
+
+def earlier_context(review_dir: Path, n: int) -> str:
+    """The files of the stages before `n`, as they are on disk. Stage 1 has none; a missing file of stage n-1 is refused."""
+    if n == 1:
+        return ""
+    prev = review_dir / filename(STAGES[n - 1])
+    if not prev.exists():
+        raise StageError(f"{prev} does not exist: run `python main.py review <deck> --stage {n - 1}` first")
+    parts = [_CONTEXT_HEAD]
+    for k in range(1, n):
+        f = review_dir / filename(STAGES[k])
+        if f.exists():
+            parts.append(f"FICHIER {f.name}\n{f.read_text(encoding='utf-8')}")
+    return "\n\n".join(parts)
+
+
+def build_message(stage: Stage, views: list[SlideView], source: str | None, context: str,
+                  view: SlideView | None = None) -> str:
+    prompt = (_PROMPTS / stage.prompt).read_text(encoding="utf-8").replace("{{max_findings}}", str(MAX_FINDINGS))
+    deck = _slide_block(view) if view else "LE CARROUSEL :\n\n" + "\n\n".join(_slide_block(v) for v in views)
+    parts = [prompt, f"PLAN DU CARROUSEL :\n{_outline(views)}",
+             f"MÉDIA SOURCE :\n{source.strip()}" if source else "MÉDIA SOURCE : (non fourni — ne juge pas la fidélité)"]
+    if context:
+        parts.append(context)
+    parts.append(deck)
+    return "\n\n---\n\n".join(parts)
+
+
+def quote_errors(stage: Stage, findings: list[StageFinding], texts: dict[int, str]) -> list[str]:
+    """A quote must be on one of the finding's slides (on any slide when it names none); a passage stage needs one."""
+    errors = []
+    for i, f in enumerate(findings):
+        if f.quote:
+            hay = " ".join(texts.get(n, "") for n in f.slides) if f.slides else " ".join(texts.values())
+            if _norm(f.quote) not in _norm(hay):
+                errors.append(f"findings[{i}].quote is not on the slide text: « {f.quote[:80]} » — copy it exactly")
+        elif stage.shape == "passage":
+            errors.append(f"findings[{i}] needs a quote of the exact text it is about")
+    return errors
