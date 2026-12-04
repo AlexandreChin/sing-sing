@@ -188,7 +188,7 @@ removes information, and a finding whose quote overlaps one in `3_content.md` is
 delete it to reject it, rewrite its `Suggestion` to modify it. There is no parser: stage N is given the files of stages 1…N-1 exactly
 as they stand (a missing file of N-1 is refused). Rerunning a stage overwrites its file (the previous one is kept as
 `N_*.previous.md`); changing an earlier stage means rerunning the later ones, which start fresh. The review never renders: after
-editing the deck run `render` before the next stage. Every run prints the exact next command, and a ⚠ when the deck is unchanged
+editing the deck run `render` before the next stage. Each run also reports, from the previous stage's file, what the author kept, edited or deleted and which quoted findings are already applied to the deck or still pending (`tools/deck_review_decisions.py`: the generated copy of each file is kept in `review/.generated/`, decisions are appended once per generated version to `review/decisions.jsonl`, and `review <deck> --decisions` prints the tally per stage and criterion; the author's files are never modified). Every run prints the exact next command, and a ⚠ when the deck is unchanged
 since the previous stage while that stage's file still holds findings (`review/deck_state.json` keeps a hash of the deck per stage; a
 warning, never a refusal). The flat `review` is unchanged. Spec `docs/superpowers/specs/2026-12-03-staged-review-design.md`.
 

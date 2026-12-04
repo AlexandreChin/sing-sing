@@ -1,0 +1,49 @@
+import json
+
+from tools import deck_review_decisions as d
+
+GEN = """# Contenu
+## 3.1 — slide 2 (Cadre) · à corriger (Clarté)
+« la dette explose »
+Pourquoi : flou.
+Suggestion : préciser.
+
+## 3.2 — slide 3 (Fil) · à améliorer
+« un autre passage »
+Suggestion : couper.
+"""
+
+
+def _setup(tmp_path, edited):
+    (tmp_path / ".generated").mkdir()
+    (tmp_path / ".generated" / "3_content.md").write_text(GEN, encoding="utf-8")
+    (tmp_path / "3_content.md").write_text(edited, encoding="utf-8")
+
+
+def test_parse_blocks_stage3():
+    b = d.parse_blocks(3, GEN)
+    assert set(b) == {"3.1", "3.2"}
+    assert b["3.1"].quote == "la dette explose" and b["3.1"].criterion == "Clarté"
+    assert b["3.2"].severity == "improvement"
+
+
+def test_decide_kept_edited_deleted():
+    edited = GEN.replace("préciser", "préciser autrement").split("## 3.2")[0]
+    assert d.decide(3, GEN, edited) == {"3.1": "edited", "3.2": "deleted"}
+    assert d.decide(3, GEN, GEN) == {"3.1": "kept", "3.2": "kept"}
+
+
+def test_log_is_idempotent_and_summarised(tmp_path):
+    _setup(tmp_path, GEN.split("## 3.2")[0])
+    assert d.log_decisions(tmp_path, 3) == {"kept": 1, "edited": 0, "deleted": 1}
+    d.log_decisions(tmp_path, 3)
+    lines = (tmp_path / d.LOG).read_text(encoding="utf-8").splitlines()
+    assert len(lines) == 2 and json.loads(lines[0])["decision"] == "kept"
+    assert "Clarté" in d.summary(tmp_path)
+
+
+def test_applied_report(tmp_path):
+    _setup(tmp_path, GEN)
+    line = d.applied_report(tmp_path, 3, "ici « un autre passage » reste")
+    assert "1 constat(s) déjà appliqué" in line and "3.2" in line
+    assert d.applied_report(tmp_path, 4, "x") == ""

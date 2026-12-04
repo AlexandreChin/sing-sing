@@ -566,6 +566,11 @@ async def cmd_review(args: argparse.Namespace) -> None:
     from tools.deck_manifest import ManifestError, load, to_markdown as manifest_md
 
     target = Path(args.deck)
+    if args.decisions:
+        from tools.deck_review_decisions import summary
+        from tools.deck_review_stages import review_dir_for
+        print(summary(review_dir_for(target)))
+        return
     if args.stage:
         from tools.deck_review_stages import StageError, next_hint, run_stage
         if args.rules_only:
@@ -579,6 +584,8 @@ async def cmd_review(args: argparse.Namespace) -> None:
             sys.exit(2)
         print(f"{res.count} constat(s) écrit(s) dans {res.path}. Gardez, supprimez ou réécrivez, puis relancez "
               f"l'étape suivante :")
+        for note in res.notes:
+            print(note, file=sys.stderr)
         if res.warning:
             print(res.warning, file=sys.stderr)
         if res.merged:
@@ -774,6 +781,8 @@ def _build_parser() -> argparse.ArgumentParser:
     p.add_argument("--no-api", action="store_true", help="use the local claude CLI instead of the API")
     p.add_argument("--out", help="where review.md and review.json go (default: beside the deck)")
     p.add_argument("--write-manifest", action="store_true", help="write deck.md for a deck folder and stop")
+    p.add_argument("--decisions", action="store_true",
+                   help="staged review: tally what was kept, edited and deleted in each stage file, per criterion")
     p.add_argument("--stage", type=int, choices=[1, 2, 3, 4],
                    help="staged review, from the whole deck to the wording: 1 plan, 2 flow, 3 content, 4 wording; "
                         "writes review/N_*.md to edit (keep, delete or rewrite each suggestion), then run the next stage")

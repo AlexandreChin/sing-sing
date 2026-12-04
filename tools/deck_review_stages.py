@@ -346,6 +346,7 @@ class StageResult:
     warning: str = ""
     dropped: int = 0      # stage 4 findings left out because stage 3 already covers their passage
     merged: int = 0       # stage 3 findings folded into another one that asks for the same correction
+    notes: tuple = ()     # what the author did with the earlier file(s): decisions, findings already applied
 
 
 def review_dir_for(target: Path) -> Path:
@@ -512,6 +513,8 @@ def run_stage(target: Path, n: int, source: Path | None = None, no_api: bool = F
     views = clean(view_deck(manifest))
     current = deck_hash(views)
     warning = stale_warning(n, review_dir, current)
+    from tools.deck_review_decisions import notes_for_run, save_generated
+    notes = notes_for_run(review_dir, n, " ".join(e.text for v in views for e in v.elements))
     text = manifest.source.read_text(encoding="utf-8") if manifest.source and manifest.source.exists() else None
     plan, story, slides = None, "", None
     if stage.per_slide:
@@ -539,7 +542,8 @@ def run_stage(target: Path, n: int, source: Path | None = None, no_api: bool = F
         path.replace(review_dir / filename(stage, previous=True))
     path.write_text(render(stage, manifest.title, findings, plan, story, slides, titles), encoding="utf-8")
     (review_dir / _STATE).write_text(json.dumps({**_state(review_dir), str(n): current}), encoding="utf-8")
-    return StageResult(path, len(findings), warning, dropped + dropped_fixed, merged)
+    save_generated(review_dir, n)
+    return StageResult(path, len(findings), warning, dropped + dropped_fixed, merged, tuple(notes))
 
 
 def next_hint(n: int, deck: str, source: str | None, no_api: bool) -> str:
