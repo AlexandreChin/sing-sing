@@ -6,22 +6,22 @@
       "slot": "a",
       "reason": "Pose l'arbitrage tel que le plan le formule : une règle posée d'avance contre un jugement sur le gain, en reprenant la limite sur le gain et la charge d'intérêts des slides précédentes.",
       "fields": {
-        "title": "Dette pour investir ou dette **plafonnée** ?",
+        "title": "Plafonner la dette ou la réserver à l'investissement",
         "lead": "Fixer la limite avant l'emprunt, ou **juger** chaque usage après.",
         "pole1": "Dette plafonnée",
         "pole2": "Dette pour investir",
         "question1": "La **règle** tranche",
-        "pro1": "Un **plafond connu** rassure les prêteurs sur la trajectoire.",
-        "con1": "Un plafond peut **couper** un projet utile dont le gain tarde.",
+        "pro1": "Une limite **fixée d'avance** garde la dette sous contrôle.",
+        "con1": "La **transition écologique**, par exemple, peut être reportée.",
         "question2": "Le **gain** tranche",
-        "pro2": "Chaque projet est **jugé sur son gain**, pas sur un seuil unique.",
-        "con2": "Si le gain tarde, les **intérêts** restent à la charge de demain.",
+        "pro2": "Les projets utiles se financent **sans attendre**.",
+        "con2": "Si le gain tarde, la dette et ses **intérêts** s'alourdissent.",
         "premise_title": "Au nom de **quoi** investir ?",
         "premise_text": "Tout dépend de ce que **rapporte** un investissement à la société, et de la façon dont on le mesure : en recettes, ou en bénéfices que le marché ne paie pas.",
         "premise_reading": "",
         "premise_label": "La question de fond"
       },
-      "edited": false,
+      "edited": true,
       "flags": []
     },
     {
@@ -80,20 +80,20 @@
   ],
   "fragment": {
     "boussole": {
-      "title": "Dette pour investir ou dette **plafonnée** ?",
+      "title": "Plafonner la dette ou la réserver à l'investissement",
       "lead": "Fixer la limite avant l'emprunt, ou **juger** chaque usage après.",
       "pole1": "Dette plafonnée",
       "pole2": "Dette pour investir",
       "options": [
         {
           "question": "La **règle** tranche",
-          "pro": "Un **plafond connu** rassure les prêteurs sur la trajectoire.",
-          "con": "Un plafond peut **couper** un projet utile dont le gain tarde."
+          "pro": "Une limite **fixée d'avance** garde la dette sous contrôle.",
+          "con": "La **transition écologique**, par exemple, peut être reportée."
         },
         {
           "question": "Le **gain** tranche",
-          "pro": "Chaque projet est **jugé sur son gain**, pas sur un seuil unique.",
-          "con": "Si le gain tarde, les **intérêts** restent à la charge de demain."
+          "pro": "Les projets utiles se financent **sans attendre**.",
+          "con": "Si le gain tarde, la dette et ses **intérêts** s'alourdissent."
         }
       ],
       "premise": {

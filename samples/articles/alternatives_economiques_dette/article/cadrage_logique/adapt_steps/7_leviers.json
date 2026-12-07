@@ -6,19 +6,19 @@
       "slot": "a",
       "reason": "Du choix à la correction : évaluer avant, réviser pendant, rendre visible la charge après, ce qui répond aux deux limites.",
       "fields": {
-        "title": "Trois leviers **en aval**",
-        "lead": "Ce qui se vérifie et se corrige après le choix de la dette",
-        "lever1": "**Évaluer** avant d'investir | Un organisme indépendant chiffre le **gain attendu** avant chaque projet.",
+        "title": "3 pistes face aux **objections**",
+        "lead": "Valables que la dette soit plafonnée ou réservée à l'investissement",
+        "lever1": "**Évaluer** avant d'investir | Un organisme indépendant doit chiffrer le **gain attendu** avant chaque projet.",
         "lever2": "**Réviser** en cours de route | Un **bilan public** à échéance fixe permet d'ajuster ou d'arrêter un projet.",
-        "lever3": "Isoler la **charge d'intérêts** | Une **ligne budgétaire dédiée** rend visibles les intérêts à venir.",
-        "lever1_note": "source | France Stratégie évalue déjà des projets publics",
+        "lever3": "Mobiliser l'**épargne** | Une part du **Livret A** pourrait financer ces projets, **sans passer** par les marchés.",
+        "lever1_note": "source | France Stratégie évalue déjà des projets",
         "lever2_note": "",
         "lever3_note": "",
         "lens": "Équilibre",
         "question": "Qui déciderait d'arrêter un projet dont le gain tarde ?",
-        "here": "Trois outils de suivi ; aucun ne désigne qui arrête un projet."
+        "here": "Deux outils de suivi, un de financement ; aucun ne dit qui arrête."
       },
-      "edited": false,
+      "edited": true,
       "flags": []
     },
     {
@@ -73,15 +73,15 @@
   ],
   "fragment": {
     "leviers": {
-      "title": "Trois leviers **en aval**",
-      "lead": "Ce qui se vérifie et se corrige après le choix de la dette",
+      "title": "3 pistes face aux **objections**",
+      "lead": "Valables que la dette soit plafonnée ou réservée à l'investissement",
       "levers": [
         {
           "title": "**Évaluer** avant d'investir",
-          "detail": "Un organisme indépendant chiffre le **gain attendu** avant chaque projet.",
+          "detail": "Un organisme indépendant doit chiffrer le **gain attendu** avant chaque projet.",
           "note": {
             "kind": "source",
-            "text": "France Stratégie évalue déjà des projets publics"
+            "text": "France Stratégie évalue déjà des projets"
           }
         },
         {
@@ -89,14 +89,14 @@
           "detail": "Un **bilan public** à échéance fixe permet d'ajuster ou d'arrêter un projet."
         },
         {
-          "title": "Isoler la **charge d'intérêts**",
-          "detail": "Une **ligne budgétaire dédiée** rend visibles les intérêts à venir."
+          "title": "Mobiliser l'**épargne**",
+          "detail": "Une part du **Livret A** pourrait financer ces projets, **sans passer** par les marchés."
         }
       ],
       "reflex": {
         "lens": "Équilibre",
         "question": "Qui déciderait d'arrêter un projet dont le gain tarde ?",
-        "here": "Trois outils de suivi ; aucun ne désigne qui arrête un projet."
+        "here": "Deux outils de suivi, un de financement ; aucun ne dit qui arrête."
       }
     }
   },

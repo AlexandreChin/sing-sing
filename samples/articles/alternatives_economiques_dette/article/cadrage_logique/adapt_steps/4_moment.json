@@ -9,12 +9,12 @@
         "title": "Le cas des **40 milliards**",
         "lead": "Le **projet de budget 2027**, comparé à l'engagement européen.",
         "quote": "Ces 40 milliards risquent de **peser sur la croissance**, qui serait alors inférieure au 1 % prévu par le gouvernement.",
-        "reading": "L'effort ajouté au-delà de l'engagement européen est présenté comme un **risque pour la croissance**.",
+        "reading": "L'engagement européen impose environ 31 milliards d'effort en 2027. Le projet de budget en prévoit 40, près de 9 milliards de plus : l'article y voit un **risque pour la croissance**.",
         "lens": "Causalité",
-        "question": "Comment 40 milliards d'effort réduiraient-ils la croissance ?",
+        "question": "Par quel mécanisme cet effort pèse-t-il sur la croissance ?",
         "here": "La citation avance un risque ; le « 1 % prévu » est le seul chiffre de croissance donné."
       },
-      "edited": false,
+      "edited": true,
       "flags": [
         "moment.reading shares no key word with the axis (« Le niveau de dette jugé acceptable »)"
       ]
@@ -66,10 +66,10 @@
       "title": "Le cas des **40 milliards**",
       "lead": "Le **projet de budget 2027**, comparé à l'engagement européen.",
       "quote": "Ces 40 milliards risquent de **peser sur la croissance**, qui serait alors inférieure au 1 % prévu par le gouvernement.",
-      "reading": "L'effort ajouté au-delà de l'engagement européen est présenté comme un **risque pour la croissance**.",
+      "reading": "L'engagement européen impose environ 31 milliards d'effort en 2027. Le projet de budget en prévoit 40, près de 9 milliards de plus : l'article y voit un **risque pour la croissance**.",
       "reflex": {
         "lens": "Causalité",
-        "question": "Comment 40 milliards d'effort réduiraient-ils la croissance ?",
+        "question": "Par quel mécanisme cet effort pèse-t-il sur la croissance ?",
         "here": "La citation avance un risque ; le « 1 % prévu » est le seul chiffre de croissance donné."
       }
     }

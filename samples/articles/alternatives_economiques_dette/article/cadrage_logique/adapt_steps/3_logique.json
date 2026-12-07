@@ -7,15 +7,15 @@
       "reason": "Fil central du plan : l'origine du déficit, le risque d'engrenage, puis la dette comme instrument ; le lien supposé est l'effet de l'effort sur la croissance.",
       "fields": {
         "title": "Du **déficit** au projet",
-        "lead": "Selon l'article, la **dette** doit servir un projet",
-        "card1": "Les **recettes** | Depuis 2017, le déficit vient avant tout de la **baisse des recettes**. | **Recettes** : 54,3 % du PIB en 2017, 52,2 % en 2025",
+        "lead": "La **dette** doit avant tout servir des projets utiles, plutôt que de se plier à une cible de déficit",
+        "card1": "Les **recettes** | Depuis 2017, le déficit vient avant tout de la **baisse des recettes**. | **Recettes** : 54,3 % du PIB en 2017, 52,2 % en 2025 ; dépenses stables",
         "card2": "L'**austérité** | Un effort au-delà des engagements européens **risque de freiner** la croissance. | Le précédent de la crise des dettes **de 2012-2013**",
-        "card3": "La **dette** outil | La dette peut financer des **investissements d'avenir**, non une fin en soi. | La transition écologique, sans **rentabilité financière** immédiate",
+        "card3": "La **dette** comme outil | La dette peut financer des **investissements** utiles aux générations futures. | La transition écologique, sans **rentabilité financière** immédiate",
         "lens": "Logique",
         "question": "Freiner la croissance aggrave-t-il forcément le déficit ?",
-        "here": "Entre austérité et déficit, l'effet sur la croissance est supposé."
+        "here": "Le lien entre austérité et déficit, via la croissance, est supposé."
       },
-      "edited": false,
+      "edited": true,
       "flags": []
     },
     {
@@ -67,12 +67,12 @@
   "fragment": {
     "logique": {
       "title": "Du **déficit** au projet",
-      "lead": "Selon l'article, la **dette** doit servir un projet",
+      "lead": "La **dette** doit avant tout servir des projets utiles, plutôt que de se plier à une cible de déficit",
       "cards": [
         {
           "tag": "Les **recettes**",
           "claim": "Depuis 2017, le déficit vient avant tout de la **baisse des recettes**.",
-          "clue": "**Recettes** : 54,3 % du PIB en 2017, 52,2 % en 2025"
+          "clue": "**Recettes** : 54,3 % du PIB en 2017, 52,2 % en 2025 ; dépenses stables"
         },
         {
           "tag": "L'**austérité**",
@@ -80,15 +80,15 @@
           "clue": "Le précédent de la crise des dettes **de 2012-2013**"
         },
         {
-          "tag": "La **dette** outil",
-          "claim": "La dette peut financer des **investissements d'avenir**, non une fin en soi.",
+          "tag": "La **dette** comme outil",
+          "claim": "La dette peut financer des **investissements** utiles aux générations futures.",
           "clue": "La transition écologique, sans **rentabilité financière** immédiate"
         }
       ],
       "reflex": {
         "lens": "Logique",
         "question": "Freiner la croissance aggrave-t-il forcément le déficit ?",
-        "here": "Entre austérité et déficit, l'effet sur la croissance est supposé."
+        "here": "Le lien entre austérité et déficit, via la croissance, est supposé."
       }
     }
   },

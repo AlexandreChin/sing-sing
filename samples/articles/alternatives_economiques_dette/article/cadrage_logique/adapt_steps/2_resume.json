@@ -9,14 +9,14 @@
         "title": "Le **déficit** et la dette",
         "lead": "Selon Eric Heyer, viser un **déficit à tout prix** risque d'aggraver les finances publiques",
         "row1": "Le constat | Le déficit s'est creusé depuis 2017 surtout par la **baisse des recettes**, la dépense restant stable.",
-        "row2": "L'explication | Un effort au-delà des engagements européens risque de **freiner la croissance**, donc d'en exiger d'autres.",
+        "row2": "L'explication | Un effort au-delà des engagements européens risque de **freiner la croissance**, donc de laisser le déficit plus haut que prévu, ce qui appellerait de nouvelles économies.",
         "row3": "La solution | Garder les engagements européens, **relever des recettes** et présenter une stratégie d'investissement.",
         "row4": "Ce qui est en jeu | Le **coût de l'inaction**, notamment écologique, que l'économiste juge supérieur à celui de la dette.",
-        "lens": "Fait ou opinion",
-        "question": "Les recettes se mesurent ; qu'est-ce qui se choisit ici ?",
-        "here": "Le constat sur les recettes se vérifie ; la solution relève d'un choix."
+        "lens": "Chiffres",
+        "question": "Où trouver les recettes et les dépenses publiques depuis 2017 ?",
+        "here": "Ces séries figurent dans les comptes publics de l'Insee ; elles confirment ou non le constat."
       },
-      "edited": false,
+      "edited": true,
       "flags": []
     },
     {
@@ -94,7 +94,7 @@
         },
         {
           "label": "L'explication",
-          "text": "Un effort au-delà des engagements européens risque de **freiner la croissance**, donc d'en exiger d'autres."
+          "text": "Un effort au-delà des engagements européens risque de **freiner la croissance**, donc de laisser le déficit plus haut que prévu, ce qui appellerait de nouvelles économies."
         },
         {
           "label": "La solution",
@@ -106,9 +106,9 @@
         }
       ],
       "reflex": {
-        "lens": "Fait ou opinion",
-        "question": "Les recettes se mesurent ; qu'est-ce qui se choisit ici ?",
-        "here": "Le constat sur les recettes se vérifie ; la solution relève d'un choix."
+        "lens": "Chiffres",
+        "question": "Où trouver les recettes et les dépenses publiques depuis 2017 ?",
+        "here": "Ces séries figurent dans les comptes publics de l'Insee ; elles confirment ou non le constat."
       }
     }
   },

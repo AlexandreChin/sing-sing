@@ -9,12 +9,12 @@
         "title": "Les objections **possibles**",
         "lead": "Deux réserves possibles sur **la dette pour investir** : le gain attendu, et qui en supporte le coût.",
         "card1": "Un gain **plus lent** ou plus mince qu'espéré | Un investissement peut rapporter moins ou plus tard que prévu, quand la dette court déjà. | **France Stratégie** : méthodes d'évaluation des projets d'investissement public et gains qu'elles retiennent",
-        "card2": "Une **charge d'intérêts** laissée aux contribuables futurs | Avec des taux élevés, les intérêts peuvent peser sur les contribuables de demain. | **Agence France Trésor** : coût de la dette de l'État et taux d'emprunt, année après année",
+        "card2": "Un **coût de la dette** laissé aux contribuables futurs | Si les taux montent, la dette coûte plus cher, et la facture revient à demain. | **Agence France Trésor** : coût de la dette de l'État et taux d'emprunt, année après année",
         "lens": "Angles morts",
-        "question": "Qui paiera les intérêts si le gain tarde ?",
+        "question": "Qui paiera la dette si le gain tarde ?",
         "here": "Deux réserves : la taille du gain d'un côté, qui paie de l'autre."
       },
-      "edited": false,
+      "edited": true,
       "flags": []
     },
     {
@@ -70,14 +70,14 @@
           "clue": "**France Stratégie** : méthodes d'évaluation des projets d'investissement public et gains qu'elles retiennent"
         },
         {
-          "claim": "Une **charge d'intérêts** laissée aux contribuables futurs",
-          "detail": "Avec des taux élevés, les intérêts peuvent peser sur les contribuables de demain.",
+          "claim": "Un **coût de la dette** laissé aux contribuables futurs",
+          "detail": "Si les taux montent, la dette coûte plus cher, et la facture revient à demain.",
           "clue": "**Agence France Trésor** : coût de la dette de l'État et taux d'emprunt, année après année"
         }
       ],
       "reflex": {
         "lens": "Angles morts",
-        "question": "Qui paiera les intérêts si le gain tarde ?",
+        "question": "Qui paiera la dette si le gain tarde ?",
         "here": "Deux réserves : la taille du gain d'un côté, qui paie de l'autre."
       }
     }
