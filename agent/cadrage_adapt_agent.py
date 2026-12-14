@@ -556,6 +556,27 @@ def field_errors(step: str, fields: dict[str, Any], fragments: dict[str, dict],
     return hard, flags + _axis_flags(step, fields, fragments) + _reflex_flags(step, fields, fragments) + _clue_flags(step, fields)
 
 
+_NOT_BODY = {"title", "lens", "question", "here", "reason"}     # the label and the reflex are not what an option says
+_SIMILAR = 0.4      # calibrated on the Aeon deck: two options sharing whole rows scored 0.55, unrelated ones stayed under 0.3
+
+
+def _body_stems(fields: dict[str, Any]) -> set[str]:
+    return _stems(_plain(" ".join(v for k, v in fields.items() if isinstance(v, str) and k not in _NOT_BODY)))
+
+
+def similar_option_flags(options: list[Option]) -> None:
+    """Advisory: two options of one step that repeat much of each other's wording (the key words of their bodies mostly
+    overlap) are close to one option twice; each names the other so the author can ask for another angle. It catches
+    shared lines, not a paraphrase of the same idea."""
+    stems = {o.id: _body_stems(o.fields) for o in options}
+    for i, a in enumerate(options):
+        for b in options[i + 1:]:
+            sa, sb = stems[a.id], stems[b.id]
+            if sa and sb and len(sa & sb) / len(sa | sb) >= _SIMILAR:
+                a.flags.append(f"repeats much of option {b.id} — ask for another angle, not another wording")
+                b.flags.append(f"repeats much of option {a.id} — ask for another angle, not another wording")
+
+
 def prompt_caps() -> dict[str, int]:
     """Every cap a prompt may quote, by name (« {{cap:resume.row.text}} »): the prompts never write the numbers,
     so they cannot drift from the rules the options are checked against."""
@@ -680,6 +701,12 @@ def _prompt(step: Step) -> str:
     return (_PROMPTS / "0_options.md").read_text(encoding="utf-8") + "\n" + body
 
 
+def examples_for(step: Step) -> str:
+    """The author's past decisions for this step (`examples/<n>_<step>.md`), "" when there are none."""
+    path = _PROMPTS / "examples" / f"{step.n}_{step.name}.md"
+    return path.read_text(encoding="utf-8") if path.exists() else ""
+
+
 def _to_options(proposals: list, rejected: list[Option]) -> list[Option]:
     used = {o.id for o in rejected}
     out = []
@@ -702,6 +729,8 @@ def _message(step: Step, full: ArticleFullAnalysis, fragments: dict, article_tex
     if plan:
         parts.append(f"PLAN (fixé par l'auteur : écris POUR la ligne de ta slide) :\n{plan.strip()}")
     parts += [fill_caps((_PROMPTS / "0_shared.md").read_text(encoding="utf-8")), _prompt(step)]
+    if step.option_model is not None and (examples := examples_for(step)):
+        parts.append(f"EXEMPLES (décisions passées de l'auteur) :\n{examples}")
     if rejected:
         parts.append(f"DÉJÀ PROPOSÉES ET ÉCARTÉES :\n{_j([o.fields for o in rejected])}")
     if remarks:
@@ -846,6 +875,7 @@ def generate(step: Step, full: ArticleFullAnalysis, fragments: dict[str, dict], 
         raise _failed(step, steps_dir, data, ["no option, or no valid recommended index"])
     for o in options:
         o.flags = field_errors(step.name, o.fields, fragments, article_text)[1]
+    similar_option_flags(options)
     return StepFile(step=step.name, options=options, rejected=rejected,
                     recommended=[options[resp.recommended[0]].id], remarks=remarks)
 
