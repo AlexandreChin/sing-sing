@@ -1,0 +1,202 @@
+{
+  "main_claim": "Le mérite est une illusion : personne ne se fait seul, donc l'inégalité n'a aucun fondement moral.",
+  "premisses": [
+    {
+      "id": "p1",
+      "statement": "Le confucianisme justifie l'inégalité par l'effort moral individuel, à partir d'une égalité de capacité à la naissance.",
+      "quality": "Présentation d'une doctrine ancienne, appuyée sur des citations de Mencius et Xunzi ; l'extension à la méritocratie moderne repose sur une analogie."
+    },
+    {
+      "id": "p2",
+      "statement": "Zhuangzi nie qu'on puisse mesurer et classer la valeur morale de façon stable.",
+      "quality": "Appuyée sur des paraboles littéraires (le Brigand Zhi), pas sur une démonstration : simple assertion illustrée par des récits."
+    },
+    {
+      "id": "p3",
+      "statement": "Chance, circonstances et privilège pèsent plus que la culture morale dans l'accès au pouvoir.",
+      "quality": "Illustrée par deux cas contrastés (Kennard, banquiers de 2008), sans source ni données générales : cas choisis pour leur contraste."
+    },
+    {
+      "id": "p4",
+      "statement": "Les capacités qui rendent l'action possible (éducation, santé, réseaux) sont inégalement distribuées avant tout effort.",
+      "quality": "Affirmée sans données ni étude de mobilité sociale."
+    }
+  ],
+  "implicit_assumptions": [
+    {
+      "id": "ia1",
+      "statement": "Une pensée antique chinoise peut éclairer directement un système économique contemporain.",
+      "impact": "Si les contextes sont trop différents, l'analogie entre confucianisme et méritocratie moderne ne tient plus."
+    },
+    {
+      "id": "ia2",
+      "statement": "Montrer que l'effort est conditionné par des circonstances suffit à retirer toute valeur morale à l'effort.",
+      "impact": "Si l'effort garde une part propre malgré les conditions, l'inégalité peut rester en partie fondée."
+    },
+    {
+      "id": "ia3",
+      "statement": "Une société sans notion de mérite ne perdrait pas ses incitations ni sa capacité à attribuer des responsabilités.",
+      "impact": "Si le mérite sert aussi à motiver et à responsabiliser, l'alternative proposée est fragilisée."
+    },
+    {
+      "id": "ia4",
+      "statement": "Le Zhuangzi forme un ensemble cohérent exprimant une pensée unique, y compris le chapitre du Brigand Zhi.",
+      "impact": "Si ce chapitre vient d'une autre main ou d'une autre école, la critique attribuée à Zhuangzi change de portée."
+    }
+  ],
+  "blind_spots": [
+    {
+      "id": "b1",
+      "topic": "Les lectures concurrentes du Zhuangzi et du confucianisme",
+      "significance": "Des lectures savantes différentes pourraient nuancer le portrait d'un confucianisme purement justificateur d'inégalités."
+    },
+    {
+      "id": "b2",
+      "topic": "Les défenses contemporaines de la méritocratie",
+      "significance": "Les réponses de philosophes comme Rawls ou Sandel montreraient que la critique peut être partielle plutôt que totale."
+    },
+    {
+      "id": "b3",
+      "topic": "Les données empiriques sur la mobilité sociale et le rôle de l'effort",
+      "significance": "Elles permettraient de mesurer la part de la chance et de l'effort au lieu de l'affirmer."
+    },
+    {
+      "id": "b4",
+      "topic": "Les risques d'un monde sans notion de mérite",
+      "significance": "Leur examen pourrait montrer des coûts à côté des bénéfices annoncés."
+    }
+  ],
+  "emphasis": [
+    "Le texte consacre une grande partie de ses paragraphes à exposer le confucianisme et ses paraboles, alors que les données sur les inégalités réelles tiennent en un seul exemple chiffré.",
+    "Les paraboles (tortue, brigand, vent de Liezi) occupent plus de place que les arguments empiriques, qui ne sont évoqués qu'une fois.",
+    "L'objection selon laquelle Zhuangzi serait trop pessimiste est posée en un court paragraphe, puis écartée aussitôt."
+  ],
+  "logical_reasoning": [
+    {
+      "id": "l1",
+      "step": "Le confucianisme justifie l'inégalité par l'effort moral, et la méritocratie moderne en reprend la structure.",
+      "problem_type": "soundness",
+      "diagnosis": "L'équivalence entre deux systèmes séparés par vingt-cinq siècles est posée par analogie, sans comparaison détaillée."
+    },
+    {
+      "id": "l2",
+      "step": "Zhuangzi montre que la valeur morale ne peut pas être mesurée de façon stable, donc la hiérarchie fondée sur la vertu est sans assise.",
+      "problem_type": null,
+      "diagnosis": null
+    },
+    {
+      "id": "l3",
+      "step": "Deux cas (Kennard et les banquiers de 2008) illustrent que le pouvoir échappe à la sanction et fabrique l'apparence de la vertu.",
+      "problem_type": "validity",
+      "diagnosis": "Deux exemples contrastés servent à généraliser une règle sur le rapport entre pouvoir et mérite."
+    },
+    {
+      "id": "l4",
+      "step": "Si l'action naît des circonstances, personne n'est l'auteur de ses résultats, donc l'inégalité n'a pas de fondement.",
+      "problem_type": "validity",
+      "diagnosis": "Le passage de « l'effort est conditionné » à « il n'y a aucun fondement à l'inégalité » ne tient compte ni des degrés ni d'autres justifications possibles."
+    }
+  ],
+  "observations": [
+    {
+      "id": "o1",
+      "aspect": "Cadrage",
+      "summary": "Le texte présente la méritocratie comme l'héritière d'une doctrine ancienne, alors que le mot date des années 1950 et que Michael Young l'employait de façon satirique, sens critique que l'essai ne rappelle pas.",
+      "seeds": {
+        "source": "important_fact",
+        "index": 2,
+        "excerpt": "Michael Young a écrit « The Rise of the Meritocracy » en 1958 comme une dystopie satirique",
+        "strength": 0.6,
+        "nature": "specification"
+      },
+      "proven_by": []
+    },
+    {
+      "id": "o2",
+      "aspect": "Sourçage",
+      "summary": "Le texte s'appuie sur un recueil composite dont le chapitre central n'est pas attribué à Zhuangzi lui-même, sans le signaler au lecteur.",
+      "seeds": {
+        "source": "important_fact",
+        "index": 0,
+        "excerpt": "seuls les sept « chapitres intérieurs » sont généralement attribués à Zhuangzi lui-même",
+        "strength": 0.8,
+        "nature": "specification"
+      },
+      "proven_by": []
+    },
+    {
+      "id": "o3",
+      "aspect": "Débat",
+      "summary": "La méritocratie est déjà un thème vif du débat public, et des philosophes ont interrogé la place du mérite ; l'essai ne les mentionne pas et présente sa critique comme venant de Zhuangzi seul.",
+      "seeds": {
+        "source": "context",
+        "index": 3,
+        "excerpt": "Des philosophes comme John Rawls ou Michael Sandel ont déjà questionné la place du mérite",
+        "strength": 0.6,
+        "nature": "contradiction"
+      },
+      "proven_by": []
+    },
+    {
+      "id": "o4",
+      "aspect": "Empirie",
+      "summary": "Les études de mobilité sociale montrent un lien partiel entre situation des parents et des enfants ; le texte n'y renvoie pas et s'appuie sur deux cas isolés.",
+      "seeds": {
+        "source": "important_fact",
+        "index": 3,
+        "excerpt": "le revenu et le niveau d'éducation des parents prédisent en partie ceux des enfants",
+        "strength": 0.7,
+        "nature": "specification"
+      },
+      "proven_by": []
+    },
+    {
+      "id": "o5",
+      "aspect": "Institutions",
+      "summary": "Le confucianisme a nourri les examens impériaux, un système de recrutement par concours que le texte ne mentionne pas alors qu'il touche au cœur du sujet.",
+      "seeds": {
+        "source": "important_fact",
+        "index": 1,
+        "excerpt": "Le confucianisme a servi pendant des siècles de base aux examens impériaux chinois",
+        "strength": 0.6,
+        "nature": "specification"
+      },
+      "proven_by": []
+    }
+  ],
+  "steel_man": [
+    {
+      "counterargument": "Reconnaître que l'effort est conditionné par les circonstances n'annule pas sa part propre : entre deux personnes aux conditions proches, l'effort différencie encore les résultats, et la responsabilité peut être graduelle.",
+      "seeds": {
+        "source": "logical_reasoning",
+        "index": 3,
+        "excerpt": "Si l'action naît des circonstances, personne n'est l'auteur de ses résultats",
+        "strength": 0.8,
+        "nature": "contradiction"
+      },
+      "alternative_conclusion": "Le mérite est partiel plutôt qu'illusoire : l'inégalité peut être corrigée sans être entièrement privée de justification."
+    },
+    {
+      "counterargument": "Le confucianisme n'a pas seulement justifié l'inégalité : par les examens impériaux, il a aussi ouvert une mobilité sociale réelle, ce qui contredit l'idée d'un système qui ne sert qu'à légitimer les dominants.",
+      "seeds": {
+        "source": "blind_spot",
+        "index": 0,
+        "excerpt": "Les lectures concurrentes du Zhuangzi et du confucianisme",
+        "strength": 0.6,
+        "nature": "contradiction"
+      },
+      "alternative_conclusion": "Le modèle confucéen est ambivalent : il a servi à la fois de justification et d'instrument d'ouverture sociale."
+    },
+    {
+      "counterargument": "Deux cas choisis (Kennard et les banquiers de 2008) ne démontrent pas une règle générale : des systèmes judiciaires et des contextes très différents peuvent produire des écarts de traitement sans que le pouvoir fabrique du mérite.",
+      "seeds": {
+        "source": "premisse",
+        "index": 2,
+        "excerpt": "Chance, circonstances et privilège pèsent plus que la culture morale",
+        "strength": 0.7,
+        "nature": "contradiction"
+      },
+      "alternative_conclusion": "Les écarts de traitement relèvent de mécanismes judiciaires spécifiques, qui ne suffisent pas à invalider l'idée de mérite."
+    }
+  ]
+}

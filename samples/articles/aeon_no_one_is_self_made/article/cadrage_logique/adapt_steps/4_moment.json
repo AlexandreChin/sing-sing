@@ -1,0 +1,94 @@
+{
+  "step": "moment",
+  "options": [
+    {
+      "id": "a",
+      "slot": "a",
+      "reason": "Le plan fixe Kennard comme moment : c'est le cas concret qui donne corps au « petit voleur arrêté » et prépare le contraste avec les banquiers.",
+      "fields": {
+        "title": "Le cas **Alvin Kennard**",
+        "lead": "Un cas de **justice pénale** en Alabama, tiré de l'article.",
+        "quote": "In 1983, a man from Alabama named Alvin Kennard **stole $50.75 from a bakery**. He was given a life sentence and released in 2019.",
+        "reading": "Un **petit vol** puni à vie : le cas d'un voleur arrêté, que l'autrice oppose à celui du pouvoir.",
+        "lens": "Causalité",
+        "question": "Le vol de 50,75 $ explique-t-il seul la peine à vie ?",
+        "here": "Dans la citation, la peine et le vol sont donnés sans dossier : cherchez « life sentence »."
+      },
+      "edited": false,
+      "flags": [
+        "moment.reading shares no key word with the axis (« Que reste-t-il à reconnaître à l'effort ? »)"
+      ]
+    },
+    {
+      "id": "b",
+      "slot": "a",
+      "reason": "La formule résume en une ligne le rapport entre pouvoir et sanction, mais elle est un proverbe, pas un cas concret.",
+      "fields": {
+        "title": "Le petit et le **grand voleur**",
+        "lead": "Une formule du Zhuangzi que l'autrice cite à l'appui de son **argument**.",
+        "quote": "a small thief gets arrested; a great thief **becomes a ruler**.",
+        "reading": "La formule dit que le **pouvoir** échappe à la sanction : elle prépare le cas de Kennard.",
+        "lens": "Cadrage",
+        "question": "Que prouve une formule antique sur les juges d'aujourd'hui ?",
+        "here": "Dans la citation, repérez l'opposition entre « arrested » et « ruler »."
+      },
+      "edited": false,
+      "flags": [
+        "moment.reading shares no key word with the axis (« Que reste-t-il à reconnaître à l'effort ? »)"
+      ]
+    },
+    {
+      "id": "c",
+      "slot": "a",
+      "reason": "Moitié du contraste du plan (Kennard / banquiers) : montre le « grand voleur » qui échappe à la sanction, mais sans le petit voleur la citation seule perd son effet.",
+      "fields": {
+        "title": "Les **banquiers** de 2008",
+        "lead": "Un cas de **sanction rare** après la crise financière, cité par l'article.",
+        "quote": "Only one mid-level banker went to prison (for 30 months) for **mismarking securities**.",
+        "reading": "Après la crise de 2008, **un seul banquier** est emprisonné : le pouvoir échappe à la sanction.",
+        "lens": "Causalité",
+        "question": "Le pouvoir des banquiers explique-t-il si peu de peines ?",
+        "here": "Dans la citation, notez « Only one » et « 30 months » : aucune source n'est donnée."
+      },
+      "edited": false,
+      "flags": []
+    },
+    {
+      "id": "d",
+      "slot": "a",
+      "reason": "Illustre directement la thèse (personne n'est seul auteur), mais c'est une parabole et non un cas du monde réel comme le prévoit le plan.",
+      "fields": {
+        "title": "Liezi et le **vent**",
+        "lead": "Une parabole du premier chapitre du Zhuangzi, lue comme **image** du succès.",
+        "quote": "What looks like self-propelled success is always carried by **social, material and historical currents** that have no individual author.",
+        "reading": "**Liezi**, philosophe mythique, vole sans effort mais dépend du **vent** : **nul n'est seul auteur** de ce qu'il obtient.",
+        "lens": "Cadrage",
+        "question": "Une image de vent suffit-elle à décrire une réussite réelle ?",
+        "here": "La parabole montre un seul cas imaginaire : l'autrice en tire une règle pour tous."
+      },
+      "edited": true,
+      "flags": []
+    }
+  ],
+  "rejected": [],
+  "recommended": [
+    "a"
+  ],
+  "picked": [
+    "d"
+  ],
+  "fragment": {
+    "moment": {
+      "title": "Liezi et le **vent**",
+      "lead": "Une parabole du premier chapitre du Zhuangzi, lue comme **image** du succès.",
+      "quote": "What looks like self-propelled success is always carried by **social, material and historical currents** that have no individual author.",
+      "reading": "**Liezi**, philosophe mythique, vole sans effort mais dépend du **vent** : **nul n'est seul auteur** de ce qu'il obtient.",
+      "reflex": {
+        "lens": "Cadrage",
+        "question": "Une image de vent suffit-elle à décrire une réussite réelle ?",
+        "here": "La parabole montre un seul cas imaginaire : l'autrice en tire une règle pour tous."
+      }
+    }
+  },
+  "remarks": []
+}

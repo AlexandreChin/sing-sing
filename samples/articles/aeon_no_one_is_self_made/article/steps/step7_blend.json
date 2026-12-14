@@ -1,0 +1,107 @@
+{
+  "blend": {
+    "patterns": [
+      {
+        "text": "Le saut de « conditionné » à « sans fondement » est un trou logique que la rhétorique ne comble pas mais habille. La formule « And if no one is self-made, then inequality has no foundation » passe sans nuance de degrés, et la phrase focale reprend ce même raccourci en lui donnant force de conclusion.",
+        "layers": [
+          "logic",
+          "probe"
+        ],
+        "references": [
+          "lr_3",
+          "bias_2",
+          "focus",
+          "ia_1"
+        ]
+      },
+      {
+        "text": "La force du récit vient de deux cas choisis pour leur contraste (Kennard, banquiers de 2008) : le registre indigné les met en scène, le sourçage reste absent, et ils servent de preuve à une règle générale. Le mécanisme est celui de l'illustration qui tient lieu de démonstration, relevé aussi côté éthique pour les chiffres non sourcés.",
+        "layers": [
+          "logic",
+          "rhetoric",
+          "probe",
+          "ethics"
+        ],
+        "references": [
+          "pr_2",
+          "lr_2",
+          "er_0",
+          "bias_0",
+          "claim_2"
+        ]
+      },
+      {
+        "text": "L'affirmation générale sur la chance et le privilège est présentée comme un fait alors que sa confiance est faible (35) et que les études de mobilité décrivent un lien seulement partiel. Le texte s'appuie sur des paraboles plutôt que sur ces données, d'où la note basse en rigueur des sources.",
+        "layers": [
+          "logic",
+          "probe",
+          "review"
+        ],
+        "references": [
+          "pr_2",
+          "pr_3",
+          "obs_3",
+          "claim_3",
+          "bs_2"
+        ]
+      },
+      {
+        "text": "Le cadrage fait du confucianisme un adversaire unique et du Zhuangzi la seule réponse, ce qui sert la lecture daoïste de l'autrice. Ce cadrage repose sur l'omission des examens impériaux, des défenses du mérite (Rawls, Sandel) et des lectures savantes concurrentes, autant d'angles morts qui auraient compliqué l'opposition.",
+        "layers": [
+          "logic",
+          "rhetoric",
+          "review"
+        ],
+        "references": [
+          "cb_0",
+          "cb_1",
+          "bs_0",
+          "bs_1",
+          "obs_2",
+          "obs_4"
+        ]
+      },
+      {
+        "text": "Le texte lie Zhuangzi à une pensée unique sans signaler que seuls les chapitres intérieurs lui sont attribués, alors que le brigand Zhi, pilier de la critique, vient d'un autre chapitre. L'hypothèse d'unité de l'œuvre porte ainsi la parabole la plus tranchante, et l'implicite n'est pas dit au lecteur.",
+        "layers": [
+          "logic",
+          "probe",
+          "review"
+        ],
+        "references": [
+          "ia_3",
+          "obs_1",
+          "bias_1",
+          "cb_0"
+        ]
+      },
+      {
+        "text": "L'omission du sens satirique du mot « méritocratie » chez Young coïncide avec un cadrage qui fait du concept l'héritier d'une doctrine ancienne. Ce silence, qualifié de mensonge par omission par l'éthique, enlève au lecteur un indice sur la portée critique du terme.",
+        "layers": [
+          "logic",
+          "probe",
+          "ethics"
+        ],
+        "references": [
+          "obs_0",
+          "claim_1",
+          "ia_0",
+          "lr_0"
+        ]
+      },
+      {
+        "text": "Les objections les plus fortes (degrés de responsabilité, risques d'un monde sans mérite) sont écartées ou non traitées, et la réserve sur le pessimisme de Zhuangzi est balayée en un paragraphe. Cette absence de la version solide de l'adversaire pèse à la fois sur l'équité de traitement et sur la transparence de la démarche.",
+        "layers": [
+          "logic",
+          "review"
+        ],
+        "references": [
+          "ia_2",
+          "bs_3",
+          "lr_3",
+          "bs_1"
+        ]
+      }
+    ]
+  }
+}

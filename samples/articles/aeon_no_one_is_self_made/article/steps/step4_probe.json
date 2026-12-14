@@ -1,0 +1,152 @@
+{
+  "facts_vs_opinions": {
+    "claims_and_sources": [
+      {
+        "quote": "Confucius (c551-c479 BCE) lived during the late Zhou dynasty, a time of intense political conflict between rival feudal lords.",
+        "presentation": "presented_as_established_fact",
+        "proves": {
+          "type": "observation",
+          "label": "Institutions",
+          "strength": 0.3,
+          "nature": "nuance"
+        },
+        "explanation": "Datation et contexte admis par l'historiographie, que l'article donne sans citer de source.",
+        "external_sources": [
+          {
+            "name": "Stanford Encyclopedia of Philosophy, entrée « Confucius »",
+            "supports": "validates",
+            "evidence_type": "academic"
+          },
+          {
+            "name": "Encyclopaedia Britannica, entrée « Confucius »",
+            "supports": "validates",
+            "evidence_type": "academic"
+          }
+        ],
+        "confidence": 92
+      },
+      {
+        "quote": "‘Meritocracy’ itself might be a relatively new word, dating back to Michael Young’s coinage in the 1950s",
+        "presentation": "presented_as_established_fact",
+        "proves": {
+          "type": "observation",
+          "label": "Cadrage",
+          "strength": 0.6,
+          "nature": "nuance"
+        },
+        "explanation": "La date du mot est exacte, mais l'article ne dit pas que Young l'employait de façon satirique.",
+        "external_sources": [
+          {
+            "name": "Michael Young, The Rise of the Meritocracy (1958)",
+            "supports": "validates",
+            "evidence_type": "academic"
+          },
+          {
+            "name": "Oxford English Dictionary, entrée « meritocracy »",
+            "supports": "validates",
+            "evidence_type": "academic"
+          }
+        ],
+        "confidence": 90
+      },
+      {
+        "quote": "In 1983, a man from Alabama named Alvin Kennard stole $50.75 from a bakery. He was given a life sentence and released in 2019.",
+        "presentation": "presented_as_established_fact",
+        "proves": {
+          "type": "emotional_register",
+          "label": "indignation",
+          "strength": 0.7,
+          "nature": "illustration"
+        },
+        "explanation": "Le cas est présenté sans source ni détail du dossier judiciaire (antécédents, législation sur les récidivistes).",
+        "external_sources": [
+          {
+            "name": "Presse américaine sur l'affaire Alvin Kennard (Alabama)",
+            "supports": "validates",
+            "evidence_type": "media"
+          },
+          {
+            "name": "Equal Justice Initiative",
+            "supports": "neutral",
+            "evidence_type": "testimony"
+          }
+        ],
+        "confidence": 72
+      },
+      {
+        "quote": "Now, as in Zhuangzi’s time, luck, circumstance and privilege do far more to determine who ends up in power than moral cultivation ever could.",
+        "presentation": "opinion_stated_as_fact",
+        "proves": {
+          "type": "observation",
+          "label": "Empirie",
+          "strength": 0.7,
+          "nature": "contradiction"
+        },
+        "explanation": "L'affirmation générale n'est appuyée que par deux cas, alors que les études de mobilité sociale décrivent un lien seulement partiel.",
+        "external_sources": [
+          {
+            "name": "Études de mobilité intergénérationnelle (Chetty et al.)",
+            "supports": "contradicts",
+            "evidence_type": "academic"
+          },
+          {
+            "name": "OCDE, « A Broken Social Elevator? »",
+            "supports": "neutral",
+            "evidence_type": "official_data"
+          }
+        ],
+        "confidence": 35
+      }
+    ]
+  },
+  "biases_and_focus": {
+    "biases_and_rhetoric": [
+      {
+        "quote": "Only one mid-level banker went to prison (for 30 months) for mismarking securities.",
+        "item_type": "bias",
+        "label": "comparaison de deux cas choisis",
+        "effect": "Remarquez comment l'opposition entre un petit vol puni à vie et une crise presque impunie rend l'injustice du système évidente, sans que d'autres cas soient montrés.",
+        "proves": {
+          "type": "emotional_register",
+          "label": "indignation",
+          "strength": 0.7,
+          "nature": "illustration"
+        }
+      },
+      {
+        "quote": "Zhi and Confucius are both thieves: one of goods, the other of names.",
+        "item_type": "bias",
+        "label": "parallèle imagé",
+        "effect": "Remarquez comment la formule met sur le même plan un bandit et un sage, ce qui rend la critique du confucianisme plus tranchante.",
+        "proves": {
+          "type": "cui_bono",
+          "label": "La lecture daoïste du Zhuangzi défendue par l'autrice",
+          "strength": 0.5,
+          "nature": "illustration"
+        }
+      },
+      {
+        "quote": "And if no one is self-made, then inequality has no foundation.",
+        "item_type": "fallacy",
+        "label": "saut de « conditionné » à « sans fondement »",
+        "effect": "Remarquez comment on passe d'un effort influencé par les circonstances à une absence totale de justification, sans étape intermédiaire pour les degrés.",
+        "proves": {
+          "type": "observation",
+          "label": "Empirie",
+          "strength": 0.6,
+          "nature": "nuance"
+        }
+      }
+    ],
+    "focus": {
+      "quote": "Without a self that can fully own its outcomes, social and political inequality loses its moral engine.",
+      "proves": {
+        "type": "observation",
+        "label": "Débat",
+        "strength": 0.6,
+        "nature": "contradiction"
+      },
+      "analysis": "La phrase relie l'absence d'auteur individuel de ses actes à la perte de toute légitimité de l'inégalité. Elle sous-entend que le mérite n'a aucune part propre, et laisse de côté les degrés de responsabilité et les défenses du mérite. Si l'effort reste en partie personnel, que reste-t-il alors de cette justification ?"
+    }
+  }
+}

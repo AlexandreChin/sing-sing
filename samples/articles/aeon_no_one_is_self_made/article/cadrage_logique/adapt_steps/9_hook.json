@@ -1,0 +1,78 @@
+{
+  "step": "hook",
+  "options": [
+    {
+      "id": "a",
+      "slot": "a",
+      "reason": "L'image du vent condense la thèse : la réussite que l'on croit sienne est portée par des conditions.",
+      "fields": {
+        "title": "Dire « je le mérite », c'est dire : j'en suis l'auteur.",
+        "signature": "Christine Abigail L Tan",
+        "article_title": "No one is self-made",
+        "article_ref": "Aeon · essai",
+        "tagline": "Que reste-t-il du mérite, si nul ne se fait seul ?\n**à vous de trancher**."
+      },
+      "edited": true,
+      "flags": []
+    },
+    {
+      "id": "b",
+      "slot": "a",
+      "reason": "Reprend la thèse presque telle quelle et pose le concept daoïste (ziran) qui la fonde.",
+      "fields": {
+        "title": "In a world of ziran, no one is a **self-made** success.",
+        "signature": "Christine Abigail L Tan",
+        "article_title": "No one is self-made",
+        "article_ref": "Aeon · essai",
+        "tagline": "Pourquoi nul ne se fait seul :\n**à vous de trancher**."
+      },
+      "edited": false,
+      "flags": []
+    },
+    {
+      "id": "c",
+      "slot": "a",
+      "reason": "Phrase la plus frappante : elle met en scène le renversement de Zhuangzi contre la hiérarchie morale.",
+      "fields": {
+        "title": "Zhi and Confucius are both **thieves**: one of goods, the other of names.",
+        "signature": "Christine Abigail L Tan",
+        "article_title": "No one is self-made",
+        "article_ref": "Aeon · essai",
+        "tagline": "Pourquoi nul ne se fait seul :\n**à vous de trancher**."
+      },
+      "edited": false,
+      "flags": []
+    },
+    {
+      "id": "d",
+      "slot": "a",
+      "reason": "Met en avant le pouvoir qui échappe à la sanction et fabrique l'apparence de la vertu.",
+      "fields": {
+        "title": "a small thief gets arrested; a **great thief** becomes a ruler.",
+        "signature": "Christine Abigail L Tan",
+        "article_title": "No one is self-made",
+        "article_ref": "Aeon · essai",
+        "tagline": "Pourquoi nul ne se fait seul :\n**à vous de trancher**."
+      },
+      "edited": false,
+      "flags": []
+    }
+  ],
+  "rejected": [],
+  "recommended": [
+    "a"
+  ],
+  "picked": [
+    "a"
+  ],
+  "fragment": {
+    "hook": {
+      "title": "Dire « je le mérite », c'est dire : j'en suis l'auteur.",
+      "signature": "Christine Abigail L Tan",
+      "article_title": "No one is self-made",
+      "article_ref": "Aeon · essai",
+      "tagline": "Que reste-t-il du mérite, si nul ne se fait seul ?\n**à vous de trancher**."
+    }
+  },
+  "remarks": []
+}

@@ -1,0 +1,180 @@
+{
+  "step": "boussole",
+  "options": [
+    {
+      "id": "d",
+      "slot": "a",
+      "reason": "Pose l'arbitrage avec deux personnes au même résultat, sans décor, et ramène la prémisse à ce que « mériter » désigne.",
+      "fields": {
+        "title": "L'effort mérite-t-il d'être reconnu ?",
+        "lead": "À résultat égal, **l'effort** doit-il peser ?",
+        "pole1": "Aucune part à l'effort",
+        "pole2": "Une part à l'effort",
+        "question1": "Tout est **reçu** ?",
+        "pro1": "Réussir ne dit plus ce que **vaut** une personne",
+        "con1": "Personne n'a de raison de **se donner** du mal",
+        "question2": "L'effort **compte** ?",
+        "pro2": "Qui a beaucoup plus travaillé est **reconnu** pour cela",
+        "con2": "Un effort se **mesure** mal : il dépend de l'entourage",
+        "premise_title": "Qu'est-ce que **mériter** ?",
+        "premise_text": "Mériter suppose d'être l'auteur de son effort : celui-ci vient-il de la personne **seule**, ou aussi d'un entourage qui l'a rendu possible ?",
+        "premise_reading": "",
+        "premise_label": "La question de fond"
+      },
+      "edited": true,
+      "flags": []
+    },
+    {
+      "id": "e",
+      "slot": "a",
+      "reason": "Part de l'entourage évoqué par l'essai et fait porter le choix sur l'auteur de l'effort.",
+      "fields": {
+        "title": "L'effort mérite-t-il une **part**, ou rien ?",
+        "lead": "Réussir tient à l'effort, mais aussi à ceux qui **entourent** chacun.",
+        "pole1": "Aucune part à l'effort",
+        "pole2": "Une part à l'effort",
+        "question1": "Rien n'est à moi ?",
+        "pro1": "On aide ceux qui ont **moins reçu**, sans juger leur effort",
+        "con1": "Deux efforts très **différents** reçoivent la même place",
+        "question2": "Je l'ai fait ?",
+        "pro2": "Chacun garde une **raison** de se donner du mal",
+        "con2": "Qui a **mieux réussi** se croit seul auteur de sa place",
+        "premise_title": "Qui **fait** l'effort ?",
+        "premise_text": "Il faut trancher une chose : l'effort appartient-il à la personne qui le **fournit**, ou naît-il de ce qu'elle a reçu autour d'elle ?",
+        "premise_reading": "",
+        "premise_label": "La question de fond"
+      },
+      "edited": false,
+      "flags": []
+    },
+    {
+      "id": "f",
+      "slot": "a",
+      "reason": "Reprend l'expression de l'essai (« en grande partie un produit social ») comme point à trancher.",
+      "fields": {
+        "title": "L'effort mérite-t-il une **part**, ou rien ?",
+        "lead": "Deux personnes réussissent pareil : l'une s'est **donné** plus de mal.",
+        "pole1": "Aucune part à l'effort",
+        "pole2": "Une part à l'effort",
+        "question1": "Seul, on réussit ?",
+        "pro1": "On regarde ce qui a **permis** d'agir avant de juger quelqu'un",
+        "con1": "Celui qui s'est **donné** du mal ne voit pas la différence",
+        "question2": "Le mal compte ?",
+        "pro2": "Chacun voit son **travail** pris en compte dans le résultat",
+        "con2": "On risque de **blâmer** ceux qui ont moins reçu pour agir",
+        "premise_title": "Réussir seul, **possible** ?",
+        "premise_text": "Pour choisir, il faut décider si un effort est en **grande partie** un produit social, comme l'écrit l'essai, ou si la personne en garde une part à elle.",
+        "premise_reading": "",
+        "premise_label": ""
+      },
+      "edited": false,
+      "flags": []
+    }
+  ],
+  "rejected": [
+    {
+      "id": "a",
+      "slot": "a",
+      "reason": "Pose la variable de l'axe telle quelle et fait porter le choix sur le sens de « mériter », que la prémisse questionne.",
+      "fields": {
+        "title": "L'effort mérite-t-il une **part**, ou rien ?",
+        "lead": "Ce que vaut un résultat une fois les **conditions** posées.",
+        "pole1": "Aucune part à l'effort",
+        "pole2": "Une part à l'effort",
+        "question1": "Tout est **reçu**",
+        "pro1": "Les **conditions** de départ, pas le classement, guident l'aide",
+        "con1": "Sans mérite, plus de **critère** pour choisir qui est promu",
+        "question2": "Chacun **répond**",
+        "pro2": "L'effort **fourni** entre dans la décision, à conditions voisines",
+        "con2": "Mesurer la **part** d'effort exige de connaître chaque départ",
+        "premise_title": "Auteur de **quoi** au juste ?",
+        "premise_text": "Tout dépend de ce qu'on appelle « mériter » : avoir **produit** son effort soi-même, ou seulement l'avoir fourni dans des conditions reçues.",
+        "premise_reading": "",
+        "premise_label": "La question de fond"
+      },
+      "edited": false,
+      "flags": []
+    },
+    {
+      "id": "b",
+      "slot": "a",
+      "reason": "Angle du regard : point de départ contre trajet, qui reprend les principes de la slide précédente et leur coût.",
+      "fields": {
+        "title": "Que reste-t-il à l'effort : une **part**, ou rien ?",
+        "lead": "Juger une **réussite** sur ce qu'on a reçu, ou sur ce qu'on en a fait.",
+        "pole1": "Aucune part à l'effort",
+        "pole2": "Une part à l'effort",
+        "question1": "Le départ compte",
+        "pro1": "Aucune place n'est lue comme la **valeur** d'une personne",
+        "con1": "À départ égal, deux efforts inégaux se retrouvent **ex æquo**",
+        "question2": "Le **trajet** compte",
+        "pro2": "Le **parcours** distingue qui a tenu malgré un mauvais départ",
+        "con2": "Un **parcours** se raconte : il reste à savoir qui le vérifie",
+        "premise_title": "Mériter, c'est **quoi** ?",
+        "premise_text": "La réponse dépend de ce qu'on veut **récompenser** : le résultat, l'effort, ou la façon de s'en tirer avec ce qu'on avait.",
+        "premise_reading": "",
+        "premise_label": "La question de fond"
+      },
+      "edited": false,
+      "flags": []
+    },
+    {
+      "id": "c",
+      "slot": "a",
+      "reason": "Angle de la responsabilité : met en balance l'engagement individuel et le poids du contexte.",
+      "fields": {
+        "title": "Peut-on **créditer** l'effort à la personne ?",
+        "lead": "Entre la **responsabilité** de chacun et le poids du contexte.",
+        "pole1": "Aucune part à l'effort",
+        "pole2": "Une part à l'effort",
+        "question1": "Le **contexte** agit",
+        "pro1": "Le **soutien** va aux conditions, sans juger les personnes",
+        "con1": "Chaque **choix** individuel perd de son poids dans l'évaluation",
+        "question2": "Chacun **s'engage**",
+        "pro2": "Chacun garde une **raison** de s'engager dans ce qu'il fait",
+        "con2": "Les moins bien **dotés** voient leur départ ignoré",
+        "premise_title": "Responsable **de quoi** ?",
+        "premise_text": "Le choix dépend de ce qu'on tient pour **personnel** : la volonté d'agir, ou tout ce qui a permis de la former.",
+        "premise_reading": "",
+        "premise_label": ""
+      },
+      "edited": false,
+      "flags": []
+    }
+  ],
+  "recommended": [
+    "d"
+  ],
+  "picked": [
+    "d"
+  ],
+  "fragment": {
+    "boussole": {
+      "title": "L'effort mérite-t-il d'être reconnu ?",
+      "lead": "À résultat égal, **l'effort** doit-il peser ?",
+      "pole1": "Aucune part à l'effort",
+      "pole2": "Une part à l'effort",
+      "options": [
+        {
+          "question": "Tout est **reçu** ?",
+          "pro": "Réussir ne dit plus ce que **vaut** une personne",
+          "con": "Personne n'a de raison de **se donner** du mal"
+        },
+        {
+          "question": "L'effort **compte** ?",
+          "pro": "Qui a beaucoup plus travaillé est **reconnu** pour cela",
+          "con": "Un effort se **mesure** mal : il dépend de l'entourage"
+        }
+      ],
+      "premise": {
+        "title": "Qu'est-ce que **mériter** ?",
+        "text": "Mériter suppose d'être l'auteur de son effort : celui-ci vient-il de la personne **seule**, ou aussi d'un entourage qui l'a rendu possible ?",
+        "reading": "",
+        "label": "La question de fond"
+      }
+    }
+  },
+  "remarks": [
+    "Les propositions précédentes sont floues. Corrige ces quatre points. 1) Les deux « questions » (question1, question2) doivent être de vraies questions courtes, qui finissent par « ? » et auxquelles un lecteur peut répondre oui ou non, pas des slogans (« Tout est reçu », « Chacun répond »). 2) Le lead est une phrase simple qu'on peut se représenter, sans mots abstraits comme « conditions posées » ou « part ». 3) Chaque pro et chaque con dit en mots du quotidien une conséquence concrète, une seule idée, sans jargon (pas de « départ », « conditions de départ », « critère », « classement » employés sans les expliquer). Un exemple général à deux personnes est permis (par exemple deux personnes au même résultat dont l'une a beaucoup plus travaillé), sans décor précis (ni école, ni entreprise). 4) La prémisse (premise_title, premise_text) se lit d'une traite : elle dit simplement ce qu'on doit trancher pour choisir entre les deux pôles, en une phrase claire. Le titre reste la question finale du plan : « L'effort mérite-t-il une part, ou rien ? ». Rester dans les mots de l'essai (l'effort naît des conditions, « en grande partie un produit social ») sans rien affirmer qu'il ne dit pas."
+  ]
+}

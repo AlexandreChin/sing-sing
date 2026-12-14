@@ -1,0 +1,1187 @@
+{
+  "analysis": {
+    "article_metadata": {
+      "url": null,
+      "title": "No one is self-made",
+      "source": "Aeon",
+      "published_at": null,
+      "type": "opinion",
+      "medium": "article",
+      "category": "Autre",
+      "reading_time_minutes": 18,
+      "chapo": "Detail from Elegant Gathering in the Apricot Garden (c1437), a condensed version of a painting by Xie Huan, painted by one of his associates, Ming dynasty, China. Courtesy the Met Museum, New York",
+      "extra_instructions": null,
+      "language": "anglais"
+    },
+    "extraction": {
+      "authority_anchors": [
+        {
+          "entity": "Zhuangzi (texte classique)",
+          "used_for": "Fonder la critique de la hiérarchie morale et de l'idée de mérite individuel"
+        },
+        {
+          "entity": "Confucius, Mencius et Xunzi",
+          "used_for": "Présenter la doctrine adverse : une inégalité justifiée par l'effort moral"
+        },
+        {
+          "entity": "Antonio Gramsci",
+          "used_for": "Appuyer l'idée que le pouvoir décide de ce qui compte comme valeur"
+        },
+        {
+          "entity": "David Graeber",
+          "used_for": "Appuyer l'idée que les valeurs dominantes sont présentées comme naturelles"
+        },
+        {
+          "entity": "Michael Young",
+          "used_for": "Situer l'origine récente du mot « méritocratie »"
+        }
+      ],
+      "key_quotes": [
+        "Even if the world is bountifully unjust, it remains a necessary illusion that people get what they deserve.",
+        "Examining where Confucianism goes wrong illuminates how we should challenge the powerful ideology of meritocracy.",
+        "‘Then go away,’ Zhuangzi says. ‘I too will drag my tail in the mud.’",
+        "Zhi and Confucius are both thieves: one of goods, the other of names.",
+        "‘a small thief gets arrested; a great thief becomes a ruler.’",
+        "The meritocratic subject mistakes a favourable wind for personal flight.",
+        "Without a self that can fully own its outcomes, social and political inequality loses its moral engine",
+        "We would be rid of the cruel fantasy that a person’s place in the world is a reliable valuation of their worth as a human being."
+      ],
+      "notable_omissions": [
+        "Aucune lecture contradictoire du Zhuangzi ni débat savant sur son interprétation politique.",
+        "Aucune présentation des réponses confucéennes ou contemporaines (par ex. philosophes de la méritocratie, Rawls) aux objections soulevées.",
+        "Les données sur les inégalités de mobilité sociale ou les études empiriques sur le rôle de la chance et de l'effort sont absentes.",
+        "Aucune source citée pour les chiffres sur la crise de 2008 et le cas d'Alvin Kennard.",
+        "L'essai ne discute pas les risques d'un monde sans notion de mérite (incitations, responsabilité individuelle).",
+        "La citation attribuée à Confucius dans les Analectes est aussi attribuée à Mencius plus haut, sans explication."
+      ],
+      "rhetorical_patterns": [
+        "Mise en scène d'un adversaire historique (le confucianisme) pour atteindre par analogie la méritocratie moderne.",
+        "Récit en trois temps : exposé de la thèse adverse, renversement par Zhuangzi, application contemporaine.",
+        "Paraboles et images (tortue, brigand, vent de Liezi) qui illustrent l'argument plutôt que de le démontrer.",
+        "Passage fréquent de la lecture d'un penseur antique à une affirmation sur les sociétés actuelles.",
+        "Exemples contrastés (Kennard / banquiers de 2008) pour illustrer le deux poids, deux mesures.",
+        "Vocabulaire fort et affirmatif (« cruel fantasy », « moral engine », « hustle culture ») sans contrepoint empirique."
+      ]
+    },
+    "context": {
+      "contexts": [
+        {
+          "id": "ctx_0",
+          "text": "Le Zhuangzi et les Analectes datent de la Chine ancienne des Royaumes combattants et de la fin des Zhou, période de fragmentation politique."
+        },
+        {
+          "id": "ctx_1",
+          "text": "La méritocratie est un thème récurrent du débat public contemporain, sur l'école, l'emploi et les inégalités."
+        },
+        {
+          "id": "ctx_2",
+          "text": "Le terme « meritocracy » vient du sociologue britannique Michael Young, qui l'employait de façon critique dans une satire de 1958."
+        },
+        {
+          "id": "ctx_3",
+          "text": "Des philosophes comme John Rawls ou Michael Sandel ont déjà questionné la place du mérite dans la justice sociale."
+        }
+      ],
+      "who_is_speaking": [
+        "Aeon est un magazine en ligne gratuit de philosophie, de sciences et de culture, financé par des dons et du mécénat, qui publie de longs essais d'idées.",
+        "L'autrice, Christine Abigail L Tan, est philosophe à l'Université nationale de Singapour, spécialiste de philosophie chinoise et néo-daoïste.",
+        "Son livre de 2024 porte sur la philosophie néo-daoïste de Guo Xiang, ce qui l'inscrit dans une lecture daoïste du Zhuangzi."
+      ],
+      "important_facts": [
+        {
+          "id": "fact_0",
+          "text": "Le Zhuangzi est un recueil composite : seuls les sept « chapitres intérieurs » sont généralement attribués à Zhuangzi lui-même, le chapitre du Brigand Zhi appartenant aux chapitres « divers »."
+        },
+        {
+          "id": "fact_1",
+          "text": "Le confucianisme a servi pendant des siècles de base aux examens impériaux chinois, un système de recrutement des fonctionnaires par concours."
+        },
+        {
+          "id": "fact_2",
+          "text": "Michael Young a écrit « The Rise of the Meritocracy » en 1958 comme une dystopie satirique, et non comme un idéal."
+        },
+        {
+          "id": "fact_3",
+          "text": "Les études de mobilité sociale montrent que le revenu et le niveau d'éducation des parents prédisent en partie ceux des enfants dans la plupart des pays."
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "Méritocratie",
+          "definition": "Système où la position sociale et la richesse sont censées dépendre du talent et de l'effort de chacun."
+        },
+        {
+          "term": "Xian (賢)",
+          "definition": "Terme confucéen désignant la personne qui s'est cultivée moralement et mérite de gouverner."
+        },
+        {
+          "term": "Zhengming (正名)",
+          "definition": "Principe confucéen de « rectification des noms » : chaque titre social doit correspondre à un rôle et à des devoirs précis."
+        },
+        {
+          "term": "Ziran (自然)",
+          "definition": "Notion daoïste du « tel de soi-même » : les actions naissent de l'ensemble des circonstances, pas d'une volonté isolée."
+        },
+        {
+          "term": "Hégémonie",
+          "definition": "Idée de Gramsci : le pouvoir s'impose en faisant paraître ses valeurs comme naturelles."
+        }
+      ]
+    },
+    "analysis": {
+      "fond": {
+        "main_claim": "Le mérite est une illusion : personne ne se fait seul, donc l'inégalité n'a aucun fondement moral.",
+        "premisses": [
+          {
+            "id": "pr_0",
+            "statement": "Le confucianisme justifie l'inégalité par l'effort moral individuel, à partir d'une égalité de capacité à la naissance.",
+            "quality": "Présentation d'une doctrine ancienne, appuyée sur des citations de Mencius et Xunzi ; l'extension à la méritocratie moderne repose sur une analogie."
+          },
+          {
+            "id": "pr_1",
+            "statement": "Zhuangzi nie qu'on puisse mesurer et classer la valeur morale de façon stable.",
+            "quality": "Appuyée sur des paraboles littéraires (le Brigand Zhi), pas sur une démonstration : simple assertion illustrée par des récits."
+          },
+          {
+            "id": "pr_2",
+            "statement": "Chance, circonstances et privilège pèsent plus que la culture morale dans l'accès au pouvoir.",
+            "quality": "Illustrée par deux cas contrastés (Kennard, banquiers de 2008), sans source ni données générales : cas choisis pour leur contraste."
+          },
+          {
+            "id": "pr_3",
+            "statement": "Les capacités qui rendent l'action possible (éducation, santé, réseaux) sont inégalement distribuées avant tout effort.",
+            "quality": "Affirmée sans données ni étude de mobilité sociale."
+          }
+        ],
+        "implicit_assumptions": [
+          {
+            "id": "ia_0",
+            "statement": "Une pensée antique chinoise peut éclairer directement un système économique contemporain.",
+            "impact": "Si les contextes sont trop différents, l'analogie entre confucianisme et méritocratie moderne ne tient plus."
+          },
+          {
+            "id": "ia_1",
+            "statement": "Montrer que l'effort est conditionné par des circonstances suffit à retirer toute valeur morale à l'effort.",
+            "impact": "Si l'effort garde une part propre malgré les conditions, l'inégalité peut rester en partie fondée."
+          },
+          {
+            "id": "ia_2",
+            "statement": "Une société sans notion de mérite ne perdrait pas ses incitations ni sa capacité à attribuer des responsabilités.",
+            "impact": "Si le mérite sert aussi à motiver et à responsabiliser, l'alternative proposée est fragilisée."
+          },
+          {
+            "id": "ia_3",
+            "statement": "Le Zhuangzi forme un ensemble cohérent exprimant une pensée unique, y compris le chapitre du Brigand Zhi.",
+            "impact": "Si ce chapitre vient d'une autre main ou d'une autre école, la critique attribuée à Zhuangzi change de portée."
+          }
+        ],
+        "blind_spots": [
+          {
+            "id": "bs_0",
+            "topic": "Les lectures concurrentes du Zhuangzi et du confucianisme",
+            "significance": "Des lectures savantes différentes pourraient nuancer le portrait d'un confucianisme purement justificateur d'inégalités."
+          },
+          {
+            "id": "bs_1",
+            "topic": "Les défenses contemporaines de la méritocratie",
+            "significance": "Les réponses de philosophes comme Rawls ou Sandel montreraient que la critique peut être partielle plutôt que totale."
+          },
+          {
+            "id": "bs_2",
+            "topic": "Les données empiriques sur la mobilité sociale et le rôle de l'effort",
+            "significance": "Elles permettraient de mesurer la part de la chance et de l'effort au lieu de l'affirmer."
+          },
+          {
+            "id": "bs_3",
+            "topic": "Les risques d'un monde sans notion de mérite",
+            "significance": "Leur examen pourrait montrer des coûts à côté des bénéfices annoncés."
+          }
+        ],
+        "emphasis": [
+          "Le texte consacre une grande partie de ses paragraphes à exposer le confucianisme et ses paraboles, alors que les données sur les inégalités réelles tiennent en un seul exemple chiffré.",
+          "Les paraboles (tortue, brigand, vent de Liezi) occupent plus de place que les arguments empiriques, qui ne sont évoqués qu'une fois.",
+          "L'objection selon laquelle Zhuangzi serait trop pessimiste est posée en un court paragraphe, puis écartée aussitôt."
+        ],
+        "logical_reasoning": [
+          {
+            "id": "lr_0",
+            "step": "Le confucianisme justifie l'inégalité par l'effort moral, et la méritocratie moderne en reprend la structure.",
+            "problem_type": "soundness",
+            "diagnosis": "L'équivalence entre deux systèmes séparés par vingt-cinq siècles est posée par analogie, sans comparaison détaillée."
+          },
+          {
+            "id": "lr_1",
+            "step": "Zhuangzi montre que la valeur morale ne peut pas être mesurée de façon stable, donc la hiérarchie fondée sur la vertu est sans assise.",
+            "problem_type": null,
+            "diagnosis": null
+          },
+          {
+            "id": "lr_2",
+            "step": "Deux cas (Kennard et les banquiers de 2008) illustrent que le pouvoir échappe à la sanction et fabrique l'apparence de la vertu.",
+            "problem_type": "validity",
+            "diagnosis": "Deux exemples contrastés servent à généraliser une règle sur le rapport entre pouvoir et mérite."
+          },
+          {
+            "id": "lr_3",
+            "step": "Si l'action naît des circonstances, personne n'est l'auteur de ses résultats, donc l'inégalité n'a pas de fondement.",
+            "problem_type": "validity",
+            "diagnosis": "Le passage de « l'effort est conditionné » à « il n'y a aucun fondement à l'inégalité » ne tient compte ni des degrés ni d'autres justifications possibles."
+          }
+        ],
+        "observations": [
+          {
+            "id": "obs_0",
+            "aspect": "Cadrage",
+            "summary": "Le texte présente la méritocratie comme l'héritière d'une doctrine ancienne, alors que le mot date des années 1950 et que Michael Young l'employait de façon satirique, sens critique que l'essai ne rappelle pas.",
+            "seeds": {
+              "source": "important_fact",
+              "index": 2,
+              "excerpt": "Michael Young a écrit « The Rise of the Meritocracy » en 1958 comme une dystopie satirique",
+              "strength": 0.6,
+              "nature": "specification"
+            },
+            "proven_by": [
+              {
+                "type": "claim",
+                "index": 1
+              }
+            ]
+          },
+          {
+            "id": "obs_1",
+            "aspect": "Sourçage",
+            "summary": "Le texte s'appuie sur un recueil composite dont le chapitre central n'est pas attribué à Zhuangzi lui-même, sans le signaler au lecteur.",
+            "seeds": {
+              "source": "important_fact",
+              "index": 0,
+              "excerpt": "seuls les sept « chapitres intérieurs » sont généralement attribués à Zhuangzi lui-même",
+              "strength": 0.8,
+              "nature": "specification"
+            },
+            "proven_by": []
+          },
+          {
+            "id": "obs_2",
+            "aspect": "Débat",
+            "summary": "La méritocratie est déjà un thème vif du débat public, et des philosophes ont interrogé la place du mérite ; l'essai ne les mentionne pas et présente sa critique comme venant de Zhuangzi seul.",
+            "seeds": {
+              "source": "context",
+              "index": 3,
+              "excerpt": "Des philosophes comme John Rawls ou Michael Sandel ont déjà questionné la place du mérite",
+              "strength": 0.6,
+              "nature": "contradiction"
+            },
+            "proven_by": [
+              {
+                "type": "focus",
+                "index": 0
+              }
+            ]
+          },
+          {
+            "id": "obs_3",
+            "aspect": "Empirie",
+            "summary": "Les études de mobilité sociale montrent un lien partiel entre situation des parents et des enfants ; le texte n'y renvoie pas et s'appuie sur deux cas isolés.",
+            "seeds": {
+              "source": "important_fact",
+              "index": 3,
+              "excerpt": "le revenu et le niveau d'éducation des parents prédisent en partie ceux des enfants",
+              "strength": 0.7,
+              "nature": "specification"
+            },
+            "proven_by": [
+              {
+                "type": "claim",
+                "index": 3
+              },
+              {
+                "type": "bias",
+                "index": 2
+              }
+            ]
+          },
+          {
+            "id": "obs_4",
+            "aspect": "Institutions",
+            "summary": "Le confucianisme a nourri les examens impériaux, un système de recrutement par concours que le texte ne mentionne pas alors qu'il touche au cœur du sujet.",
+            "seeds": {
+              "source": "important_fact",
+              "index": 1,
+              "excerpt": "Le confucianisme a servi pendant des siècles de base aux examens impériaux chinois",
+              "strength": 0.6,
+              "nature": "specification"
+            },
+            "proven_by": [
+              {
+                "type": "claim",
+                "index": 0
+              }
+            ]
+          }
+        ],
+        "steel_man": [
+          {
+            "counterargument": "Reconnaître que l'effort est conditionné par les circonstances n'annule pas sa part propre : entre deux personnes aux conditions proches, l'effort différencie encore les résultats, et la responsabilité peut être graduelle.",
+            "seeds": {
+              "source": "logical_reasoning",
+              "index": 3,
+              "excerpt": "Si l'action naît des circonstances, personne n'est l'auteur de ses résultats",
+              "strength": 0.8,
+              "nature": "contradiction"
+            },
+            "alternative_conclusion": "Le mérite est partiel plutôt qu'illusoire : l'inégalité peut être corrigée sans être entièrement privée de justification."
+          },
+          {
+            "counterargument": "Le confucianisme n'a pas seulement justifié l'inégalité : par les examens impériaux, il a aussi ouvert une mobilité sociale réelle, ce qui contredit l'idée d'un système qui ne sert qu'à légitimer les dominants.",
+            "seeds": {
+              "source": "blind_spot",
+              "index": 0,
+              "excerpt": "Les lectures concurrentes du Zhuangzi et du confucianisme",
+              "strength": 0.6,
+              "nature": "contradiction"
+            },
+            "alternative_conclusion": "Le modèle confucéen est ambivalent : il a servi à la fois de justification et d'instrument d'ouverture sociale."
+          },
+          {
+            "counterargument": "Deux cas choisis (Kennard et les banquiers de 2008) ne démontrent pas une règle générale : des systèmes judiciaires et des contextes très différents peuvent produire des écarts de traitement sans que le pouvoir fabrique du mérite.",
+            "seeds": {
+              "source": "premisse",
+              "index": 2,
+              "excerpt": "Chance, circonstances et privilège pèsent plus que la culture morale",
+              "strength": 0.7,
+              "nature": "contradiction"
+            },
+            "alternative_conclusion": "Les écarts de traitement relèvent de mécanismes judiciaires spécifiques, qui ne suffisent pas à invalider l'idée de mérite."
+          }
+        ]
+      },
+      "forme": {
+        "emotional_register": [
+          {
+            "id": "er_0",
+            "emotion": "indignation",
+            "how": "Le contraste entre Alvin Kennard, condamné à perpétuité pour 50,75 $, et les banquiers de 2008, presque tous épargnés, est chiffré et mis en scène.",
+            "effect": "Le lecteur est prêt à voir dans le mérite un récit qui masque des rapports de pouvoir.",
+            "seeds": {
+              "source": "important_fact",
+              "index": 3,
+              "excerpt": "le revenu et le niveau d'éducation des parents prédisent en partie ceux des enfants",
+              "strength": 0.4,
+              "nature": "illustration"
+            }
+          },
+          {
+            "id": "er_1",
+            "emotion": "soulagement",
+            "how": "Les paraboles (la tortue dans la boue, le vent de Liezi) et la fin sur un monde « libéré du fantasme cruel » offrent une image apaisante de l'absence de mérite.",
+            "effect": "Le lecteur est disposé à accueillir l'idée qu'on peut cesser de se juger à l'aune de ses réussites.",
+            "seeds": {
+              "source": "context",
+              "index": 1,
+              "excerpt": "La méritocratie est un thème récurrent du débat public contemporain, sur l'école, l'emploi et les inégalités.",
+              "strength": 0.5,
+              "nature": "inference"
+            }
+          }
+        ],
+        "cui_bono": [
+          {
+            "id": "cb_0",
+            "beneficiary": "La lecture daoïste du Zhuangzi défendue par l'autrice",
+            "explanation": "Le cadrage fait du confucianisme un adversaire unique et du Zhuangzi la seule réponse. Cela renforce l'approche néo-daoïste de l'autrice, sans passer par les débats savants.",
+            "seeds": {
+              "source": "important_fact",
+              "index": 0,
+              "excerpt": "seuls les sept « chapitres intérieurs » sont généralement attribués à Zhuangzi lui-même",
+              "strength": 0.6,
+              "nature": "specification"
+            }
+          },
+          {
+            "id": "cb_1",
+            "beneficiary": "Les positions critiques envers la méritocratie et les inégalités",
+            "explanation": "L'argument donne une assise philosophique ancienne aux critiques actuelles du mérite. Ces positions y gagnent en profondeur historique, sans que les défenses du mérite soient discutées.",
+            "seeds": {
+              "source": "context",
+              "index": 3,
+              "excerpt": "Des philosophes comme John Rawls ou Michael Sandel ont déjà questionné la place du mérite",
+              "strength": 0.5,
+              "nature": "contradiction"
+            }
+          }
+        ],
+        "cadrage": {
+          "title_analysis": [
+            {
+              "label": "Affirmation",
+              "observation": "Le titre énonce en trois mots une thèse absolue, sans nuance ni formulation conditionnelle."
+            },
+            {
+              "label": "Généralisation",
+              "observation": "« No one » englobe tous les individus, alors que le corps du texte part d'un débat entre deux écoles chinoises anciennes."
+            }
+          ],
+          "body": "L'article adopte l'angle de l'histoire des idées : il oppose la doctrine confucéenne du mérite moral à la critique daoïste de Zhuangzi. Il met au centre l'idée que l'agir naît des circonstances plutôt que d'une volonté isolée. Le registre est celui de l'essai philosophique, fait de paraboles et de concepts chinois, avec quelques exemples contemporains. L'autrice parle depuis la philosophie chinoise comparée, en défendant une lecture daoïste de la méritocratie moderne."
+        }
+      }
+    },
+    "annotations": {
+      "facts_vs_opinions": {
+        "claims_and_sources": [
+          {
+            "id": "claim_0",
+            "quote": "Confucius (c551-c479 BCE) lived during the late Zhou dynasty, a time of intense political conflict between rival feudal lords.",
+            "presentation": "presented_as_established_fact",
+            "proves": {
+              "type": "observation",
+              "label": "Institutions",
+              "strength": 0.3,
+              "nature": "nuance"
+            },
+            "explanation": "Datation et contexte admis par l'historiographie, que l'article donne sans citer de source.",
+            "external_sources": [
+              {
+                "name": "Stanford Encyclopedia of Philosophy, entrée « Confucius »",
+                "supports": "validates",
+                "evidence_type": "academic"
+              },
+              {
+                "name": "Encyclopaedia Britannica, entrée « Confucius »",
+                "supports": "validates",
+                "evidence_type": "academic"
+              }
+            ],
+            "confidence": 92,
+            "confidence_label": "consensual"
+          },
+          {
+            "id": "claim_1",
+            "quote": "‘Meritocracy’ itself might be a relatively new word, dating back to Michael Young’s coinage in the 1950s",
+            "presentation": "presented_as_established_fact",
+            "proves": {
+              "type": "observation",
+              "label": "Cadrage",
+              "strength": 0.6,
+              "nature": "nuance"
+            },
+            "explanation": "La date du mot est exacte, mais l'article ne dit pas que Young l'employait de façon satirique.",
+            "external_sources": [
+              {
+                "name": "Michael Young, The Rise of the Meritocracy (1958)",
+                "supports": "validates",
+                "evidence_type": "academic"
+              },
+              {
+                "name": "Oxford English Dictionary, entrée « meritocracy »",
+                "supports": "validates",
+                "evidence_type": "academic"
+              }
+            ],
+            "confidence": 90,
+            "confidence_label": "true"
+          },
+          {
+            "id": "claim_2",
+            "quote": "In 1983, a man from Alabama named Alvin Kennard stole $50.75 from a bakery. He was given a life sentence and released in 2019.",
+            "presentation": "presented_as_established_fact",
+            "proves": {
+              "type": "emotional_register",
+              "label": "indignation",
+              "strength": 0.7,
+              "nature": "illustration"
+            },
+            "explanation": "Le cas est présenté sans source ni détail du dossier judiciaire (antécédents, législation sur les récidivistes).",
+            "external_sources": [
+              {
+                "name": "Presse américaine sur l'affaire Alvin Kennard (Alabama)",
+                "supports": "validates",
+                "evidence_type": "media"
+              },
+              {
+                "name": "Equal Justice Initiative",
+                "supports": "neutral",
+                "evidence_type": "testimony"
+              }
+            ],
+            "confidence": 72,
+            "confidence_label": "likely true"
+          },
+          {
+            "id": "claim_3",
+            "quote": "Now, as in Zhuangzi’s time, luck, circumstance and privilege do far more to determine who ends up in power than moral cultivation ever could.",
+            "presentation": "opinion_stated_as_fact",
+            "proves": {
+              "type": "observation",
+              "label": "Empirie",
+              "strength": 0.7,
+              "nature": "contradiction"
+            },
+            "explanation": "L'affirmation générale n'est appuyée que par deux cas, alors que les études de mobilité sociale décrivent un lien seulement partiel.",
+            "external_sources": [
+              {
+                "name": "Études de mobilité intergénérationnelle (Chetty et al.)",
+                "supports": "contradicts",
+                "evidence_type": "academic"
+              },
+              {
+                "name": "OCDE, « A Broken Social Elevator? »",
+                "supports": "neutral",
+                "evidence_type": "official_data"
+              }
+            ],
+            "confidence": 35,
+            "confidence_label": "likely false"
+          }
+        ]
+      },
+      "biases_and_focus": {
+        "biases_and_rhetoric": [
+          {
+            "id": "bias_0",
+            "quote": "Only one mid-level banker went to prison (for 30 months) for mismarking securities.",
+            "item_type": "bias",
+            "label": "comparaison de deux cas choisis",
+            "effect": "Remarquez comment l'opposition entre un petit vol puni à vie et une crise presque impunie rend l'injustice du système évidente, sans que d'autres cas soient montrés.",
+            "proves": {
+              "type": "emotional_register",
+              "label": "indignation",
+              "strength": 0.7,
+              "nature": "illustration"
+            }
+          },
+          {
+            "id": "bias_1",
+            "quote": "Zhi and Confucius are both thieves: one of goods, the other of names.",
+            "item_type": "bias",
+            "label": "parallèle imagé",
+            "effect": "Remarquez comment la formule met sur le même plan un bandit et un sage, ce qui rend la critique du confucianisme plus tranchante.",
+            "proves": {
+              "type": "cui_bono",
+              "label": "La lecture daoïste du Zhuangzi défendue par l'autrice",
+              "strength": 0.5,
+              "nature": "illustration"
+            }
+          },
+          {
+            "id": "bias_2",
+            "quote": "And if no one is self-made, then inequality has no foundation.",
+            "item_type": "fallacy",
+            "label": "saut de « conditionné » à « sans fondement »",
+            "effect": "Remarquez comment on passe d'un effort influencé par les circonstances à une absence totale de justification, sans étape intermédiaire pour les degrés.",
+            "proves": {
+              "type": "observation",
+              "label": "Empirie",
+              "strength": 0.6,
+              "nature": "nuance"
+            }
+          }
+        ],
+        "focus": {
+          "quote": "Without a self that can fully own its outcomes, social and political inequality loses its moral engine.",
+          "proves": {
+            "type": "observation",
+            "label": "Débat",
+            "strength": 0.6,
+            "nature": "contradiction"
+          },
+          "analysis": "La phrase relie l'absence d'auteur individuel de ses actes à la perte de toute légitimité de l'inégalité. Elle sous-entend que le mérite n'a aucune part propre, et laisse de côté les degrés de responsabilité et les défenses du mérite. Si l'effort reste en partie personnel, que reste-t-il alors de cette justification ?"
+        }
+      }
+    },
+    "deontology": {
+      "violations": [
+        {
+          "id": "",
+          "category": "lying_by_omission",
+          "label": "Lying by Omission",
+          "severity": "significant",
+          "status": "caution",
+          "evidence": "‘Meritocracy’ itself might be a relatively new word, dating back to Michael Young’s coinage in the 1950s",
+          "explanation": "L'omission du sens satirique de Young nuance l'usage du terme, sans inverser le sens de l'article."
+        },
+        {
+          "id": "",
+          "category": "false_statistics",
+          "label": "False Statistics",
+          "severity": "significant",
+          "status": "caution",
+          "evidence": "Only one mid-level banker went to prison (for 30 months) for mismarking securities.",
+          "explanation": "Deux cas choisis, sans source ni base de comparaison, servent à généraliser une impunité du pouvoir."
+        }
+      ],
+      "verdict": {
+        "overall": "passable",
+        "editorial_note": "Sourcer les chiffres sur Alvin Kennard et la crise de 2008, et signaler que Young employait « méritocratie » de façon satirique."
+      },
+      "summary": "Aucun manquement grave n'a été relevé, mais deux points appellent la prudence : des chiffres non sourcés et deux cas choisis pour généraliser, ainsi qu'une omission de contexte sur l'origine du mot « méritocratie »."
+    },
+    "review": {
+      "dimensions": [
+        {
+          "dimension": "source_rigor",
+          "label": "Source Rigor",
+          "score": 2,
+          "rationale": "L'essai s'appuie sur des textes primaires (Mencius, Xunzi, Zhuangzi) mais le cas de Kennard et celui des banquiers de 2008 sont donnés sans source (« In 1983, a man from Alabama named Alvin Kennard stole $50.75 from a bakery »). Aucune étude de mobilité sociale n'est citée et le recueil du Zhuangzi est traité comme un bloc, ce qui limite la solidité de l'appareil de sources.",
+          "lesson": "Vérifier que chaque cas chiffré renvoie à une source identifiable avant de le tenir pour représentatif."
+        },
+        {
+          "dimension": "factual_accuracy",
+          "label": "Factual Accuracy",
+          "score": 3,
+          "rationale": "Les datations et le contexte historique sont admis (Confucius, confidence 92 ; le mot « méritocratie » daté des années 1950, confidence 90). En revanche, l'affirmation « luck, circumstance and privilege do far more to determine who ends up in power than moral cultivation ever could » est présentée comme un fait, avec une confidence de 35 et des études de mobilité qui décrivent un lien seulement partiel.",
+          "lesson": "Distinguer les faits datés et vérifiables des affirmations générales présentées comme des évidences."
+        },
+        {
+          "dimension": "reasoning_structure",
+          "label": "Reasoning Structure",
+          "score": 2,
+          "rationale": "La chaîne est lisible, mais plusieurs étapes sont fragiles : l'analogie entre confucianisme et méritocratie moderne (l1) et le passage de « l'effort est conditionné » à « l'inégalité n'a pas de fondement » (l4, repris dans « And if no one is self-made, then inequality has no foundation »). Deux cas contrastés servent aussi à généraliser (l3), sans prise en compte des degrés de responsabilité.",
+          "lesson": "Repérer les sauts entre « conditionné » et « sans valeur » : demander si l'argument admet des degrés."
+        },
+        {
+          "dimension": "approach_transparency",
+          "label": "Approach Transparency",
+          "score": 2,
+          "rationale": "L'autrice défend une lecture daoïste mais ne signale pas les limites de sa démarche : les implicites ia1 à ia4 restent tus, dont l'unité du Zhuangzi et la portée de l'analogie entre époques. L'objection selon laquelle Zhuangzi serait trop pessimiste est écartée en un court paragraphe (emphasis).",
+          "lesson": "Chercher ce que l'auteur tient pour acquis et qu'il ne dit pas avant d'accepter sa conclusion."
+        },
+        {
+          "dimension": "context_completeness",
+          "label": "Context & Completeness",
+          "score": 2,
+          "rationale": "Le texte omet l'origine satirique du mot chez Michael Young, les examens impériaux, les débats de Rawls et Sandel et les données de mobilité sociale (blind_spots b2 et b3). Les paraboles occupent plus de place que les arguments empiriques, qui tiennent en un seul exemple chiffré.",
+          "lesson": "Comparer la place accordée à l'illustration et à la preuve pour mesurer ce qui porte vraiment l'argument."
+        },
+        {
+          "dimension": "treatment_fairness",
+          "label": "Treatment Fairness",
+          "score": 2,
+          "rationale": "Le confucianisme est réduit à un adversaire unique, et la formule « Zhi and Confucius are both thieves: one of goods, the other of names » met sur le même plan un bandit et un sage. Les défenses contemporaines du mérite ne sont pas représentées, ce qui aplatit un débat plus nuancé.",
+          "lesson": "Vérifier si la position adverse est présentée dans sa version la plus solide ou seulement dans sa version la plus facile à réfuter."
+        },
+        {
+          "dimension": "clarity",
+          "label": "Clarity",
+          "score": 4,
+          "rationale": "L'essai est construit autour de paraboles et d'exemples concrets (la tortue, le brigand, Kennard) qui ancrent des concepts chinois abstraits pour un lecteur non spécialiste. Le titre « No one is self-made » est cependant plus absolu que le corps du texte (title_analysis, généralisation).",
+          "lesson": "Se méfier d'un titre plus tranché que le texte et lire l'argument avant de retenir la formule."
+        },
+        {
+          "dimension": "angle_originality",
+          "label": "Angle & Originality",
+          "score": 4,
+          "rationale": "Mobiliser Zhuangzi pour critiquer la méritocratie moderne offre un angle peu courant, qui relie l'histoire des idées à un débat public actuel. Cet angle est affaibli par l'absence des critiques déjà formulées par Rawls et Sandel (observation o3), qui relativise la nouveauté présentée.",
+          "lesson": "Apprécier l'originalité d'un angle en le situant par rapport aux débats déjà existants."
+        }
+      ],
+      "verdict": {
+        "quality": "adequate",
+        "reading_recommendation": "with_reservations",
+        "for_whom": "Lecteur curieux de philosophie, familier du débat sur la méritocratie, qui veut découvrir une lecture daoïste et saura la confronter aux défenses contemporaines du mérite.",
+        "payoff": "Vous découvrez une critique originale du mérite, nourrie de paraboles chinoises, et vous repérez le passage de « l'effort est conditionné » à « l'inégalité n'a aucun fondement ».",
+        "signature_move": "L'essai philosophique par paraboles : des récits anciens et deux cas contrastés portent la thèse, plus que des données, au prix d'un saut entre « conditionné » et « sans fondement ».",
+        "main_blind_side": "L'essai ne dit rien des examens impériaux ni des défenses actuelles du mérite, ce qui laisse penser que la thèse est construite en écartant ses meilleurs contradicteurs.",
+        "further_resource": {
+          "title": "La Tyrannie du mérite : Que faisons-nous du bien commun ?",
+          "source": "Michael J. Sandel, Albin Michel",
+          "media_type": "book",
+          "why_explore": "Sandel critique la méritocratie tout en examinant ses effets et ses défenses, ce qui permet de confronter la thèse de l'essai à un regard plus nuancé.",
+          "url": null
+        },
+        "summary": "Lecture avec réserves pour qui s'intéresse à la philosophie du mérite : l'essai offre un angle original et des paraboles parlantes, mais sa conclusion dépasse ce que ses deux cas et ses paraboles établissent."
+      }
+    },
+    "blend": {
+      "patterns": [
+        {
+          "text": "Le saut de « conditionné » à « sans fondement » est un trou logique que la rhétorique ne comble pas mais habille. La formule « And if no one is self-made, then inequality has no foundation » passe sans nuance de degrés, et la phrase focale reprend ce même raccourci en lui donnant force de conclusion.",
+          "layers": [
+            "logic",
+            "probe"
+          ],
+          "references": [
+            "lr_3",
+            "bias_2",
+            "focus",
+            "ia_1"
+          ]
+        },
+        {
+          "text": "La force du récit vient de deux cas choisis pour leur contraste (Kennard, banquiers de 2008) : le registre indigné les met en scène, le sourçage reste absent, et ils servent de preuve à une règle générale. Le mécanisme est celui de l'illustration qui tient lieu de démonstration, relevé aussi côté éthique pour les chiffres non sourcés.",
+          "layers": [
+            "logic",
+            "rhetoric",
+            "probe",
+            "ethics"
+          ],
+          "references": [
+            "pr_2",
+            "lr_2",
+            "er_0",
+            "bias_0",
+            "claim_2"
+          ]
+        },
+        {
+          "text": "L'affirmation générale sur la chance et le privilège est présentée comme un fait alors que sa confiance est faible (35) et que les études de mobilité décrivent un lien seulement partiel. Le texte s'appuie sur des paraboles plutôt que sur ces données, d'où la note basse en rigueur des sources.",
+          "layers": [
+            "logic",
+            "probe",
+            "review"
+          ],
+          "references": [
+            "pr_2",
+            "pr_3",
+            "obs_3",
+            "claim_3",
+            "bs_2"
+          ]
+        },
+        {
+          "text": "Le cadrage fait du confucianisme un adversaire unique et du Zhuangzi la seule réponse, ce qui sert la lecture daoïste de l'autrice. Ce cadrage repose sur l'omission des examens impériaux, des défenses du mérite (Rawls, Sandel) et des lectures savantes concurrentes, autant d'angles morts qui auraient compliqué l'opposition.",
+          "layers": [
+            "logic",
+            "rhetoric",
+            "review"
+          ],
+          "references": [
+            "cb_0",
+            "cb_1",
+            "bs_0",
+            "bs_1",
+            "obs_2",
+            "obs_4"
+          ]
+        },
+        {
+          "text": "Le texte lie Zhuangzi à une pensée unique sans signaler que seuls les chapitres intérieurs lui sont attribués, alors que le brigand Zhi, pilier de la critique, vient d'un autre chapitre. L'hypothèse d'unité de l'œuvre porte ainsi la parabole la plus tranchante, et l'implicite n'est pas dit au lecteur.",
+          "layers": [
+            "logic",
+            "probe",
+            "review"
+          ],
+          "references": [
+            "ia_3",
+            "obs_1",
+            "bias_1",
+            "cb_0"
+          ]
+        },
+        {
+          "text": "L'omission du sens satirique du mot « méritocratie » chez Young coïncide avec un cadrage qui fait du concept l'héritier d'une doctrine ancienne. Ce silence, qualifié de mensonge par omission par l'éthique, enlève au lecteur un indice sur la portée critique du terme.",
+          "layers": [
+            "logic",
+            "probe",
+            "ethics"
+          ],
+          "references": [
+            "obs_0",
+            "claim_1",
+            "ia_0",
+            "lr_0"
+          ]
+        },
+        {
+          "text": "Les objections les plus fortes (degrés de responsabilité, risques d'un monde sans mérite) sont écartées ou non traitées, et la réserve sur le pessimisme de Zhuangzi est balayée en un paragraphe. Cette absence de la version solide de l'adversaire pèse à la fois sur l'équité de traitement et sur la transparence de la démarche.",
+          "layers": [
+            "logic",
+            "review"
+          ],
+          "references": [
+            "ia_2",
+            "bs_3",
+            "lr_3",
+            "bs_1"
+          ]
+        }
+      ]
+    },
+    "distill": {
+      "points": [
+        {
+          "text": "Le raisonnement central glisse de « conditionné » à « sans fondement » sans passer par les degrés, et la phrase focale en fait une conclusion. Les deux cas choisis pour leur contraste (Kennard, les banquiers de 2008) tiennent lieu de démonstration, sans source, et la confiance dans l'affirmation sur la chance reste faible.",
+          "references": [
+            "lr_3",
+            "bias_2",
+            "focus",
+            "ia_1",
+            "pr_2",
+            "lr_2",
+            "er_0",
+            "bias_0",
+            "claim_2",
+            "pr_3",
+            "obs_3",
+            "claim_3",
+            "bs_2"
+          ]
+        },
+        {
+          "text": "Le cadrage fait du confucianisme l'adversaire unique et du Zhuangzi la seule réponse. Il écarte les examens impériaux, les défenses du mérite (Rawls, Sandel) et les lectures savantes concurrentes, et il en laisse aussi la version solide hors champ : degrés de responsabilité, risques d'un monde sans mérite.",
+          "references": [
+            "cb_0",
+            "cb_1",
+            "bs_0",
+            "bs_1",
+            "obs_2",
+            "obs_4",
+            "ia_2",
+            "bs_3",
+            "lr_3"
+          ]
+        },
+        {
+          "text": "Le silence sur le sens satirique de « méritocratie » chez Young, que l'éthique qualifie de mensonge par omission, retire au lecteur un indice sur la portée critique du terme. Ce silence coïncide avec un cadrage qui en fait l'héritier d'une doctrine ancienne.",
+          "references": [
+            "obs_0",
+            "claim_1",
+            "ia_0",
+            "lr_0"
+          ]
+        },
+        {
+          "text": "Le texte présente le Zhuangzi comme une pensée unique sans dire que seuls les chapitres intérieurs lui sont attribués. La parabole du brigand Zhi, la plus tranchante, vient d'un autre chapitre : l'hypothèse d'unité de l'œuvre la porte sans être énoncée.",
+          "references": [
+            "ia_3",
+            "obs_1",
+            "bias_1",
+            "cb_0"
+          ]
+        }
+      ],
+      "open_questions": [
+        "Quelle part de la mobilité sociale s'explique réellement par la chance et le privilège, et non par l'effort ?",
+        "Que changerait au raisonnement la prise en compte des défenses modernes du mérite, comme celles de Rawls ou de Sandel ?",
+        "Quels passages du Zhuangzi relèvent des chapitres intérieurs, et que devient la critique du mérite sans les autres ?"
+      ]
+    },
+    "guide": {
+      "pre_reading": [
+        "Repérez dès le départ que l'essai veut montrer que personne ne se fait tout seul, et demandez-vous ce qu'il faudrait pour que cette idée tienne.",
+        "Gardez en tête que l'autrice défend une lecture daoïste : les récits anciens servent ici d'argument, pas de simple décor.",
+        "Rappelez-vous que le mot « méritocratie » a une histoire et que le mérite a des défenseurs sérieux : cela aide à jauger ce que le texte laisse de côté."
+      ],
+      "watch_out": {
+        "items": [
+          {
+            "id": "w1",
+            "text": "Le raisonnement passe de « l'effort dépend de circonstances » à « l'inégalité n'a aucun fondement » comme si c'était la même chose. Demandez-vous si l'argument admet des degrés.",
+            "references": [
+              "lr_3",
+              "bias_2",
+              "ia_1"
+            ]
+          },
+          {
+            "id": "w2",
+            "text": "Deux cas choisis pour leur contraste servent de preuve générale, sans source identifiable. Une illustration frappante ne remplace pas des données sur la mobilité sociale.",
+            "references": [
+              "pr_2",
+              "lr_2",
+              "claim_2"
+            ]
+          },
+          {
+            "id": "w3",
+            "text": "Le titre est plus absolu que le texte, et le cadrage oppose un seul adversaire, le confucianisme, à une seule réponse, le Zhuangzi. Les examens impériaux et les défenses modernes du mérite n'apparaissent pas.",
+            "references": [
+              "cb_0",
+              "cb_1",
+              "bs_0",
+              "bs_1"
+            ]
+          },
+          {
+            "id": "w4",
+            "text": "Le Zhuangzi est présenté comme une pensée d'un seul bloc, alors que ses chapitres n'ont pas tous la même origine. La parabole la plus tranchante repose sur cette unité, qui n'est pas énoncée.",
+            "references": [
+              "ia_3",
+              "obs_1",
+              "bias_1"
+            ]
+          },
+          {
+            "id": "w5",
+            "text": "L'affirmation sur le poids de la chance et du privilège est présentée comme un fait établi, alors que les études de mobilité décrivent un lien seulement partiel.",
+            "references": [
+              "claim_3",
+              "obs_3",
+              "bs_2"
+            ]
+          }
+        ]
+      },
+      "after_reading": [
+        "Retenez la distinction entre « conditionné » et « sans valeur » : l'un n'entraîne pas automatiquement l'autre.",
+        "Cherchez des données de mobilité sociale pour vérifier ce que les paraboles et les deux cas ne prouvent pas seuls.",
+        "Confrontez la thèse aux défenses actuelles du mérite, par exemple chez Rawls ou Sandel, avant de vous faire un avis.",
+        "Lisez les paraboles comme des illustrations d'une lecture possible du Zhuangzi, pas comme sa seule interprétation."
+      ],
+      "title_note": "Le titre énonce une règle sans exception, plus tranchée que ce que le texte établit réellement.",
+      "perspective": {
+        "framing": "L'essai aborde le mérite par la philosophie daoïste, en faisant du confucianisme son contrepoint et des paraboles son matériau principal. Le registre est indigné, et l'angle vise à défaire l'idée que l'on se fait seul.",
+        "blind_spots": "Le texte ne dit rien des examens impériaux ni des défenses contemporaines du mérite, pas plus que de l'origine satirique du mot « méritocratie ». Les données de mobilité sociale, qui permettraient de mesurer la part de la chance, restent absentes.",
+        "balance": "Un essai d'opinion défend un point de vue et n'a pas à présenter toutes les positions, et un format court ne peut pas tout couvrir. Ces limites sont réelles, mais elles pèsent surtout si l'on prend l'essai pour une démonstration plutôt que pour un plaidoyer."
+      }
+    },
+    "core_elements": {
+      "elements": [
+        {
+          "statement": "La méritocratie et l'idée que le succès est mérité reposent sur un agent supposé auteur de ses résultats, que Zhuangzi conteste.",
+          "kind": "affirmation",
+          "centrality": 5,
+          "seeds": {
+            "source": "logical_reasoning",
+            "index": 3,
+            "excerpt": "Si l'action naît des circonstances, personne n'est l'auteur de ses résultats, donc l'inégalité n'a pas de fondement.",
+            "strength": 0.8,
+            "nature": "inference"
+          }
+        },
+        {
+          "statement": "Le confucianisme justifie l'inégalité économique et politique par l'effort moral individuel, d'où une analogie avec la méritocratie moderne.",
+          "kind": "angle",
+          "centrality": 4,
+          "seeds": {
+            "source": "premisse",
+            "index": 0,
+            "excerpt": "Le confucianisme justifie l'inégalité par l'effort moral individuel, à partir d'une égalité de capacité à la naissance.",
+            "strength": 0.8,
+            "nature": "specification"
+          }
+        },
+        {
+          "statement": "Chance, circonstances et privilège pèsent plus que la vertu dans l'accès au pouvoir, illustrés par Kennard et les banquiers de 2008.",
+          "kind": "fait",
+          "centrality": 3,
+          "seeds": {
+            "source": "premisse",
+            "index": 2,
+            "excerpt": "Chance, circonstances et privilège pèsent plus que la culture morale dans l'accès au pouvoir.",
+            "strength": 0.7,
+            "nature": "illustration"
+          }
+        },
+        {
+          "statement": "Classer les gens selon la vertu crée une aliénation et pousse à l'auto-exploitation, y compris dans la culture du « hustle » actuelle.",
+          "kind": "enjeu",
+          "centrality": 3,
+          "seeds": {
+            "source": "premisse",
+            "index": 1,
+            "excerpt": "Zhuangzi nie qu'on puisse mesurer et classer la valeur morale de façon stable.",
+            "strength": 0.5,
+            "nature": "inference"
+          }
+        },
+        {
+          "statement": "L'essai s'appuie surtout sur des paraboles et laisse de côté les défenses du mérite, les données empiriques et les lectures concurrentes.",
+          "kind": "angle",
+          "centrality": 2,
+          "seeds": {
+            "source": "blind_spot",
+            "index": 1,
+            "excerpt": "Les défenses contemporaines de la méritocratie",
+            "strength": 0.6,
+            "nature": "specification"
+          }
+        }
+      ]
+    }
+  },
+  "presentation": {
+    "caption": "Dire « je le mérite », est-ce dire « j'en suis l'auteur » ? Tout dépend de ce qu'on appelle mériter.\n\nDans « No one is self-made », publié par Aeon, la philosophe Christine Abigail L Tan défend que personne ne se fait tout seul. Elle rapproche la méritocratie du confucianisme, qui justifie l'inégalité par l'effort moral, et appuie sa critique sur le penseur daoïste Zhuangzi.\n\nCe carrousel suit le raisonnement de l'article, le teste sur une parabole, sort ensuite du texte avec deux objections possibles, puis propose trois principes pour tenir compte des conditions sans écarter l'effort.\n\nL'arbitrage : reconnaître à l'effort une part, ou aucune. À chacun de voir ce que « mériter » veut dire.\n\nOn sélectionne, on éclaire, vous jugez. Enregistrez et partagez ce carrousel.\n\n#mérite #philosophie #inégalités #lecturecritique",
+    "axe": {
+      "title": "Embaucher sur le CV ou sur un test anonyme",
+      "variable": "Que reste-t-il à reconnaître à l'effort ?",
+      "position1": "L'effort reste une part du mérite",
+      "position2": "L'effort ne mérite rien en propre",
+      "thesis": "Personne ne se fait tout seul ; sans cela, l'inégalité n'a pas de fondement.",
+      "premise": "Dire « je le mérite », c'est dire « j'en suis l'auteur »."
+    },
+    "hook": {
+      "title": "Dire « je le mérite », c'est dire : j'en suis l'auteur.",
+      "promise": "",
+      "signature": "Christine Abigail L Tan",
+      "article_title": "No one is self-made",
+      "article_ref": "Aeon · essai",
+      "tagline": "Que reste-t-il du mérite, si nul ne se fait seul ?\n**à vous de trancher**."
+    },
+    "constat": null,
+    "these": null,
+    "angle_mort": null,
+    "depassement": null,
+    "resume": {
+      "title": "Le **mérite** et l'effort",
+      "lead": "Selon l'autrice, **personne ne se fait seul** : l'inégalité perd son fondement moral.",
+      "rows": [
+        {
+          "label": "Le constat",
+          "text": "L'article lie la **méritocratie** au confucianisme, doctrine qui justifie l'inégalité par l'effort moral.",
+          "icon": ""
+        },
+        {
+          "label": "L'explication",
+          "text": "Pour le daoïste Zhuangzi, **l'action naît des circonstances** : nul n'est seul auteur de ses résultats.",
+          "icon": ""
+        },
+        {
+          "label": "La solution",
+          "text": "Cesser de classer les gens et s'attacher aux **conditions** qui rendent l'épanouissement possible.",
+          "icon": ""
+        },
+        {
+          "label": "Ce qui est en jeu",
+          "text": "Dans la **méritocratie**, la place est lue comme la **valeur d'une personne**, jusqu'à l'épuisement de soi.",
+          "icon": ""
+        }
+      ],
+      "reflex": {
+        "lens": "Sources",
+        "question": "Quels textes l'article cite-t-il sur le confucianisme ?",
+        "here": "Dans « Le constat », cherchez sur quoi repose le rapprochement."
+      }
+    },
+    "logique": {
+      "title": "De l'effort **au vent**",
+      "lead": "Si l'action naît des **circonstances**, que devient l'effort ?",
+      "cards": [
+        {
+          "tag": "L'**effort** moral",
+          "claim": "Le confucianisme tient l'inégalité pour **juste** quand elle suit l'effort moral",
+          "clue": "Les textes de **Mencius** et de Xunzi, cités par l'autrice"
+        },
+        {
+          "tag": "Le **brigand** Zhi",
+          "claim": "Zhuangzi : la **réussite** ne prouve pas la vertu, elle suit le **pouvoir**",
+          "clue": "Un petit voleur est arrêté, un grand voleur devient **souverain**"
+        },
+        {
+          "tag": "Le **vent** porteur",
+          "claim": "Santé, temps, appuis inégaux avant tout effort : **nul n'est seul auteur**",
+          "clue": "Liezi glisse dans l'air mais **dépend** du vent"
+        }
+      ],
+      "reflex": {
+        "lens": "Logique",
+        "question": "Conditionné, l'effort perd-il toute valeur morale ?",
+        "here": "Le passage de « l'effort dépend du vent » à « nul n'est l'auteur »."
+      }
+    },
+    "moment": {
+      "title": "Liezi et le **vent**",
+      "lead": "Une parabole du premier chapitre du Zhuangzi, lue comme **image** du succès.",
+      "quote": "What looks like self-propelled success is always carried by **social, material and historical currents** that have no individual author.",
+      "reading": "**Liezi**, philosophe mythique, vole sans effort mais dépend du **vent** : **nul n'est seul auteur** de ce qu'il obtient.",
+      "reflex": {
+        "lens": "Cadrage",
+        "question": "Une image de vent suffit-elle à décrire une réussite réelle ?",
+        "here": "La parabole montre un seul cas imaginaire : l'autrice en tire une règle pour tous."
+      }
+    },
+    "solution": {
+      "title": "Quatre axes **hors du mérite**",
+      "lead": "Ce que l'autrice propose **à la place du mérite**.",
+      "rows": [
+        {
+          "label": "Lâcher le mérite",
+          "text": "Renoncer à l'**obsession du mérite**, économique ou moral",
+          "icon": ""
+        },
+        {
+          "label": "Effort et conditions",
+          "text": "**L'effort** est co-produit par les circonstances, non par une volonté seule",
+          "icon": ""
+        },
+        {
+          "label": "Place et valeur",
+          "text": "Ne pas lire **une place dans le monde** comme la valeur d'une personne",
+          "icon": ""
+        },
+        {
+          "label": "Soutien",
+          "text": "Faire du **soutien et du soin** une priorité institutionnelle",
+          "icon": ""
+        }
+      ],
+      "reflex": {
+        "lens": "Angles morts",
+        "question": "Que dit l'article de l'effort à conditions proches ?",
+        "here": "Les axes parlent de conditions ; aucun ne dit ce qui reste à l'effort."
+      }
+    },
+    "limites": {
+      "title": "Les objections **possibles**",
+      "lead": "Deux réserves sur **l'abandon du mérite**.",
+      "cards": [
+        {
+          "claim": "L'essai ne dit rien de **l'effort** à conditions égales",
+          "detail": "Deux élèves du même milieu travaillent différemment : l'essai n'en dit rien",
+          "clue": "**Insee** : enquêtes sur les parcours scolaires et professionnels selon le milieu d'origine",
+          "icon": ""
+        },
+        {
+          "claim": "Sans mérite, qui décide de qui est **payé ou promu** ?",
+          "detail": "L'essai propose du soutien, pas de règle de paie ni de promotion",
+          "clue": "**Cour des comptes** : évaluations de dispositifs de rémunération et de promotion dans le service public",
+          "icon": ""
+        }
+      ],
+      "reflex": {
+        "lens": "Causalité",
+        "question": "À conditions égales, qu'est-ce qui sépare deux efforts ?",
+        "here": "Les deux élèves : cherchez ce qui explique l'écart hors conditions."
+      }
+    },
+    "leviers": {
+      "title": "Trois **principes**",
+      "lead": "Pour décider qui est payé ou promu : effort et résultat comptent",
+      "levers": [
+        {
+          "title": "Regarder le **parcours**",
+          "detail": "La décision lit le chemin suivi, en plus du résultat obtenu",
+          "note": null
+        },
+        {
+          "title": "Tenir compte du **départ**",
+          "detail": "Un même résultat se lit au regard des conditions dans lesquelles il est obtenu",
+          "note": null
+        },
+        {
+          "title": "Garder une **part** du résultat",
+          "detail": "Le résultat pèse dans la décision, sans la décider seul",
+          "note": null
+        }
+      ],
+      "reflex": {
+        "lens": "Équilibre",
+        "question": "Qu'entend-on par conditions d'obtention du résultat ?",
+        "here": "Santé, temps, stabilité, entourage : ce qui précède tout effort."
+      }
+    },
+    "boussole": {
+      "title": "L'effort mérite-t-il d'être reconnu ?",
+      "options": [
+        {
+          "question": "Tout est **reçu** ?",
+          "pro": "Réussir ne dit plus ce que **vaut** une personne",
+          "con": "Personne n'a de raison de **se donner** du mal"
+        },
+        {
+          "question": "L'effort **compte** ?",
+          "pro": "Qui a beaucoup plus travaillé est **reconnu** pour cela",
+          "con": "Un effort se **mesure** mal : il dépend de l'entourage"
+        }
+      ],
+      "lead": "À résultat égal, **l'effort** doit-il peser ?",
+      "pole1": "Aucune part à l'effort",
+      "pole2": "Une part à l'effort",
+      "premise": {
+        "title": "Qu'est-ce que **mériter** ?",
+        "text": "Mériter suppose d'être l'auteur de son effort : celui-ci vient-il de la personne **seule**, ou aussi d'un entourage qui l'a rendu possible ?",
+        "reading": "",
+        "label": "La question de fond"
+      }
+    }
+  }
+}

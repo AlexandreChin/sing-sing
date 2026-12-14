@@ -1,0 +1,220 @@
+{
+  "article_type": "opinion",
+  "key_claims": [
+    {
+      "quote": "Deservingness is thus an intuitively compelling concept, because we want the world to be intelligible.",
+      "source": "Christine Abigail L Tan",
+      "type": "attributed"
+    },
+    {
+      "quote": "Meritocracy implies that inequality is just and fair.",
+      "source": "Christine Abigail L Tan",
+      "type": "attributed"
+    },
+    {
+      "quote": "Confucianism holds that economic and political inequality are justified when they mirror moral inequality.",
+      "source": "Christine Abigail L Tan",
+      "type": "attributed"
+    },
+    {
+      "quote": "For Confucius and his successors, human beings are more or less equal in talent at birth.",
+      "source": "Christine Abigail L Tan",
+      "type": "attributed"
+    },
+    {
+      "quote": "Writing roughly a century after Confucius but living in the same hostile and politically fractious world, Zhuangzi adopted a remarkably different stance towards disorder.",
+      "source": null,
+      "type": "factual"
+    },
+    {
+      "quote": "Zhi and Confucius are both thieves: one of goods, the other of names.",
+      "source": "Christine Abigail L Tan",
+      "type": "attributed"
+    },
+    {
+      "quote": "A system that ranks people by virtue necessarily creates incentives for self-exploitation",
+      "source": "Christine Abigail L Tan",
+      "type": "attributed"
+    },
+    {
+      "quote": "In 1983, a man from Alabama named Alvin Kennard stole $50.75 from a bakery. He was given a life sentence and released in 2019.",
+      "source": null,
+      "type": "factual"
+    },
+    {
+      "quote": "Meanwhile, the culprits of the 2008 financial crisis destroyed an estimated $50 trillion in global wealth and drove nearly 10 million American families from their homes.",
+      "source": null,
+      "type": "statistical"
+    },
+    {
+      "quote": "Only one mid-level banker went to prison (for 30 months) for mismarking securities.",
+      "source": null,
+      "type": "factual"
+    },
+    {
+      "quote": "Luck, circumstance and privilege do far more to determine who ends up in power than moral cultivation ever could.",
+      "source": "Christine Abigail L Tan",
+      "type": "attributed"
+    },
+    {
+      "quote": "the very capacities that make agency possible (such as education, health, time, stability, personal networks) are unevenly distributed before any cultivation can even begin.",
+      "source": "Christine Abigail L Tan",
+      "type": "attributed"
+    },
+    {
+      "quote": "In a world of ziran, no one is a self-made success. And if no one is self-made, then inequality has no foundation.",
+      "source": "Christine Abigail L Tan",
+      "type": "attributed"
+    }
+  ],
+  "key_quotes": [
+    "Even if the world is bountifully unjust, it remains a necessary illusion that people get what they deserve.",
+    "Examining where Confucianism goes wrong illuminates how we should challenge the powerful ideology of meritocracy.",
+    "‘Then go away,’ Zhuangzi says. ‘I too will drag my tail in the mud.’",
+    "Zhi and Confucius are both thieves: one of goods, the other of names.",
+    "‘a small thief gets arrested; a great thief becomes a ruler.’",
+    "The meritocratic subject mistakes a favourable wind for personal flight.",
+    "Without a self that can fully own its outcomes, social and political inequality loses its moral engine",
+    "We would be rid of the cruel fantasy that a person’s place in the world is a reliable valuation of their worth as a human being."
+  ],
+  "key_actors": [
+    {
+      "name": "Zhuangzi",
+      "role": "Philosophe daoïste (IVe siècle av. J.-C.), figure centrale de l'argumentation"
+    },
+    {
+      "name": "Confucius",
+      "role": "Penseur dont la philosophie morale et hiérarchique sert de cible à la critique"
+    },
+    {
+      "name": "Mencius (Mengzi)",
+      "role": "Philosophe confucéen qui systématise l'idée d'égalité naturelle"
+    },
+    {
+      "name": "Xunzi",
+      "role": "Philosophe confucéen cité pour justifier l'inégalité de rémunération"
+    },
+    {
+      "name": "Brigand Zhi",
+      "role": "Personnage de parabole dans le Zhuangzi qui retourne le langage moral contre Confucius"
+    },
+    {
+      "name": "Liezi",
+      "role": "Philosophe mythique chevauchant le vent, image de la dépendance aux conditions"
+    },
+    {
+      "name": "Christine Abigail L Tan",
+      "role": "Autrice, philosophe et enseignante à l'Université nationale de Singapour"
+    },
+    {
+      "name": "Antonio Gramsci",
+      "role": "Marxiste italien, cité pour le concept d'hégémonie"
+    },
+    {
+      "name": "David Graeber",
+      "role": "Anthropologue, cité pour l'expression « false coin of our own dreams »"
+    },
+    {
+      "name": "Michael Young",
+      "role": "Auteur du terme « méritocratie » dans les années 1950"
+    }
+  ],
+  "authority_anchors": [
+    {
+      "entity": "Zhuangzi (texte classique)",
+      "used_for": "Fonder la critique de la hiérarchie morale et de l'idée de mérite individuel"
+    },
+    {
+      "entity": "Confucius, Mencius et Xunzi",
+      "used_for": "Présenter la doctrine adverse : une inégalité justifiée par l'effort moral"
+    },
+    {
+      "entity": "Antonio Gramsci",
+      "used_for": "Appuyer l'idée que le pouvoir décide de ce qui compte comme valeur"
+    },
+    {
+      "entity": "David Graeber",
+      "used_for": "Appuyer l'idée que les valeurs dominantes sont présentées comme naturelles"
+    },
+    {
+      "entity": "Michael Young",
+      "used_for": "Situer l'origine récente du mot « méritocratie »"
+    }
+  ],
+  "notable_omissions": [
+    "Aucune lecture contradictoire du Zhuangzi ni débat savant sur son interprétation politique.",
+    "Aucune présentation des réponses confucéennes ou contemporaines (par ex. philosophes de la méritocratie, Rawls) aux objections soulevées.",
+    "Les données sur les inégalités de mobilité sociale ou les études empiriques sur le rôle de la chance et de l'effort sont absentes.",
+    "Aucune source citée pour les chiffres sur la crise de 2008 et le cas d'Alvin Kennard.",
+    "L'essai ne discute pas les risques d'un monde sans notion de mérite (incitations, responsabilité individuelle).",
+    "La citation attribuée à Confucius dans les Analectes est aussi attribuée à Mencius plus haut, sans explication."
+  ],
+  "rhetorical_patterns": [
+    "Mise en scène d'un adversaire historique (le confucianisme) pour atteindre par analogie la méritocratie moderne.",
+    "Récit en trois temps : exposé de la thèse adverse, renversement par Zhuangzi, application contemporaine.",
+    "Paraboles et images (tortue, brigand, vent de Liezi) qui illustrent l'argument plutôt que de le démontrer.",
+    "Passage fréquent de la lecture d'un penseur antique à une affirmation sur les sociétés actuelles.",
+    "Exemples contrastés (Kennard / banquiers de 2008) pour illustrer le deux poids, deux mesures.",
+    "Vocabulaire fort et affirmatif (« cruel fantasy », « moral engine », « hustle culture ») sans contrepoint empirique."
+  ],
+  "context": {
+    "contexts": [
+      {
+        "text": "Le Zhuangzi et les Analectes datent de la Chine ancienne des Royaumes combattants et de la fin des Zhou, période de fragmentation politique."
+      },
+      {
+        "text": "La méritocratie est un thème récurrent du débat public contemporain, sur l'école, l'emploi et les inégalités."
+      },
+      {
+        "text": "Le terme « meritocracy » vient du sociologue britannique Michael Young, qui l'employait de façon critique dans une satire de 1958."
+      },
+      {
+        "text": "Des philosophes comme John Rawls ou Michael Sandel ont déjà questionné la place du mérite dans la justice sociale."
+      }
+    ],
+    "who_is_speaking": [
+      "Aeon est un magazine en ligne gratuit de philosophie, de sciences et de culture, financé par des dons et du mécénat, qui publie de longs essais d'idées.",
+      "L'autrice, Christine Abigail L Tan, est philosophe à l'Université nationale de Singapour, spécialiste de philosophie chinoise et néo-daoïste.",
+      "Son livre de 2024 porte sur la philosophie néo-daoïste de Guo Xiang, ce qui l'inscrit dans une lecture daoïste du Zhuangzi."
+    ],
+    "important_facts": [
+      {
+        "text": "Le Zhuangzi est un recueil composite : seuls les sept « chapitres intérieurs » sont généralement attribués à Zhuangzi lui-même, le chapitre du Brigand Zhi appartenant aux chapitres « divers »."
+      },
+      {
+        "text": "Le confucianisme a servi pendant des siècles de base aux examens impériaux chinois, un système de recrutement des fonctionnaires par concours."
+      },
+      {
+        "text": "Michael Young a écrit « The Rise of the Meritocracy » en 1958 comme une dystopie satirique, et non comme un idéal."
+      },
+      {
+        "text": "Les études de mobilité sociale montrent que le revenu et le niveau d'éducation des parents prédisent en partie ceux des enfants dans la plupart des pays."
+      }
+    ],
+    "key_terms": [
+      {
+        "term": "Méritocratie",
+        "definition": "Système où la position sociale et la richesse sont censées dépendre du talent et de l'effort de chacun."
+      },
+      {
+        "term": "Xian (賢)",
+        "definition": "Terme confucéen désignant la personne qui s'est cultivée moralement et mérite de gouverner."
+      },
+      {
+        "term": "Zhengming (正名)",
+        "definition": "Principe confucéen de « rectification des noms » : chaque titre social doit correspondre à un rôle et à des devoirs précis."
+      },
+      {
+        "term": "Ziran (自然)",
+        "definition": "Notion daoïste du « tel de soi-même » : les actions naissent de l'ensemble des circonstances, pas d'une volonté isolée."
+      },
+      {
+        "term": "Hégémonie",
+        "definition": "Idée de Gramsci : le pouvoir s'impose en faisant paraître ses valeurs comme naturelles."
+      }
+    ]
+  },
+  "article_metadata": {
+    "title": "Titre : No one is self-made"
+  }
+}

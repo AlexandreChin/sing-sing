@@ -1,0 +1,141 @@
+{
+  "step": "limites",
+  "options": [
+    {
+      "id": "d",
+      "slot": "a",
+      "reason": "Une limite sur la question de l'axe (la part de l'effort), l'autre sur la logique de l'essai (la responsabilité), en mots du quotidien.",
+      "fields": {
+        "title": "Les objections **possibles**",
+        "lead": "Deux réserves possibles sur **l'effort et les conditions**, pour que la place ne dise plus la valeur d'une personne.",
+        "card1": "L'essai ne dit pas ce qui **reste à l'effort** | À conditions proches, les résultats diffèrent : l'essai n'explique pas l'écart | **OCDE** : études sur la mobilité sociale entre générations et le poids du milieu d'origine",
+        "card2": "Sans auteur de ses actes, qui est **responsable** ? | Si nul n'est l'auteur de ses actes, l'essai ne dit pas qui répond d'un tort | **Défenseur des droits** : rapports sur la responsabilité des institutions envers les personnes",
+        "lens": "Angles morts",
+        "question": "Qui répond d'un acte si personne n'en est l'auteur ?",
+        "here": "Les axes parlent de conditions, jamais de qui répond de ses actes."
+      },
+      "edited": false,
+      "flags": []
+    },
+    {
+      "id": "e",
+      "slot": "a",
+      "reason": "La première porte sur la part de l'effort laissée sans réponse, la seconde sur ce que le raisonnement met à la place du mérite.",
+      "fields": {
+        "title": "Les objections **possibles**",
+        "lead": "Deux réserves sur **l'abandon du mérite**.",
+        "card1": "L'essai ne dit rien de **l'effort** à conditions égales | Deux élèves du même milieu travaillent différemment : l'essai n'en dit rien | **Insee** : enquêtes sur les parcours scolaires et professionnels selon le milieu d'origine",
+        "card2": "Sans mérite, qui décide de qui est **payé ou promu** ? | L'essai propose du soutien, pas de règle de paie ni de promotion | **Cour des comptes** : évaluations de dispositifs de rémunération et de promotion dans le service public",
+        "lens": "Causalité",
+        "question": "À conditions égales, qu'est-ce qui sépare deux efforts ?",
+        "here": "Les deux élèves : cherchez ce qui explique l'écart hors conditions."
+      },
+      "edited": true,
+      "flags": [
+        "limites.question restates what the slide already says: ask about what it does not show"
+      ]
+    },
+    {
+      "id": "f",
+      "slot": "a",
+      "reason": "Distingue la réponse manquante sur l'effort et la faiblesse du raisonnement : la responsabilité en justice si nul n'est auteur.",
+      "fields": {
+        "title": "Les objections **possibles**",
+        "lead": "Deux réserves possibles sur **la fin du classement**, quand l'essai conteste l'idée d'un auteur de ses actes.",
+        "card1": "La **part d'effort** n'est ni niée ni mesurée | L'essai dit que l'effort naît des conditions, sans dire s'il garde une part propre | **OCDE** : travaux comparant l'effet du milieu et celui des choix personnels sur les parcours",
+        "card2": "Sans auteur de ses actes, la **justice** perd son appui | Juger un tort suppose un auteur : l'essai ne dit pas comment s'en passer | **Ministère de la Justice** : publications sur la façon dont un tribunal établit la responsabilité d'un acte",
+        "lens": "Logique",
+        "question": "Peut-on juger un tort que personne n'a commis ?",
+        "here": "Le texte nie l'auteur d'un acte, sans dire comment juger un tort."
+      },
+      "edited": false,
+      "flags": [
+        "limites.lead shares no key word with the axis (« Que reste-t-il à reconnaître à l'effort ? »)"
+      ]
+    }
+  ],
+  "rejected": [
+    {
+      "id": "a",
+      "slot": "a",
+      "reason": "Part de l'axe le plus décisif pour la thèse (le soutien aux conditions) : une objection sur la taille du gain (l'envie de s'investir), une sur son partage.",
+      "fields": {
+        "title": "Les objections **possibles**",
+        "lead": "Deux réserves possibles sur **le soutien aux conditions**, pour qu'une place ne dise plus la valeur d'une personne.",
+        "card1": "Le **soutien** peut peser sur l'envie de s'investir | Si l'effort ne mérite rien en propre, l'élan de chacun à s'investir risque de baisser | **OCDE** : travaux comparant mobilité sociale et rôle de l'éducation, pour voir ce qui pousse à s'investir",
+        "card2": "Qui **capte** le soutien reste à préciser | Sans critère de partage, le soutien risque d'aller d'abord à ceux qui savent le demander | **Cour des comptes** : évaluations de politiques de soutien et des publics qu'elles atteignent",
+        "lens": "Angles morts",
+        "question": "Qui profite d'abord du soutien, et que devient l'effort ?",
+        "here": "Les axes parlent de soutien sans dire qui l'obtient en premier."
+      },
+      "edited": false,
+      "flags": []
+    },
+    {
+      "id": "b",
+      "slot": "a",
+      "reason": "Part de l'axe « place et valeur » : sans classement, le gain d'une bonne répartition des tâches peut se réduire, et le choix des conditions reste à confier à quelqu'un.",
+      "fields": {
+        "title": "Les objections **possibles**",
+        "lead": "Deux réserves possibles sur **l'abandon du classement**, pour que la place ne soit plus lue comme une valeur.",
+        "card1": "Sans **repères**, confier les tâches devient plus flou | Sans classement, confier chaque tâche à qui la tient le mieux risque de devenir plus flou | **OCDE** : travaux sur l'appariement entre compétences et emplois, et ses effets sur l'activité",
+        "card2": "Qui **décide** de ce qu'est une bonne condition ? | Le choix des conditions à soutenir peut favoriser certains groupes plus que d'autres | **Défenseur des droits** : rapports sur les écarts de traitement dans l'accès aux services",
+        "lens": "Qui agit",
+        "question": "Qui choisit les conditions à soutenir, et selon quoi ?",
+        "here": "L'axe sur le soutien ne nomme ni qui décide ni selon quel critère."
+      },
+      "edited": false,
+      "flags": [
+        "limites.lead shares no key word with the axis (« Que reste-t-il à reconnaître à l'effort ? »)"
+      ]
+    },
+    {
+      "id": "c",
+      "slot": "a",
+      "reason": "Suit la ligne du plan : une part d'effort peut subsister et les données de mobilité sociale restent à consulter ; la seconde objection porte sur qui capte le gain du soutien.",
+      "fields": {
+        "title": "Les objections **possibles**",
+        "lead": "Deux réserves possibles sur **le soutien aux conditions** de chacun, quand l'effort garde peut-être une part propre.",
+        "card1": "Une **part d'effort** peut subsister | À conditions proches, l'effort peut encore départager deux personnes ; l'axe n'en dit rien | **OCDE** : études sur la mobilité sociale entre générations et le poids du milieu d'origine",
+        "card2": "Le soutien peut **profiter** surtout aux mieux placés | Faute de ciblage, les mieux entourés risquent d'en tirer le plus, ce qui reproduit l'écart | **Insee** : enquêtes sur les inégalités d'accès à l'éducation et à la santé selon le milieu",
+        "lens": "Sources",
+        "question": "Quelles données mesurent la part de l'effort ?",
+        "here": "Les axes citent des conditions, aucune mesure de l'effort."
+      },
+      "edited": false,
+      "flags": []
+    }
+  ],
+  "recommended": [
+    "f"
+  ],
+  "picked": [
+    "e"
+  ],
+  "fragment": {
+    "limites": {
+      "title": "Les objections **possibles**",
+      "lead": "Deux réserves sur **l'abandon du mérite**.",
+      "cards": [
+        {
+          "claim": "L'essai ne dit rien de **l'effort** à conditions égales",
+          "detail": "Deux élèves du même milieu travaillent différemment : l'essai n'en dit rien",
+          "clue": "**Insee** : enquêtes sur les parcours scolaires et professionnels selon le milieu d'origine"
+        },
+        {
+          "claim": "Sans mérite, qui décide de qui est **payé ou promu** ?",
+          "detail": "L'essai propose du soutien, pas de règle de paie ni de promotion",
+          "clue": "**Cour des comptes** : évaluations de dispositifs de rémunération et de promotion dans le service public"
+        }
+      ],
+      "reflex": {
+        "lens": "Causalité",
+        "question": "À conditions égales, qu'est-ce qui sépare deux efforts ?",
+        "here": "Les deux élèves : cherchez ce qui explique l'écart hors conditions."
+      }
+    }
+  },
+  "remarks": [
+    "Les propositions précédentes sont floues : noms abstraits (« le soutien aux conditions », « qui capte le soutien »), phrases hedgées (« peut… risque de… »), et deux limites qui se recoupent. Je veux deux limites CLAIRES et DIFFÉRENTES, chacune une seule idée, en mots du quotidien. Le claim est une affirmation courte et nette qu'un lecteur peut contester ; le détail dit concrètement ce qui pose problème dans le raisonnement de l'essai, sans « peut » ni « risque de » en cascade ; la piste nomme une organisation et ce qu'on y trouve. Une limite doit porter sur ce que l'essai laisse sans réponse à propos de l'effort (la question de l'axe « Que reste-t-il à reconnaître à l'effort ? »), l'autre sur une faiblesse du raisonnement lui-même (par exemple ce que devient la responsabilité si personne n'est l'auteur de ses actes). Pas de chiffre, pas d'URL."
+  ]
+}

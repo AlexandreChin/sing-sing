@@ -1,0 +1,228 @@
+{
+  "step": "leviers",
+  "options": [
+    {
+      "id": "g",
+      "slot": "a",
+      "reason": "Les trois principes demandés : parcours, conditions de départ, part du résultat. Aucun ne chiffre l'effort, le résultat reste dans la décision.",
+      "fields": {
+        "title": "Trois **principes**",
+        "lead": "Pour décider qui est payé ou promu : effort et résultat comptent",
+        "lever1": "Regarder le **parcours** | La décision lit le chemin suivi, en plus du résultat obtenu",
+        "lever2": "Tenir compte du **départ** | Un même résultat se lit au regard des conditions dans lesquelles il est obtenu",
+        "lever3": "Garder une **part** du résultat | Le résultat pèse dans la décision, sans la décider seul",
+        "lever1_note": "",
+        "lever2_note": "",
+        "lever3_note": "",
+        "lens": "Équilibre",
+        "question": "Qu'entend-on par conditions d'obtention du résultat ?",
+        "here": "Santé, temps, stabilité, entourage : ce qui précède tout effort."
+      },
+      "edited": true,
+      "flags": []
+    },
+    {
+      "id": "h",
+      "slot": "a",
+      "reason": "Le premier levier reconnaît l'effort sans le mesurer ; le deuxième ajuste le résultat ; le troisième en fixe le poids à l'avance.",
+      "fields": {
+        "title": "Trois **règles** simples",
+        "lead": "Prendre en compte l'effort sans écarter le résultat",
+        "lever1": "Reconnaître sans **chiffrer** | L'effort est décrit en mots et versé au dossier, sans note",
+        "lever2": "Comparer à **départ proche** | On compare un résultat à ceux obtenus dans des conditions semblables",
+        "lever3": "Fixer la **part** d'avance | Le poids du résultat dans la décision est annoncé avant d'évaluer",
+        "lever1_note": "",
+        "lever2_note": "",
+        "lever3_note": "",
+        "lens": "Équilibre",
+        "question": "Qu'est-ce qui rend deux conditions semblables ?",
+        "here": "Les résultats se comparent dans des conditions semblables."
+      },
+      "edited": false,
+      "flags": []
+    },
+    {
+      "id": "i",
+      "slot": "a",
+      "reason": "Une trace écrite, une relecture selon les moyens, un poids annoncé : trois règles générales qui laissent au résultat sa place.",
+      "fields": {
+        "title": "Trois **repères**",
+        "lead": "Prendre en compte l'effort sans écarter le résultat",
+        "lever1": "Garder **trace** du travail | Le travail fourni est consigné au fil du temps, à côté du résultat",
+        "lever2": "Relire selon les **moyens** | Le résultat est relu à la lumière des moyens dont on disposait",
+        "lever3": "Dire le **poids** du résultat | La décision dit d'avance quelle place prend le résultat et quelle place le reste",
+        "lever1_note": "",
+        "lever2_note": "",
+        "lever3_note": "",
+        "lens": "Équilibre",
+        "question": "Que consigne-t-on du travail fourni, au juste ?",
+        "here": "Le travail fourni est consigné à côté du résultat."
+      },
+      "edited": false,
+      "flags": []
+    }
+  ],
+  "rejected": [
+    {
+      "id": "a",
+      "slot": "a",
+      "reason": "Du plus en amont au plus factuel : choisir sur quoi on juge, aider avant l'effort, puis mesurer ce que cela change.",
+      "fields": {
+        "title": "Trois leviers **en aval**",
+        "lead": "Agir sur les conditions, là où l'essai ne dit pas qui décide.",
+        "lever1": "**Anonymiser** la sélection | Un jury évalue des dossiers sans nom ni école, sur le seul travail rendu",
+        "lever2": "Aider **avant** l'effort | Des bourses et un accompagnement scolaire égalisent l'accès avant le concours",
+        "lever3": "**Mesurer** la mobilité | Un organisme publie le devenir des enfants selon le milieu des parents",
+        "lever1_note": "",
+        "lever2_note": "",
+        "lever3_note": "OCDE | Rapports sur la mobilité sociale.",
+        "lens": "Équilibre",
+        "question": "Qui choisit les critères de l'aide et du jury ?",
+        "here": "Le jury juge des dossiers anonymes, sans dire sur quoi."
+      },
+      "edited": false,
+      "flags": [
+        "leviers.lead shares no key word with the axis (« Que reste-t-il à reconnaître à l'effort ? »)"
+      ]
+    },
+    {
+      "id": "b",
+      "slot": "a",
+      "reason": "Trois façons de répartir l'accès : par le hasard, par la multiplication des entrées et par la composition de ceux qui décident.",
+      "fields": {
+        "title": "Leviers **d'accès**",
+        "lead": "Qui entre, et qui décide : ce que l'essai laisse hors champ.",
+        "lever1": "**Tirer au sort** les places | Parmi les candidats qualifiés, un tirage départage les places",
+        "lever2": "Ouvrir **plusieurs voies** | Plusieurs voies d'entrée mènent au même poste, par concours ou par stage",
+        "lever3": "Des jurys **mixtes** | Des représentants de milieux variés siègent aux comités de promotion",
+        "lever1_note": "",
+        "lever2_note": "",
+        "lever3_note": "",
+        "lens": "Équilibre",
+        "question": "Qui tranche entre voies quand les places sont comptées ?",
+        "here": "Le tirage départage des candidats déjà qualifiés."
+      },
+      "edited": false,
+      "flags": [
+        "leviers.lead shares no key word with the axis (« Que reste-t-il à reconnaître à l'effort ? »)"
+      ]
+    },
+    {
+      "id": "c",
+      "slot": "a",
+      "reason": "Fil de la mesure : comparer à conditions proches, publier les parcours, puis réviser les récompenses en conséquence.",
+      "fields": {
+        "title": "Leviers **de mesure**",
+        "lead": "Rendre visibles l'effort et les conditions avant de répartir.",
+        "lever1": "Noter **l'effort** relatif | On compare chaque résultat à ceux d'élèves de même milieu",
+        "lever2": "Publier les **parcours** | Une école publie le devenir de ses élèves selon l'origine",
+        "lever3": "Réviser **chaque année** | Un comité revoit les rémunérations au vu des résultats et des conditions",
+        "lever1_note": "",
+        "lever2_note": "",
+        "lever3_note": "Insee | Enquêtes sur les parcours scolaires.",
+        "lens": "Équilibre",
+        "question": "Qui fixe ce qu'est un même milieu pour comparer ?",
+        "here": "Les résultats sont comparés à ceux d'élèves de même milieu."
+      },
+      "edited": false,
+      "flags": []
+    },
+    {
+      "id": "d",
+      "slot": "a",
+      "reason": "Trois façons de regarder l'effort au-delà du résultat : un récit écrit, un cap fixé à deux, une relecture du résultat. Le premier reconnaît l'effort sans le chiffrer.",
+      "fields": {
+        "title": "Reconnaître **l'effort**",
+        "lead": "Prendre en compte l'effort sans écarter le résultat",
+        "lever1": "Un **mot** de l'encadrant | Le responsable écrit ce que la personne a fait pour progresser",
+        "lever2": "Un **objectif** de progrès | Chacun fixe un cap avec son chef, et on regarde le chemin parcouru",
+        "lever3": "Résultat **relu** en contexte | Un comité lit le résultat avec le parcours : obstacles, aide reçue, travail",
+        "lever1_note": "",
+        "lever2_note": "",
+        "lever3_note": "",
+        "lens": "Équilibre",
+        "question": "Qui décide de ce que vaut un parcours, face au résultat ?",
+        "here": "Le comité relit le résultat avec le parcours, sans règle donnée."
+      },
+      "edited": false,
+      "flags": []
+    },
+    {
+      "id": "e",
+      "slot": "a",
+      "reason": "Trois mécanismes de travail : observer sur la durée, recueillir l'avis des pairs, séparer la rémunération entre résultat et engagement. L'avis des collègues reconnaît l'effort sans le chiffrer.",
+      "fields": {
+        "title": "L'effort **vu de près**",
+        "lead": "Regarder le travail fait, pas seulement ce qu'il rapporte",
+        "lever1": "Un **essai** payé | La personne travaille quelques semaines et l'équipe voit sa façon de faire",
+        "lever2": "L'avis des **collègues** | Les collègues disent qui a aidé, tenu bon ou repris un travail difficile",
+        "lever3": "Deux parts de **salaire** | Une part suit le résultat, l'autre l'engagement vu par l'équipe",
+        "lever1_note": "",
+        "lever2_note": "",
+        "lever3_note": "",
+        "lens": "Équilibre",
+        "question": "Qui juge l'engagement, et sur quelle base ?",
+        "here": "Les collègues disent qui a tenu bon, sans grille commune."
+      },
+      "edited": false,
+      "flags": []
+    },
+    {
+      "id": "f",
+      "slot": "a",
+      "reason": "Un fil scolaire : garder la trace du travail, laisser retenter, honorer le progrès. Le carnet reconnaît l'effort sans le chiffrer, et la note finale reste en place.",
+      "fields": {
+        "title": "Compter **le chemin**",
+        "lead": "Faire place au chemin parcouru à côté de la note finale",
+        "lever1": "Un **carnet** de travail | L'élève garde ses brouillons et le professeur les lit avec la note",
+        "lever2": "Une **seconde** chance | Après un échec, elle retente avec un tuteur et la meilleure épreuve compte",
+        "lever3": "Un prix du **progrès** | Un jury remet un prix à ceux dont le travail a le plus avancé",
+        "lever1_note": "",
+        "lever2_note": "",
+        "lever3_note": "",
+        "lens": "Équilibre",
+        "question": "Qui juge qu'un travail a avancé, et par rapport à quoi ?",
+        "here": "Le jury récompense les travaux qui ont le plus avancé."
+      },
+      "edited": false,
+      "flags": [
+        "leviers.lead shares no key word with the axis (« Que reste-t-il à reconnaître à l'effort ? »)"
+      ]
+    }
+  ],
+  "recommended": [
+    "g"
+  ],
+  "picked": [
+    "g"
+  ],
+  "fragment": {
+    "leviers": {
+      "title": "Trois **principes**",
+      "lead": "Pour décider qui est payé ou promu : effort et résultat comptent",
+      "levers": [
+        {
+          "title": "Regarder le **parcours**",
+          "detail": "La décision lit le chemin suivi, en plus du résultat obtenu"
+        },
+        {
+          "title": "Tenir compte du **départ**",
+          "detail": "Un même résultat se lit au regard des conditions dans lesquelles il est obtenu"
+        },
+        {
+          "title": "Garder une **part** du résultat",
+          "detail": "Le résultat pèse dans la décision, sans la décider seul"
+        }
+      ],
+      "reflex": {
+        "lens": "Équilibre",
+        "question": "Qu'entend-on par conditions d'obtention du résultat ?",
+        "here": "Santé, temps, stabilité, entourage : ce qui précède tout effort."
+      }
+    }
+  },
+  "remarks": [
+    "Je veux des leviers qui répondent à : comment prendre en compte l'effort, au-delà du résultat. Trois mécanismes concrets, différents les uns des autres, chacun en mots du quotidien et une seule idée : un titre court, un détail qui dit ce qui est fait et par qui, sans « peut » ni « risque de ». Ils peuvent sortir du cadre de l'article (connaissances générales, aucun chiffre, aucune URL). Ne pas supposer que l'effort se mesure sans difficulté : au moins un levier doit reconnaître l'effort sans le chiffrer. Ne pas écarter le résultat non plus. Une note au plus, au format « source | texte » ou « remarque | texte », seulement si elle apporte quelque chose.",
+    "Le lead doit rester : « Prendre en compte l'effort sans écarter le résultat ». Les leviers précédents étaient chacun posés dans un décor précis (école, chef et équipe, jury, carnet) et ne parlaient pas à tous. Je veux trois PRINCIPES généraux, applicables par n'importe quelle institution, sans décor ni personnage inventé (ni élève, ni professeur, ni chef, ni jury) : une règle courte et nette, un titre court, un détail qui dit ce que la règle demande, en mots simples et sans « peut » ni « risque de ». Trois principes différents, par exemple : regarder le parcours en plus du résultat ; juger un résultat au regard des conditions de départ ; garder une part du résultat dans la décision (sans reprendre mot pour mot ces exemples si une meilleure formulation existe). Connaissances générales, aucun chiffre, aucune URL, aucune note sauf si elle apporte quelque chose. La question du réflexe doit viser ce que la slide dit précisément (par exemple ce qui compte comme « conditions de départ », ou ce qu'on garde du résultat), pas une formule générique du type « qui juge, et sur quelle base ? »."
+  ]
+}

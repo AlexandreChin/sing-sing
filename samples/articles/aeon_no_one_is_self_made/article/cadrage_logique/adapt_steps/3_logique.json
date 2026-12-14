@@ -1,0 +1,92 @@
+{
+  "step": "logique",
+  "options": [
+    {
+      "id": "a",
+      "slot": "a",
+      "reason": "Fil de l'essai : la thèse adverse (effort moral), son renversement par Zhuangzi, puis la conclusion sur l'auteur des résultats.",
+      "fields": {
+        "title": "De l'effort **au vent**",
+        "lead": "Si l'action naît des **circonstances**, que devient l'effort ?",
+        "card1": "L'**effort** moral | Le confucianisme tient l'inégalité pour **juste** quand elle suit l'effort moral | Les textes de **Mencius** et de Xunzi, cités par l'autrice",
+        "card2": "Le **brigand** Zhi | Zhuangzi : la **réussite** ne prouve pas la vertu, elle suit le **pouvoir** | Un petit voleur est arrêté, un grand voleur devient **souverain**",
+        "card3": "Le **vent** porteur | Santé, temps, appuis inégaux avant tout effort : **nul n'est seul auteur** | Liezi glisse dans l'air mais **dépend** du vent",
+        "lens": "Logique",
+        "question": "Conditionné, l'effort perd-il toute valeur morale ?",
+        "here": "Le passage de « l'effort dépend du vent » à « nul n'est l'auteur »."
+      },
+      "edited": true,
+      "flags": []
+    },
+    {
+      "id": "b",
+      "slot": "a",
+      "reason": "Fil par la hiérarchie : un classement moral, des capacités inégales avant l'effort, puis la perte du fondement de l'inégalité.",
+      "fields": {
+        "title": "Du **rang** au socle",
+        "lead": "Selon l'article, l'inégalité perd son **fondement moral**",
+        "card1": "Le **rang** moral | Le confucianisme veut un **titre social** à la mesure de la vertu | La « rectification des **noms** » (zhengming)",
+        "card2": "Les **capacités** | Éducation, santé, réseaux sont **inégaux** avant tout effort | Le passage sur **l'égalité des chances** comme ligne de départ",
+        "card3": "Le **fondement** | Sans soi qui possède ses résultats, l'inégalité perd son **moteur moral** | Le **ziran** : l'action naît de la situation, non d'une volonté isolée",
+        "lens": "Logique",
+        "question": "Des conditions inégales ôtent-elles tout mérite ?",
+        "here": "Le saut de « inégalement réparties » à « sans fondement »."
+      },
+      "edited": false,
+      "flags": []
+    },
+    {
+      "id": "c",
+      "slot": "a",
+      "reason": "Fil psychologique : la promesse du mérite, ce qui retient d'en douter, puis le soi auteur qu'elle suppose.",
+      "fields": {
+        "title": "Du récit **au soi**",
+        "lead": "Selon l'article, le mérite **repose sur un soi auteur**",
+        "card1": "L'**effort** payé | Dans l'article, le mérite promet que l'**effort** sera reconnu | Le « bootstraps » de l'ouverture de l'essai",
+        "card2": "Le **doute** coûteux | Après des années d'efforts, **douter** du cadre devient coûteux | Le passage sur l'attrait **psychologique** du mérite",
+        "card3": "Le **soi** auteur | Dire « je le mérite », c'est se tenir pour **l'auteur** de son action | La parabole de **Liezi**, porté par le vent",
+        "lens": "Logique",
+        "question": "L'espoir d'être récompensé exige-t-il un soi seul auteur ?",
+        "here": "Le lien supposé entre espoir de récompense et auteur de l'action."
+      },
+      "edited": false,
+      "flags": []
+    }
+  ],
+  "rejected": [],
+  "recommended": [
+    "a"
+  ],
+  "picked": [
+    "a"
+  ],
+  "fragment": {
+    "logique": {
+      "title": "De l'effort **au vent**",
+      "lead": "Si l'action naît des **circonstances**, que devient l'effort ?",
+      "cards": [
+        {
+          "tag": "L'**effort** moral",
+          "claim": "Le confucianisme tient l'inégalité pour **juste** quand elle suit l'effort moral",
+          "clue": "Les textes de **Mencius** et de Xunzi, cités par l'autrice"
+        },
+        {
+          "tag": "Le **brigand** Zhi",
+          "claim": "Zhuangzi : la **réussite** ne prouve pas la vertu, elle suit le **pouvoir**",
+          "clue": "Un petit voleur est arrêté, un grand voleur devient **souverain**"
+        },
+        {
+          "tag": "Le **vent** porteur",
+          "claim": "Santé, temps, appuis inégaux avant tout effort : **nul n'est seul auteur**",
+          "clue": "Liezi glisse dans l'air mais **dépend** du vent"
+        }
+      ],
+      "reflex": {
+        "lens": "Logique",
+        "question": "Conditionné, l'effort perd-il toute valeur morale ?",
+        "here": "Le passage de « l'effort dépend du vent » à « nul n'est l'auteur »."
+      }
+    }
+  },
+  "remarks": []
+}
