@@ -21,7 +21,7 @@ from tools.deck_view import Element, SlideView, view_deck
 _PROMPTS = Path(__file__).parent.parent / "agent" / "prompts" / "deck_critic"
 CRITERIA = ("value", "flow", "relevance", "language", "accuracy", "non_repetition", "voice")
 _LABEL = {"value": "Valeur", "flow": "Fil logique", "relevance": "Pertinence", "language": "Langue",
-          "accuracy": "Exactitude", "non_repetition": "Non-répétition", "voice": "Naturel", "clarity": "Compréhension"}
+          "accuracy": "Exactitude", "non_repetition": "Non-répétition", "voice": "Naturel", "clarity": "Clarity"}
 _RATING = {"good": "bon", "mixed": "mitigé", "weak": "faible"}
 _HOLDS = {"yes": "oui", "weak": "fragile", "no": "non"}
 

@@ -53,14 +53,14 @@ def test_the_message_for_slide_k_holds_slides_one_to_k_and_never_a_later_one(vie
 
 def test_the_reader_is_given_no_source_plan_purpose_or_file_name(views):
     msg = build_message(views, 4)
-    assert "SLIDES DÉJÀ LUES :" in msg and "SLIDE À LIRE :" in msg
-    for leak in ("PLAN DU CARROUSEL", "MÉDIA SOURCE", "But :", ".html", "Notes du manifeste"):
+    assert "SLIDES ALREADY READ:" in msg and "SLIDE TO READ:" in msg
+    for leak in ("CAROUSEL OUTLINE", "SOURCE MEDIA", "Purpose", "But :", ".html", "Notes du manifeste"):
         assert leak not in msg, leak
     assert ARTICLE[200:300] not in msg
 
 
 def test_the_first_slide_is_read_with_nothing_before_it(views):
-    assert "(aucune" in build_message(views, 0)
+    assert "(none" in build_message(views, 0)
 
 
 def test_the_prompt_types_no_character_cap():
@@ -117,7 +117,7 @@ def test_the_call_to_action_slide_is_not_read_but_the_file_says_so(deck, views, 
 
 def test_the_prompt_tells_the_reader_which_lines_of_the_first_slide_are_fixed():
     text = Path("agent/prompts/deck_critic/cold_read.md").read_text(encoding="utf-8")
-    assert "éléments fixes du gabarit" in text and "pastille de la source" in text and "signature de l'auteur" in text
+    assert "fixed elements of the template" in text and "source pill" in text and "signature of the article's author" in text
 
 
 def test_a_deck_with_nothing_to_guess_says_so(deck, views, monkeypatch):

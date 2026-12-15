@@ -2,6 +2,7 @@
 only the slides already read. For slide k it is given slides 1…k and nothing else — no plan, no source, no analysis, no earlier
 review file, no later slide, no declared purpose — and says what it understood and what it had to guess. It proposes no fix: it
 has neither the source nor the author's intent. Report only: writes `review/cold_read.md`, the deck is not changed."""
+import re
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from pathlib import Path
@@ -12,11 +13,13 @@ from pydantic import BaseModel
 from agent._base import _call_with_retry
 from tools.deck_critic import _norm, clean
 from tools.deck_manifest import load
-from tools.deck_review_stages import _short, review_dir_for, title_and_lead
+from tools.deck_review_stages import StageFinding, _short, review_dir_for, title_and_lead
 from tools.deck_view import SlideView, view_deck
 
 FILE = "cold_read.md"
 _PROMPT = Path(__file__).parent.parent / "agent" / "prompts" / "deck_critic" / "cold_read.md"
+
+_CLARITY = Path(__file__).parent.parent / "agent" / "prompts" / "deck_critic" / "stage4_clarity.md"
 
 _FIXED_SUFFIX = "_cta"    # the optimized deck's call-to-action slide: a fixed template slide, not content to be read cold
 
@@ -56,11 +59,11 @@ def _block(v: SlideView) -> str:
     return f"SLIDE {v.n}\n{v.text()}"
 
 
-def _compose(read_blocks: list[str], current_block: str) -> str:
+def _compose(read_blocks: list[str], current_block: str, addendum: str = "") -> str:
     read = "\n\n".join(read_blocks)
-    parts = [_PROMPT.read_text(encoding="utf-8"),
-             "SLIDES DÉJÀ LUES :\n" + read if read else "SLIDES DÉJÀ LUES : (aucune : c'est la première slide)",
-             "SLIDE À LIRE :\n" + current_block]
+    parts = [_PROMPT.read_text(encoding="utf-8") + (addendum and "\n\n" + addendum),
+             "SLIDES ALREADY READ:\n" + read if read else "SLIDES ALREADY READ: (none: this is the first slide)",
+             "SLIDE TO READ:\n" + current_block]
     return "\n\n---\n\n".join(parts)
 
 
@@ -133,3 +136,59 @@ def run_cold_read(target: Path, no_api: bool = False) -> ColdReadResult:
     path = review_dir / FILE
     path.write_text(render(manifest.title, views, reads), encoding="utf-8")
     return ColdReadResult(path, sum(len(r.gaps) for r in reads if r))
+
+
+# ── stage 4 of the staged review: the same reader, a suggestion in the same turn ─────────────────────────────
+
+class ClarityGap(Gap):
+    fix: Literal["replace", "supply"]    # replace: `suggestion` is the new text; supply: it says which fact is missing
+    suggestion: str
+
+
+class ClarityRead(BaseModel):
+    understood: str
+    gaps: list[ClarityGap] = []
+
+
+_PROPER = re.compile(r"(?<![.?!:«\"(\n])(?<!^)\s([A-ZÀ-Ý][\wÀ-ÿ'’-]+)")
+
+
+def new_facts(suggestion: str, slide_text: str) -> list[str]:
+    """A number or a proper name that the suggestion brings and the slide does not hold: a replacement text may add none."""
+    hay = _norm(slide_text)
+    numbers = [n for n in re.findall(r"\d+(?:[.,]\d+)?", suggestion) if n not in slide_text]
+    names = [w for w in _PROPER.findall(" " + suggestion) if _norm(w) not in hay]
+    return numbers + names
+
+
+def clarity_errors(gaps: list[ClarityGap], text: str) -> list[str]:
+    errors = quote_errors(gaps, text)
+    for i, g in enumerate(gaps):
+        if not g.suggestion.strip():
+            errors.append(f"gaps[{i}] needs a suggestion")
+        elif g.fix == "replace" and (added := new_facts(g.suggestion, text)):
+            errors.append(f"gaps[{i}].suggestion adds « {', '.join(added)} », which is not on the slide: a replacement may add "
+                          f"no fact: reword with what the slide holds, or set fix to supply and say which fact is missing")
+    return errors
+
+
+def read_clarity(views: list[SlideView], k: int, no_api: bool) -> ClarityRead:
+    """One independent call for slide k: the model is given slides 1…k and nothing else (no source, plan or stage file)."""
+    v = views[k]
+    text = " ".join(e.text for e in v.elements)
+    message = _compose([_block(x) for x in views[:k]], _block(v), _CLARITY.read_text(encoding="utf-8"))
+    data = _call_with_retry(message, ClarityRead.model_json_schema(),
+                            lambda d: clarity_errors(ClarityRead.model_validate(d).gaps, text), no_api=no_api,
+                            label=f"stage4 slide {v.n}")
+    return ClarityRead.model_validate(data)
+
+
+def clarity_findings(views: list[SlideView], no_api: bool) -> list[StageFinding]:
+    """Stage 4: the reader's gaps as findings, in slide order. A blocking gap is a problem, a minor one an improvement."""
+    todo = [k for k, v in enumerate(views) if not is_fixed(v)]
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        reads = list(pool.map(lambda k: read_clarity(views, k, no_api), todo))
+    return [StageFinding(slides=[views[k].n], criterion="clarity", quote=g.quote,
+                         severity="problem" if g.severity == "bloquant" else "improvement",
+                         why=f"{KIND_LABEL[g.kind].capitalize()} : {g.why}", piste=g.suggestion)
+            for k, r in zip(todo, reads) for g in r.gaps]

@@ -70,7 +70,7 @@ def _p(target, **kw):
 
 def test_stage_one_is_the_goal_with_a_suggestion_under_each_element_that_needs_one():
     text = render(STAGES[1], "D", [_p("fil")], plan=PLAN)
-    assert "étape 1 · Objectif" in text
+    assert "stage 1 · Goal" in text
     assert text.index("## Promesse") < text.index("## Fil") < text.index("## Arrivée")
     assert "Rôle de chaque slide" not in text and "###" not in text                # the slides are stage 2's
     assert "La promesse.\n" in text and "Actuel : La promesse." not in text      # no problem: plain text
@@ -93,7 +93,7 @@ ROLES = [SlideRole(n=1, title="Accroche", text="Pose la question."),
 
 def test_stage_two_shows_the_story_then_every_slide_with_its_role():
     text = render(STAGES[2], "D", [_p("slide:2"), _p("after:3")], story="Les titres racontent un choix.", slides=ROLES)
-    assert "étape 2 · Enchaînement" in text
+    assert "stage 2 · Flow" in text
     assert text.index("## Histoire racontée par les titres") < text.index("Les titres racontent un choix.") < text.index("## Slide par slide")
     assert "### 1. Accroche\n\nActuel : Pose la question.\n" in text                  # every slide: number, title, role
     assert "### 2. Résumé\n\nActuel : Résume l'article.\nSuggestion : Nouvelle ligne.\nPourquoi : parce que" in text
@@ -128,13 +128,14 @@ def _views():
 
 
 def test_each_prompt_exists_asks_for_the_cap_and_keeps_to_its_own_stage():
-    for n in STAGES:
+    for n in (1, 2, 3, 5):                                  # the clarity reader keeps every gap: no cap to ask for
         assert "{{max_findings}}" in _prompt(n)
-    assert "Cohérence interne" in _prompt(3) and "Exactitude" in _prompt(3) and "Naturel" not in _prompt(3)
-    assert "Naturel" in _prompt(4) and "Langue" in _prompt(4) and "Exactitude" not in _prompt(4)
+    assert "{{max_findings}}" not in _prompt(4)
+    assert "Internal consistency" in _prompt(3) and "Accuracy" in _prompt(3) and "Naturalness" not in _prompt(3)
+    assert "Naturalness" in _prompt(5) and "Language" in _prompt(5) and "Accuracy" not in _prompt(5)
     assert "promesse" in _prompt(1) and "arrivee" in _prompt(1) and "proposal" in _prompt(1)
-    assert "jamais « ou »" in _prompt(1) and "jamais « ou »" in _prompt(2)
-    assert "titres et sous-titres" in _prompt(2) and "trieuse de diapositives" in _prompt(2)
+    assert "never « or »" in _prompt(1) and "never « or »" in _prompt(2)
+    assert "titles and subtitles" in _prompt(2) and "slide-sorter" in _prompt(2)
 
 
 def test_the_cap_is_filled_from_the_constant_not_typed_in_the_prompt():
@@ -145,7 +146,7 @@ def test_the_cap_is_filled_from_the_constant_not_typed_in_the_prompt():
 def test_earlier_files_reach_the_prompt_as_the_author_left_them(tmp_path):
     (tmp_path / "1_goal.md").write_text("## 1.1 — slide 2\nPiste : ma version\n", encoding="utf-8")
     ctx = earlier_context(tmp_path, 2)
-    assert "ma version" in ctx and "FICHIER 1_goal.md" in ctx and "texte du constat supprimé" not in ctx
+    assert "ma version" in ctx and "FILE 1_goal.md" in ctx and "texte du constat supprimé" not in ctx
 
 
 def test_stage_one_has_no_context_and_a_missing_previous_file_is_refused(tmp_path):
@@ -156,12 +157,12 @@ def test_stage_one_has_no_context_and_a_missing_previous_file_is_refused(tmp_pat
 
 def test_an_emptied_earlier_file_is_still_context(tmp_path):
     (tmp_path / "1_goal.md").write_text("\n", encoding="utf-8")
-    assert "FICHIER 1_goal.md" in earlier_context(tmp_path, 2)
+    assert "FILE 1_goal.md" in earlier_context(tmp_path, 2)
 
 
 def test_a_polish_message_holds_only_the_slide_it_reads():
     v = _views()
-    one = build_message(STAGES[4], v, None, "", v[0])
+    one = build_message(STAGES[5], v, None, "", v[0])
     assert "Titre 1" in one and "Titre 2" not in one.split("SLIDE 1", 1)[1]
 
 
@@ -169,10 +170,10 @@ def test_a_content_message_adds_the_neighbours_and_the_figures_of_the_deck():
     v = [SlideView(n, f"0{n}.html", "", [Element("title", f"Titre {n}", 60, 700, 10),
                                          Element("text", f"{40 * n} milliards en 2027", 30, 400, 90)], []) for n in (1, 2, 3)]
     two = build_message(STAGES[3], v, None, "", v[1])
-    assert "SLIDE PRÉCÉDENTE" in two and "SLIDE SUIVANTE" in two and "Titre 1" in two and "Titre 3" in two
-    assert "CHIFFRES DU CARROUSEL" in two and "« 80 milliards » : slide 2" in two and "« 2027 » : slides 1, 2, 3" in two
+    assert "PREVIOUS SLIDE" in two and "NEXT SLIDE" in two and "Titre 1" in two and "Titre 3" in two
+    assert "CAROUSEL FIGURES" in two and "« 80 milliards » : slide 2" in two and "« 2027 » : slides 1, 2, 3" in two
     first = build_message(STAGES[3], v, None, "", v[0])
-    assert "SLIDE PRÉCÉDENTE" not in first and "SLIDE SUIVANTE" in first
+    assert "PREVIOUS SLIDE" not in first and "NEXT SLIDE" in first
 
 
 def test_figures_skip_card_numbers_and_list_each_figure_with_its_slides():
@@ -188,15 +189,15 @@ def test_stage_two_is_given_titles_and_subtitles_only_never_the_body_or_the_sour
                                        Element("text", "Un long corps de texte", 24, 400, 500, 530)], []),
          SlideView(2, "02.html", "Montrer le choix", [Element("title", "Autre titre", 60, 700, 10)], [])]
     msg = build_message(STAGES[2], v, "TEXTE DE LA SOURCE", "")
-    assert "1. Le titre — Le sous-titre" in msg and "2. Autre titre" in msg and "But : Montrer le choix" in msg
-    assert "Un long corps de texte" not in msg and "TEXTE DE LA SOURCE" not in msg and "MÉDIA SOURCE" not in msg
+    assert "1. Le titre — Le sous-titre" in msg and "2. Autre titre" in msg and "Purpose: Montrer le choix" in msg
+    assert "Un long corps de texte" not in msg and "TEXTE DE LA SOURCE" not in msg and "SOURCE MEDIA" not in msg
 
 
 def test_each_slide_keeps_its_own_findings_and_the_last_slides_are_not_crowded_out():
     mk = lambda n, sev: _f(sev, slides=[n], quote=f"q{n}{sev}")
     model = [mk(1, "problem")] * 5 + [mk(9, "improvement")]
     out = stages.per_slide(model, [], list(range(1, 10)), 3)
-    assert [f.slides[0] for f in out] == [1, 1, 1, 9] and STAGES[3].slide_cap == 3 and STAGES[4].slide_cap == 0
+    assert [f.slides[0] for f in out] == [1, 1, 1, 9] and STAGES[3].slide_cap == 3 and STAGES[5].slide_cap == 0
 
 
 def test_quote_errors():
@@ -232,9 +233,9 @@ def slide_text(deck_dir):
 
 class FakeStageCall:
     def __init__(self, slide_text, structure_findings=None, bad_quote=False, silent_slides=False, merge_groups=None,
-                 gap_findings=False):
+                 clarity_gaps=None):
         self.labels, self.messages, self.errors = [], {}, []
-        self.gap_findings = gap_findings
+        self.clarity_gaps = clarity_gaps
         self.merge_groups = merge_groups or []
         self.slide_text, self.structure, self.bad, self.silent = slide_text, structure_findings, bad_quote, silent_slides
 
@@ -252,17 +253,17 @@ class FakeStageCall:
                     [{"target": "slide:4", "proposal": "p", "criterion": "flow", "severity": "problem", "why": "w"}]}
         elif label == "stage3 merge":
             data = {"groups": self.merge_groups}
-        elif label.startswith("cold read slide"):
+        elif label.startswith("stage4 slide"):
             n = int(label.split()[-1])
-            data = {"understood": f"Compris {n}", "gaps": [{"quote": self.slide_text[n], "kind": "phrase",
-                                                            "severity": "bloquant" if n % 2 else "mineur", "why": "devine"}]}
+            gaps = (self.clarity_gaps(n, self.slide_text[n]) if self.clarity_gaps else
+                    [{"quote": self.slide_text[n], "kind": "phrase", "severity": "bloquant" if n % 2 else "mineur",
+                      "why": "devine", "fix": "replace", "suggestion": "Redit la ligne."}])
+            data = {"understood": f"Compris {n}", "gaps": gaps}
         else:
             n = int(label.split()[-1])
             quote = "Texte introuvable" if self.bad else self.slide_text[n]
             found = [] if self.silent else [{"slides": [n], "criterion": "relevance", "severity": "improvement",
                                              "quote": quote, "why": "w", "piste": "r"}]
-            if self.gap_findings and label.startswith("stage3") and "1. [" in message:
-                found.append({"gap": 1, "quote": self.slide_text[n], "why": "g", "piste": "correction du écart"})
             data = {"findings": found}
         self.errors += validator(data)
         return data
@@ -272,7 +273,7 @@ def _fake(monkeypatch, slide_text, **kw):
     from tools import deck_cold_read as cold
     fake = FakeStageCall(slide_text, **kw)
     monkeypatch.setattr(stages, "_call_with_retry", fake)
-    monkeypatch.setattr(cold, "_call_with_retry", fake)     # stage 3 makes the cold read first
+    monkeypatch.setattr(cold, "_call_with_retry", fake)     # stage 4 is the cold reader
     return fake
 
 
@@ -308,66 +309,88 @@ def test_an_empty_stage_one_file_does_not_stop_stage_two(deck, slide_text, monke
     assert run_stage(deck, 2).path.exists()
 
 
-def test_stages_three_and_four_call_the_model_once_per_slide(deck, slide_text, monkeypatch):
+def _through(deck, n):
+    """Run stages 1 … n, applying nothing between them."""
+    for k in range(1, n + 1):
+        res = run_stage(deck, k)
+    return res
+
+
+def test_stage_three_calls_the_model_once_per_slide_then_merges_and_never_reads_cold(deck, slide_text, monkeypatch):
     fake = _fake(monkeypatch, slide_text)
-    run_stage(deck, 1)
-    run_stage(deck, 2)
-    run_stage(deck, 3)
+    _through(deck, 3)
     assert sorted(l for l in fake.labels if l.startswith("stage3 slide")) == sorted(f"stage3 slide {i}" for i in range(1, 10))
-    assert fake.labels.count("stage3 merge") == 1
+    assert fake.labels.count("stage3 merge") == 1 and not any(l.startswith(("cold", "stage4")) for l in fake.labels)
     assert slide_text[2] not in fake.messages["stage3 slide 1"].split("SLIDE 1", 1)[1]
-    assert not fake.errors
+    assert "COLD" not in fake.messages["stage3 slide 3"].upper() and not fake.errors
 
 
-def test_stage_three_reads_each_slide_cold_first_and_gives_its_gaps_to_the_content_call(deck, slide_text, monkeypatch):
+def test_stage_four_reads_each_slide_with_only_the_slides_before_it_and_nothing_else(deck, slide_text, monkeypatch):
     fake = _fake(monkeypatch, slide_text)
-    run_stage(deck, 1)
-    run_stage(deck, 2)
-    run_stage(deck, 3)
-    cold_labels = sorted(l for l in fake.labels if l.startswith("cold read"))
-    assert cold_labels == sorted(f"cold read slide {i}" for i in range(1, 9))          # slide 9, the call to action, is not read
-    assert "ÉCARTS DE LECTURE À FROID DE CETTE SLIDE" in fake.messages["stage3 slide 3"]
-    assert "[bloquant · phrase]" in fake.messages["stage3 slide 3"] and "[mineur · phrase]" in fake.messages["stage3 slide 2"]
-    assert "slide fixe du gabarit, non lue à froid" in fake.messages["stage3 slide 9"]
-    assert "MÉDIA SOURCE" not in fake.messages["cold read slide 3"] and "PLAN DU CARROUSEL" not in fake.messages["cold read slide 3"]
-
-
-def test_a_finding_that_corrects_a_gap_takes_its_severity_and_criterion_from_the_gap_and_escapes_the_cap(deck, slide_text, monkeypatch):
-    fake = _fake(monkeypatch, slide_text, gap_findings=True)
-    run_stage(deck, 1)
-    run_stage(deck, 2)
-    text = run_stage(deck, 3).path.read_text(encoding="utf-8")
+    _through(deck, 4)
+    labels = sorted(l for l in fake.labels if l.startswith("stage4"))
+    assert labels == sorted(f"stage4 slide {i}" for i in range(1, 9))                   # slide 9, the call to action, is not read
+    msg = fake.messages["stage4 slide 3"]
+    read, current = msg.split("SLIDES ALREADY READ:")[1].split("SLIDE TO READ:")
+    assert "SLIDE 1" in read and "SLIDE 2" in read and "SLIDE 3" not in read and current.strip().startswith("SLIDE 3")
+    assert "SLIDE 4" not in msg
+    for leak in ("CAROUSEL OUTLINE", "SOURCE MEDIA", "FILE 3_content.md", "WHAT THE AUTHOR HAS DECIDED", "figures", ".html"):
+        assert leak not in msg, leak
     assert not fake.errors
+
+
+def test_stage_four_is_refused_without_the_content_file_and_calls_no_model(deck, slide_text, monkeypatch):
+    fake = _fake(monkeypatch, slide_text)
+    with pytest.raises(StageError, match="3_content.md"):
+        run_stage(deck, 4)
+    assert fake.labels == []
+
+
+def test_stage_four_writes_clarity_findings_with_a_suggestion_and_keeps_every_gap(deck, slide_text, monkeypatch):
+    many = lambda n, text: [{"quote": text, "kind": "phrase", "severity": "bloquant", "why": f"g{i}", "fix": "replace",   # noqa: E731
+                             "suggestion": "Redit " + "abcde"[i] + "."} for i in range(5)] if n == 2 else []
+    _fake(monkeypatch, slide_text, clarity_gaps=many)
+    res = _through(deck, 4)
+    text = res.path.read_text(encoding="utf-8")
+    assert res.path.name == "4_clarity.md" and res.count == 5                              # outside any cap of 3 per slide
+    assert "# Review — stage 4 · Clarity" in text and "### 4.1 — slide 2" in text and "· à corriger (Clarity)" in text
+    assert text.count("Suggestion : Redit") == 5 and "## À corriger" in text
+
+
+def test_a_blocking_gap_is_a_problem_and_a_minor_one_an_optional_improvement(deck, slide_text, monkeypatch):
+    _fake(monkeypatch, slide_text)
+    text = _through(deck, 4).path.read_text(encoding="utf-8")
     problems, optional = text.split("## Améliorations facultatives")
-    assert "(Compréhension)" in problems and "(Compréhension)" in optional                  # blocking gaps are problems, minor ones optional
-    assert text.count("correction du écart") == 8                                           # one per slide read cold, none for slide 9
+    assert "slide 1" in problems and "slide 2" in optional and "slide 9" not in text         # odd slides blocking, even minor
 
 
-def test_gap_errors_refuse_an_unknown_gap_a_wrong_quote_and_clarity_without_a_gap():
-    from tools.deck_cold_read import Gap, SlideRead
-    read = SlideRead(understood="u", gaps=[Gap(quote="le passage flou", kind="phrase", severity="bloquant", why="w")])
-    ok = StageFinding(gap=1, quote="le passage flou", why="w")
-    assert stages.gap_errors([ok], read) == []
-    assert any("there are 1 gap" in e for e in stages.gap_errors([StageFinding(gap=2, quote="x", why="w")], read))
-    assert any("must be the quote of gap 1" in e for e in stages.gap_errors([StageFinding(gap=1, quote="autre chose", why="w")], read))
-    assert any("without a `gap`" in e for e in stages.gap_errors([StageFinding(criterion="clarity", why="w")], read))
-    assert any("there are 0 gap" in e for e in stages.gap_errors([ok], None))
+def test_a_replacement_that_adds_a_number_or_a_name_is_sent_back_but_a_supply_note_is_not(deck, slide_text, monkeypatch):
+    def gaps(n, text):
+        if n != 1:
+            return []
+        return [{"quote": text, "kind": "terme", "severity": "bloquant", "why": "w", "fix": "replace",
+                 "suggestion": "Le chiffre de 42 % selon Eurostat."},
+                {"quote": text, "kind": "terme", "severity": "mineur", "why": "w", "fix": "supply",
+                 "suggestion": "Dire ce que désigne le terme : le chiffre est dans l'article."}]
+    fake = _fake(monkeypatch, slide_text, clarity_gaps=gaps)
+    _through(deck, 4)
+    assert len(fake.errors) == 1 and "42" in fake.errors[0] and "Eurostat" in fake.errors[0] and "supply" in fake.errors[0]
 
 
-def test_per_slide_keeps_every_gap_finding_outside_the_cap():
-    mk = lambda i: _f("problem", slides=[2], quote=f"q{i}", gap=i)
-    other = [_f("problem", slides=[2], quote=f"o{i}") for i in range(5)]
-    out = stages.per_slide([mk(1), mk(2), mk(3), mk(4), *other], [], [2], 3)
-    assert sum(f.gap is not None for f in out) == 4 and sum(f.gap is None for f in out) == 3
+def test_new_facts_finds_a_number_or_a_proper_name_absent_from_the_slide():
+    from tools.deck_cold_read import new_facts
+    slide = "La dette atteint 3,5 points du PIB selon l'OCDE."
+    assert new_facts("Dire que la dette atteint 3,5 points du PIB, selon l'OCDE.", slide) == []
+    assert new_facts("Dire que la dette monte de 12 %.", slide) == ["12"]
+    assert new_facts("Citer le rapport de Eurostat sur la dette.", slide) == ["Eurostat"]
+    assert new_facts("Un jury regarde d'où le candidat est parti.", slide) == []         # a capital at the start is no name
 
 
-def test_apply_gaps_sets_severity_and_criterion_from_the_gap():
-    from tools.deck_cold_read import Gap, SlideRead
-    read = SlideRead(understood="u", gaps=[Gap(quote="a", kind="terme", severity="mineur", why="w"),
-                                           Gap(quote="b", kind="lien", severity="bloquant", why="w")])
-    fs = [StageFinding(gap=1, severity="problem", why="w"), StageFinding(gap=2, severity="improvement", why="w")]
-    stages.apply_gaps(fs, read)
-    assert [(f.criterion, f.severity) for f in fs] == [("clarity", "improvement"), ("clarity", "problem")]
+def test_stage_five_does_not_see_the_source_and_leaves_what_stages_three_and_four_quote(deck, slide_text, monkeypatch):
+    fake = _fake(monkeypatch, slide_text)
+    _through(deck, 5)
+    assert "SOURCE MEDIA" not in fake.messages["stage5 slide 3"] and ARTICLE[200:300] not in fake.messages["stage5 slide 3"]
+    assert "FILE 4_clarity.md" in fake.messages["stage5 slide 3"] and "FILE 3_content.md" in fake.messages["stage5 slide 3"]
 
 
 def test_more_than_seven_findings_are_cut_to_seven(deck, slide_text, monkeypatch):
@@ -379,7 +402,7 @@ def test_more_than_seven_findings_are_cut_to_seven(deck, slide_text, monkeypatch
 
 
 def test_stage_one_holds_at_most_one_finding_per_element_so_three():
-    assert STAGES[1].cap == 3 and "au plus 3 constats" in build_message(STAGES[1], _views(), None, "")
+    assert STAGES[1].cap == 3 and "at most 3 findings" in build_message(STAGES[1], _views(), None, "")
 
 
 def test_zero_findings_writes_a_file_that_says_so(deck, slide_text, monkeypatch):
@@ -392,9 +415,7 @@ def test_zero_findings_writes_a_file_that_says_so(deck, slide_text, monkeypatch)
 
 def test_a_quote_not_on_the_slide_is_sent_back(deck, slide_text, monkeypatch):
     fake = _fake(monkeypatch, slide_text, bad_quote=True)
-    run_stage(deck, 1)
-    run_stage(deck, 2)
-    run_stage(deck, 3)
+    _through(deck, 3)
     assert any("not on the slide" in e for e in fake.errors)
 
 
@@ -411,17 +432,17 @@ def test_a_rerun_keeps_one_previous_holding_the_edited_text(deck, slide_text, mo
     assert "ÉDITÉ" not in f.read_text(encoding="utf-8")
 
 
-def test_stage_three_adds_the_hard_rule_findings_and_stage_four_the_advisory_ones(deck, slide_text, monkeypatch):
+def test_stage_three_adds_the_hard_rule_findings_and_stage_five_the_advisory_ones(deck, slide_text, monkeypatch):
     _fake(monkeypatch, slide_text, silent_slides=True)
     marked = lambda c, m: [critic.Finding(slide=2, criterion=c, severity="problem", why=m, quote="", suggestion="")]   # noqa: E731
     monkeypatch.setattr(stages, "hard_rule_findings", lambda v, s: marked("accuracy", "MARQUE-DUR") + marked("non_repetition", "MARQUE-REPET"))
     monkeypatch.setattr(stages, "advisory_findings", lambda v: marked("voice", "MARQUE-VOIX"))
-    run_stage(deck, 1)
-    run_stage(deck, 2)
-    t3 = run_stage(deck, 3).path.read_text(encoding="utf-8")
+    t3 = _through(deck, 3).path.read_text(encoding="utf-8")
     t4 = run_stage(deck, 4).path.read_text(encoding="utf-8")
+    t5 = run_stage(deck, 5).path.read_text(encoding="utf-8")
     assert "MARQUE-DUR" in t3 and "MARQUE-VOIX" not in t3 and "MARQUE-REPET" not in t3
-    assert "MARQUE-VOIX" in t4 and "MARQUE-REPET" in t4 and "MARQUE-DUR" not in t4
+    assert "MARQUE-DUR" not in t4 and "MARQUE-VOIX" not in t4
+    assert "MARQUE-VOIX" in t5 and "MARQUE-REPET" in t5 and "MARQUE-DUR" not in t5
 
 
 # ── the command line ────────────────────────────────────────────────────────
@@ -429,14 +450,16 @@ def test_stage_three_adds_the_hard_rule_findings_and_stage_four_the_advisory_one
 def test_next_hint_gives_the_exact_next_command_or_says_it_is_done():
     assert stages.next_hint(1, "d", None, False) == "python main.py review d --stage 2"
     assert stages.next_hint(2, "d", "a.txt", True) == "python main.py review d --stage 3 --source a.txt --no-api"
-    assert stages.next_hint(4, "d", None, False) == "Les quatre étapes sont terminées."
+    assert stages.next_hint(4, "d", None, False) == "python main.py review d --stage 5"
+    assert stages.next_hint(5, "d", None, False) == "All five stages are done."
 
 
 def test_the_review_parser_takes_a_stage_and_refuses_rules_only_with_it(deck, monkeypatch):
     parser = main._build_parser()
     assert parser.parse_args(["review", "d", "--stage", "2"]).stage == 2
+    assert parser.parse_args(["review", "d", "--stage", "5"]).stage == 5
     with pytest.raises(SystemExit):
-        parser.parse_args(["review", "d", "--stage", "5"])
+        parser.parse_args(["review", "d", "--stage", "6"])
     monkeypatch.setattr(stages, "_call_with_retry", lambda *a, **k: pytest.fail("no model call expected"))
     with pytest.raises(SystemExit) as e:
         asyncio.run(main.cmd_review(parser.parse_args(["review", str(deck), "--stage", "1", "--rules-only"])))
@@ -491,37 +514,41 @@ def test_stage_one_never_warns(deck, slide_text, monkeypatch):
     assert run_stage(deck, 1).warning == "" and run_stage(deck, 1).warning == ""
 
 
-def test_stage_four_only_polishes_and_stage_three_owns_what_changes_the_information():
-    three, four = _prompt(3), _prompt(4)
-    assert "Compréhension" in three and "change l'information" in three
-    for owned in ("référence pendante", "terme technique sans glose", "ligne trop mince", "ne correspond pas au titre"):
-        assert owned in three
-    assert "POLIT" in four and "ni ajouter ni retirer" in four
-    asked = four.split("Ce que tu examines, et rien d'autre :")[1].split("Tu ne juges ni la pertinence")[0]
-    assert all(w not in asked for w in ("glose", "trop mince", "correspond pas au titre", "références pendantes"))
-    assert "ne revient pas" in three and "ne revient pas" in four
-    assert "ne vois ni le texte des slides" in _prompt(2) and "jamais de fusion" not in _prompt(2)
-    for item in ("Liens avec les slides voisines", "Une slide, une idée", "Fiabilité des chiffres", "Élagage"):
+def test_stage_five_only_polishes_stage_three_owns_the_content_and_stage_four_the_clarity():
+    three, four, five = _prompt(3), _prompt(4), _prompt(5)
+    assert "changes the information" in three and "stage 4 (Clarity)" in three
+    assert "Comprehension" not in three and "cold" not in three.lower()
+    assert "dangling reference" in three                                    # named, as the stage 4 test, not a check of this stage
+    assert "POLISHES" in five and "can neither add nor remove a fact" in five
+    asked = five.split("What you examine, and nothing else:")[1].split("You do not judge relevance")[0]
+    assert all(w not in asked for w in ("gloss", "too thin", "does not match the title", "dangling"))
+    assert "does not come back" in three and "does not come back" in five
+    assert "reads only the titles" not in _prompt(2) and "You see neither the slides' body text" in _prompt(2)
+    for item in ("Links with the neighbouring slides", "One slide, one idea", "Reliability of figures", "Pruning"):
         assert item in three
+    assert "first-time reader" in four and "`replace`" in four and "`supply`" in four and "no number and no proper name" in four
 
 
-def test_a_stage_four_finding_on_a_passage_stage_three_quotes_is_dropped(deck, slide_text, monkeypatch):
+def test_a_stage_five_finding_on_a_passage_stages_three_or_four_quote_is_dropped(deck, slide_text, monkeypatch):
     quoted = slide_text[3]
     (deck / "review").mkdir(parents=True, exist_ok=True)
     (deck / "review" / "3_content.md").write_text(f"## 3.1 — slide 3\n« {quoted} »\nPourquoi : w\nPiste : p\n", encoding="utf-8")
-    covered = stages.covered_quotes(STAGES[4], deck / "review")
-    assert covered and stages.covered_quotes(STAGES[3], deck / "review") == []
+    (deck / "review" / "4_clarity.md").write_text("## 4.1 — slide 4\n« la phrase du lecteur à froid »\nPourquoi : w\n", encoding="utf-8")
+    covered = stages.covered_quotes(STAGES[5], deck / "review")
+    assert len(covered) == 2 and stages.covered_quotes(STAGES[3], deck / "review") == []
+    assert stages.covered_quotes(STAGES[4], deck / "review") == []
     on = _f(slides=[3], criterion="language", quote=quoted[:40])
     inside = _f(slides=[3], criterion="language", quote=quoted + " et la suite")
+    cold = _f(slides=[4], criterion="language", quote="la phrase du lecteur à froid")
     other = _f(slides=[3], criterion="language", quote="une autre phrase de la slide")
-    kept, dropped = stages.drop_covered([on, inside, other], covered)
-    assert kept == [other] and dropped == 2
+    kept, dropped = stages.drop_covered([on, inside, cold, other], covered)
+    assert kept == [other] and dropped == 3
     assert stages.drop_covered([_f(slides=[3])], covered) == ([_f(slides=[3])], 0)     # no quote: nothing to compare
 
 
 def test_every_stage_asks_for_one_suggestion_never_alternatives():
     for n in STAGES:
-        assert "jamais « ou »" in _prompt(n), n
+        assert "never « or »" in _prompt(n), n
 
 
 # ── stage 3: two sections, improvements capped, duplicates merged ───────────
@@ -611,8 +638,8 @@ def test_a_merge_pass_removes_what_it_groups_in_a_real_run(deck, slide_text, mon
 
 def test_stage_three_asks_for_no_quota_and_one_improvement_at_most():
     three = _prompt(3)
-    assert "au plus UN constat `improvement`" in three and "n'est pas un objectif" in three
-    assert (PROMPTS / "stage3_merge.md").exists() and "LA MÊME" in (PROMPTS / "stage3_merge.md").read_text(encoding="utf-8")
+    assert "at most ONE `improvement`" in three and "not a target" in three
+    assert (PROMPTS / "stage3_merge.md").exists() and "THE SAME" in (PROMPTS / "stage3_merge.md").read_text(encoding="utf-8")
 
 
 def test_a_long_title_is_shortened_in_headings():
@@ -633,6 +660,6 @@ def test_the_promise_and_the_arrival_must_quote_a_line_of_the_deck():
 def test_stage_one_says_it_sets_the_target_and_stage_two_checks_the_goal_on_the_slides():
     assert "elle ne modifie pas le carrousel" in render(STAGES[1], "D", [], plan=PLAN)
     one, two = _prompt(1), _prompt(2)
-    assert "recopiée mot pour mot entre « »" in one and "prêt à être collé" in one
-    for check in ("porte-t-elle la promesse arrêtée", "portent-ils le fil", "arrive-t-elle là où l'objectif le dit"):
+    assert "copied word for word between « »" in one and "ready to paste" in one
+    for check in ("does the hook slide carry the promise", "do the titles carry the thread", "arrive where the goal says it does"):
         assert check in two

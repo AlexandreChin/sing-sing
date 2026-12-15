@@ -42,7 +42,7 @@ def parse_blocks(n: int, text: str) -> dict[str, Block]:
     for sec in re.split(r"(?m)^(?=#{2,3} )", text):
         first = sec.split("\n", 1)[0]
         body = " ".join(sec.split())
-        if n in (3, 4):
+        if n in (3, 4, 5):
             m = _HEAD.match(first)
             if m and m.group(1) == str(n):
                 q = re.search(r"(?m)^« (.+) »$", sec)
@@ -144,7 +144,7 @@ def notes_for_run(review_dir: Path, n: int, deck_text: str) -> list[str]:
 
 def summary(review_dir: Path) -> str:
     """The tally per stage and criterion, after logging every stage's current decisions."""
-    for n in (1, 2, 3, 4):
+    for n in (1, 2, 3, 4, 5):
         log_decisions(review_dir, n)
     path = review_dir / LOG
     if not path.exists():

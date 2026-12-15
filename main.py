@@ -644,7 +644,7 @@ async def cmd_review(args: argparse.Namespace) -> None:
         if res.merged:
             print(f"{res.merged} constat(s) fusionné(s) : la même correction était demandée à plusieurs endroits.", file=sys.stderr)
         if res.dropped:
-            print(f"{res.dropped} constat(s) de formulation écarté(s) : l'étape 3 vise déjà ce passage.", file=sys.stderr)
+            print(f"{res.dropped} constat(s) de formulation écarté(s) : les étapes 3 et 4 visent déjà ce passage.", file=sys.stderr)
         print(next_hint(args.stage, args.deck, args.source, args.no_api))
         return
     try:
@@ -843,8 +843,8 @@ def _build_parser() -> argparse.ArgumentParser:
     p.add_argument("--write-manifest", action="store_true", help="write deck.md for a deck folder and stop")
     p.add_argument("--decisions", action="store_true",
                    help="staged review: tally what was kept, edited and deleted in each stage file, per criterion")
-    p.add_argument("--stage", type=int, choices=[1, 2, 3, 4],
-                   help="staged review, from the whole deck to the wording: 1 plan, 2 flow, 3 content, 4 wording; "
+    p.add_argument("--stage", type=int, choices=[1, 2, 3, 4, 5],
+                   help="staged review, from the whole deck to the wording: 1 goal, 2 flow, 3 content, 4 clarity, 5 wording; "
                         "writes review/N_*.md to edit (keep, delete or rewrite each suggestion), then run the next stage")
     p.add_argument("--cold-read", action="store_true",
                    help="read the slides in swipe order knowing only the slides already read (no source, plan or later "

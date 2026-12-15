@@ -39,7 +39,7 @@ def test_a_slide_is_read_after_the_slides_before_it_and_nothing_after(steps, mon
     assert pick_read.read_pick(steps, "solution") == []
     (label, message), = spy.messages
     assert label == "cold read solution"
-    read, current = message.split("SLIDES DÉJÀ LUES :")[1].split("SLIDE À LIRE :")
+    read, current = message.split("SLIDES ALREADY READ:")[1].split("SLIDE TO READ:")
     assert "SLIDE 2" in read and "SLIDE 3" in read and "SLIDE 4" in read      # résumé, logique, moment
     assert "SLIDE 6" not in read and "SLIDE 6" not in current                 # nothing after
     assert current.strip().startswith("SLIDE 5")
@@ -50,7 +50,7 @@ def test_the_hook_is_read_with_no_earlier_slide(steps, monkeypatch):
     spy = Spy()
     monkeypatch.setattr(cold, "_call_with_retry", spy)
     pick_read.read_pick(steps, "hook")
-    assert "(aucune : c'est la première slide)" in spy.messages[0][1]
+    assert "(none: this is the first slide)" in spy.messages[0][1]
 
 
 def test_the_axe_and_the_caption_are_not_read(steps, monkeypatch):

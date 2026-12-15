@@ -1,4 +1,4 @@
-"""The staged review of a carousel, any archetype: four stages from the whole deck down to the wording, each writing an
+"""The staged review of a carousel, any archetype: five stages from the whole deck down to the wording, each writing an
 editable Markdown file in `review/` (keep a suggestion to accept it, delete it to reject it, rewrite its « Suggestion » to
 modify it). A stage is given the files of the earlier stages exactly as the author left them: there is no parser and no
 decision log. Report only: nothing in the deck is changed."""
@@ -37,13 +37,15 @@ class Stage:
     cap: int = MAX_FINDINGS    # most findings the file may hold
     slide_cap: int = 0         # per-slide stages: most findings one slide may hold (0 = only the file cap)
     sections: bool = False     # the file shows the problems first, then the optional improvements
+    merge: bool = False        # one short call groups findings that ask for the same correction (stage 3)
 
 
 STAGES: dict[int, Stage] = {s.n: s for s in (
-    Stage(1, "goal", "Objectif", "structure", False, "stage1_goal.md", cap=3),
-    Stage(2, "flow", "Enchaînement", "structure", False, "stage2_flow.md"),
-    Stage(3, "content", "Contenu des slides", "passage", True, "stage3_content.md", slide_cap=3, sections=True),
-    Stage(4, "wording", "Formulation", "passage", True, "stage4_wording.md"),
+    Stage(1, "goal", "Goal", "structure", False, "stage1_goal.md", cap=3),
+    Stage(2, "flow", "Flow", "structure", False, "stage2_flow.md"),
+    Stage(3, "content", "Content", "passage", True, "stage3_content.md", slide_cap=3, sections=True, merge=True),
+    Stage(4, "clarity", "Clarity", "passage", True, "stage4_clarity.md", cap=10 ** 6, sections=True),   # no cap: the reader's gaps are all kept
+    Stage(5, "wording", "Wording", "passage", True, "stage5_wording.md"),
 )}
 
 
@@ -61,7 +63,6 @@ class StageFinding(BaseModel):
     piste: str = ""
     target: str = ""      # stage 1: promesse, fil or arrivee; stage 2: slide:N (edit a slide) or after:N (add one)
     proposal: str = ""    # stages 1–2: that element's line, rewritten (the whole fix, no alternative)
-    gap: int | None = None    # stage 3: the number of the cold-read gap this finding corrects (its severity and criterion come from it)
 
 
 class Plan(BaseModel):
@@ -115,7 +116,7 @@ def _where(slides: list[int], titles: dict[int, str] | None = None) -> str:
 
 def render(stage: Stage, deck_title: str, findings: list[StageFinding], plan: Plan | None = None,
            story: str = "", slides: list[SlideRole] | None = None, titles: dict[int, str] | None = None) -> str:
-    head = [f"# Relecture — étape {stage.n} · {stage.title}        {deck_title}", ""]
+    head = [f"# Review — stage {stage.n} · {stage.title}        {deck_title}", ""]
     if stage.n == 1:
         return _render_plan(head, findings, plan or Plan())
     if stage.n == 2:
@@ -238,8 +239,8 @@ def target_errors(findings: list[StageFinding], slide_numbers: list[int], n: int
 
 # ── what a stage is given ───────────────────────────────────────────────────
 
-_CONTEXT_HEAD = ("CE QUE L'AUTEUR A DÉCIDÉ JUSQU'ICI (les fichiers des étapes précédentes, tels qu'il les a laissés ; "
-                 "un constat absent a été écarté ; un texte qu'il a ajouté ou réécrit est une décision) :")
+_CONTEXT_HEAD = ("WHAT THE AUTHOR HAS DECIDED SO FAR (the files of the earlier stages, as they left them; "
+                 "a finding that is absent was discarded; a text they added or rewrote is a decision):")
 
 
 def earlier_context(review_dir: Path, n: int) -> str:
@@ -253,7 +254,7 @@ def earlier_context(review_dir: Path, n: int) -> str:
     for k in range(1, n):
         f = review_dir / filename(STAGES[k])
         if f.exists():
-            parts.append(f"FICHIER {f.name}\n{f.read_text(encoding='utf-8')}")
+            parts.append(f"FILE {f.name}\n{f.read_text(encoding='utf-8')}")
     return "\n\n".join(parts)
 
 
@@ -272,7 +273,7 @@ def titles_block(views: list[SlideView]) -> str:
     out = []
     for v in views:
         title, lead = title_and_lead(v)
-        out.append(f"{v.n}. {title}" + (f" — {lead}" if lead else "") + (f"\n   But : {v.purpose}" if v.purpose else ""))
+        out.append(f"{v.n}. {title}" + (f" — {lead}" if lead else "") + (f"\n   Purpose: {v.purpose}" if v.purpose else ""))
     return "\n".join(out)
 
 
@@ -292,69 +293,36 @@ def figures_table(views: list[SlideView]) -> str:
                 if v.n not in seen.setdefault(raw, []):
                     seen[raw].append(v.n)
     lines = [f"« {k} » : slide{'s' if len(ns) > 1 else ''} {', '.join(map(str, ns))}" for k, ns in list(seen.items())[:40]]
-    return ("CHIFFRES DU CARROUSEL (relevés dans le texte des slides, pour vérifier qu'un même chiffre est écrit et chiffré "
-            "pareil partout) :\n" + "\n".join(lines)) if lines else ""
+    return ("CAROUSEL FIGURES (read from the slides' text, to check that a same figure is written and computed the same "
+            "way everywhere):\n" + "\n".join(lines)) if lines else ""
 
 
 def _neighbours(views: list[SlideView], view: SlideView) -> str:
     i = [v.n for v in views].index(view.n)
     out = []
     if i > 0:
-        out.append("SLIDE PRÉCÉDENTE (à lire pour le lien avec cette slide, pas pour la relire) :\n" + _slide_block(views[i - 1]))
+        out.append("PREVIOUS SLIDE (read for the link with this slide, not to review it again):\n" + _slide_block(views[i - 1]))
     if i + 1 < len(views):
-        out.append("SLIDE SUIVANTE (à lire pour le lien avec cette slide, pas pour la relire) :\n" + _slide_block(views[i + 1]))
+        out.append("NEXT SLIDE (read for the link with this slide, not to review it again):\n" + _slide_block(views[i + 1]))
     return "\n\n".join(out)
 
 
-def gaps_block(read) -> str:
-    """The cold reader's gaps for one slide, numbered, for the content call (`read` is None for a slide that is not read cold)."""
-    if read is None:
-        return "ÉCARTS DE LECTURE À FROID DE CETTE SLIDE : (slide fixe du gabarit, non lue à froid)"
-    if not read.gaps:
-        return f"ÉCARTS DE LECTURE À FROID DE CETTE SLIDE : aucun. Ce que le lecteur en a compris : {read.understood}"
-    lines = [f"{i}. [{g.severity} · {g.kind}] « {g.quote} » : {g.why}" for i, g in enumerate(read.gaps, 1)]
-    return ("ÉCARTS DE LECTURE À FROID DE CETTE SLIDE (relevés par un lecteur qui n'a vu ni le média ni la suite ; "
-            f"ce qu'il en a compris : {read.understood}) :\n" + "\n".join(lines))
-
-
-def gap_errors(findings: list[StageFinding], read) -> list[str]:
-    """A finding that cites a gap must cite one that exists and quote it; a finding that quotes none may not claim `clarity`."""
-    gaps = read.gaps if read else []
-    errors = []
-    for i, f in enumerate(findings):
-        if f.gap is None:
-            if f.criterion == "clarity":
-                errors.append(f"findings[{i}] has criterion clarity without a `gap` number: give the number of the gap it corrects")
-        elif not 1 <= f.gap <= len(gaps):
-            errors.append(f"findings[{i}].gap is {f.gap}: there are {len(gaps)} gap(s) on this slide")
-        elif _norm(f.quote) not in _norm(gaps[f.gap - 1].quote) and _norm(gaps[f.gap - 1].quote) not in _norm(f.quote):
-            errors.append(f"findings[{i}].quote must be the quote of gap {f.gap}: « {gaps[f.gap - 1].quote[:80]} »")
-    return errors
-
-
-def apply_gaps(findings: list[StageFinding], read) -> None:
-    """What a gap decides, not the model: a blocking gap is a problem to correct, a minor one an optional improvement."""
-    for f in findings:
-        if f.gap is not None and read and 1 <= f.gap <= len(read.gaps):
-            f.criterion = "clarity"
-            f.severity = "problem" if read.gaps[f.gap - 1].severity == "bloquant" else "improvement"
-
-
 def build_message(stage: Stage, views: list[SlideView], source: str | None, context: str,
-                  view: SlideView | None = None, read=None) -> str:
+                  view: SlideView | None = None) -> str:
     prompt = (_PROMPTS / stage.prompt).read_text(encoding="utf-8").replace("{{max_findings}}", str(stage.slide_cap or stage.cap))
     if stage.n == 2:                                     # the slide sorter: titles and subtitles, no body text, no source
-        parts = [prompt, "TITRES ET SOUS-TITRES DES SLIDES :\n" + titles_block(views)]
+        parts = [prompt, "TITLES AND SUBTITLES OF THE SLIDES:\n" + titles_block(views)]
         if context:
             parts.append(context)
         return "\n\n---\n\n".join(parts)
-    deck = _slide_block(view) if view else "LE CARROUSEL :\n\n" + "\n\n".join(_slide_block(v) for v in views)
-    parts = [prompt, f"PLAN DU CARROUSEL :\n{_outline(views)}",
-             f"MÉDIA SOURCE :\n{source.strip()}" if source else "MÉDIA SOURCE : (non fourni — ne juge pas la fidélité)"]
+    deck = _slide_block(view) if view else "THE CAROUSEL:\n\n" + "\n\n".join(_slide_block(v) for v in views)
+    parts = [prompt, f"CAROUSEL OUTLINE:\n{_outline(views)}"]
+    if stage.n != 5:                                     # the wording pass never sees the source: it polishes, it does not check facts
+        parts.append(f"SOURCE MEDIA:\n{source.strip()}" if source else "SOURCE MEDIA: (not provided: do not judge fidelity)")
     if context:
         parts.append(context)
     if stage.n == 3 and view:
-        parts += [t for t in (_neighbours(views, view), figures_table(views), gaps_block(read)) if t]
+        parts += [t for t in (_neighbours(views, view), figures_table(views)) if t]
     parts.append(deck)
     return "\n\n---\n\n".join(parts)
 
@@ -379,7 +347,7 @@ class StageResult:
     path: Path
     count: int
     warning: str = ""
-    dropped: int = 0      # stage 4 findings left out because stage 3 already covers their passage
+    dropped: int = 0      # stage 5 findings left out because stage 3 already covers their passage
     merged: int = 0       # stage 3 findings folded into another one that asks for the same correction
     notes: tuple = ()     # what the author did with the earlier file(s): decisions, findings already applied
 
@@ -393,30 +361,21 @@ def _fixed(stage: Stage, views: list[SlideView], source: str | None) -> list[Sta
     """The findings that need no model, kept to the stage they belong to."""
     if stage.n == 3:
         return [from_rule(f) for f in hard_rule_findings(views, source) if f.criterion != "non_repetition"]
-    if stage.n == 4:
+    if stage.n == 5:
         return [from_rule(f) for f in hard_rule_findings(views, source) if f.criterion == "non_repetition"
                 ] + [from_rule(f) for f in advisory_findings(views)]
     return []
-
-
-def _cold(views: list[SlideView], view: SlideView, no_api: bool):
-    """The cold reader's read of one slide, made without the source; None for the template's fixed call-to-action slide."""
-    from tools.deck_cold_read import is_fixed, read_slide        # imported here: the cold read imports this module
-    return None if is_fixed(view) else read_slide(views, [v.n for v in views].index(view.n), no_api)
 
 
 def _ask(stage: Stage, views: list[SlideView], source: str | None, context: str, no_api: bool,
          view: SlideView | None = None) -> StageOutput:
     texts = {v.n: " ".join(e.text for e in v.elements) for v in views}
     label = f"stage{stage.n}" + (f" slide {view.n}" if view else "")
-    read = _cold(views, view, no_api) if stage.n == 3 and view else None
 
     def validator(data):
         out = StageOutput.model_validate(data)
         nums = [v.n for v in views]
         errors = quote_errors(stage, out.findings, texts)
-        if stage.n == 3:
-            errors += gap_errors(out.findings, read)
         if stage.n == 1:
             errors += goal_errors(out.plan, texts)
         if stage.n in (1, 2):
@@ -425,13 +384,12 @@ def _ask(stage: Stage, views: list[SlideView], source: str | None, context: str,
             errors += slide_errors(out.slides, nums)
         return errors
 
-    data = _call_with_retry(build_message(stage, views, source, context, view, read), StageOutput.model_json_schema(),
+    data = _call_with_retry(build_message(stage, views, source, context, view), StageOutput.model_json_schema(),
                             validator, no_api=no_api, label=label)
     out = StageOutput.model_validate(data)
     if view:
         for f in out.findings:
             f.slides = [view.n]
-        apply_gaps(out.findings, read)
     return out
 
 
@@ -482,11 +440,9 @@ def per_slide(model: list[StageFinding], fixed: list[StageFinding], numbers: lis
     out = []
     for n in numbers:
         picked = select(mine(model, n) + mine(fixed, n), [], 10 ** 6)          # problems first, the rest in order
-        gaps = [f for f in picked if f.gap is not None]                         # the cold reader's gaps: all kept, outside the cap
-        picked = [f for f in picked if f.gap is None]
         problems = [f for f in picked if f.severity == "problem"][:cap]
         improvements = [f for f in picked if f.severity != "problem"][:min(max_improvements, cap - len(problems))]
-        out += problems + improvements + sorted(gaps, key=lambda f: f.gap)
+        out += problems + improvements
     return out + [f for f in fixed if not f.slides][:cap]
 
 
@@ -520,7 +476,7 @@ def merge_duplicates(findings: list[StageFinding], titles: dict[int, str], no_ap
     name = lambda f: f"slide {f.slides[0]} ({titles.get(f.slides[0], '')})" if f.slides else "deck"
     listing = "\n".join(f"{i}. {name(f)} · {_LABEL.get(f.criterion, f.criterion)} · « {f.quote} » — {f.why} — Suggestion : {f.piste}"
                         for i, f in enumerate(findings, 1))
-    message = (_PROMPTS / "stage3_merge.md").read_text(encoding="utf-8") + "\n\n---\n\nCONSTATS :\n" + listing
+    message = (_PROMPTS / "stage3_merge.md").read_text(encoding="utf-8") + "\n\n---\n\nFINDINGS:\n" + listing
     data = _call_with_retry(message, MergeOutput.model_json_schema(),
                             lambda d: merge_errors(MergeOutput.model_validate(d), len(findings)), no_api=no_api,
                             label="stage3 merge")
@@ -538,13 +494,15 @@ _MIN_OVERLAP = 12
 
 
 def covered_quotes(stage: Stage, review_dir: Path) -> list[str]:
-    """The passages the previous stage's file still quotes (stage 4 polishes what stage 3 left alone)."""
-    if stage.n != 4:
+    """The passages the content and clarity files still quote (the wording stage polishes what they left alone)."""
+    if stage.n != 5:
         return []
-    f = review_dir / filename(STAGES[3])
-    if not f.exists():
-        return []
-    return [_norm(q) for q in re.findall(r"(?m)^« (.+) »$", f.read_text(encoding="utf-8")) if len(_norm(q)) >= _MIN_OVERLAP]
+    out = []
+    for k in (3, 4):
+        f = review_dir / filename(STAGES[k])
+        if f.exists():
+            out += [_norm(q) for q in re.findall(r"(?m)^« (.+) »$", f.read_text(encoding="utf-8")) if len(_norm(q)) >= _MIN_OVERLAP]
+    return out
 
 
 def drop_covered(findings: list[StageFinding], covered: list[str]) -> tuple[list[StageFinding], int]:
@@ -564,7 +522,10 @@ def run_stage(target: Path, n: int, source: Path | None = None, no_api: bool = F
     notes = notes_for_run(review_dir, n, " ".join(e.text for v in views for e in v.elements))
     text = manifest.source.read_text(encoding="utf-8") if manifest.source and manifest.source.exists() else None
     plan, story, slides = None, "", None
-    if stage.per_slide:
+    if stage.n == 4:                                    # the reader never sees the source, the plan or a stage file
+        from tools.deck_cold_read import clarity_findings      # imported here: the cold read imports this module
+        model = clarity_findings(views, no_api)
+    elif stage.per_slide:
         with ThreadPoolExecutor(max_workers=4) as pool:
             outs = list(pool.map(lambda v: _ask(stage, views, text, context, no_api, v), views))
         model = [f for o in outs for f in o.findings]
@@ -578,7 +539,7 @@ def run_stage(target: Path, n: int, source: Path | None = None, no_api: bool = F
                 else select(model, fixed, stage.cap))
     titles = {v.n: _short(title_and_lead(v)[0]) for v in views}
     merged = 0
-    if stage.sections:
+    if stage.merge:
         try:
             findings, merged = merge_duplicates(findings, titles, no_api)
         except Exception as e:                      # the merge only tidies: a failed call must not lose the slide reads
@@ -596,6 +557,6 @@ def run_stage(target: Path, n: int, source: Path | None = None, no_api: bool = F
 def next_hint(n: int, deck: str, source: str | None, no_api: bool) -> str:
     """The exact command for the stage after `n`, or the sentence saying the last one is done."""
     if n >= max(STAGES):
-        return "Les quatre étapes sont terminées."
+        return "All five stages are done."
     return (f"python main.py review {deck} --stage {n + 1}" + (f" --source {source}" if source else "")
             + (" --no-api" if no_api else ""))
