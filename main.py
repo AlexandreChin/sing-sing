@@ -571,6 +571,20 @@ async def cmd_review(args: argparse.Namespace) -> None:
         from tools.deck_review_stages import review_dir_for
         print(summary(review_dir_for(target)))
         return
+    if args.cold_read:
+        from tools.deck_cold_read import run_cold_read
+        if args.stage or args.rules_only:
+            print("review: --cold-read is its own pass: it does not combine with --stage or --rules-only", file=sys.stderr)
+            sys.exit(2)
+        if args.source:
+            print("review: --source is ignored by --cold-read: the cold reader never sees the source", file=sys.stderr)
+        try:
+            res = await asyncio.to_thread(run_cold_read, target, args.no_api)
+        except ManifestError as e:
+            print(f"review: {e}", file=sys.stderr)
+            sys.exit(2)
+        print(f"{res.count} écart(s) relevé(s) dans {res.path}. Rien n'est modifié.")
+        return
     if args.stage:
         from tools.deck_review_stages import StageError, next_hint, run_stage
         if args.rules_only:
@@ -786,6 +800,9 @@ def _build_parser() -> argparse.ArgumentParser:
     p.add_argument("--stage", type=int, choices=[1, 2, 3, 4],
                    help="staged review, from the whole deck to the wording: 1 plan, 2 flow, 3 content, 4 wording; "
                         "writes review/N_*.md to edit (keep, delete or rewrite each suggestion), then run the next stage")
+    p.add_argument("--cold-read", action="store_true",
+                   help="read the slides in swipe order knowing only the slides already read (no source, plan or later "
+                        "slide) and report what a reader had to guess: writes review/cold_read.md")
     p.set_defaults(func=cmd_review)
 
     return parser

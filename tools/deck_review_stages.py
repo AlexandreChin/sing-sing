@@ -61,6 +61,7 @@ class StageFinding(BaseModel):
     piste: str = ""
     target: str = ""      # stage 1: promesse, fil or arrivee; stage 2: slide:N (edit a slide) or after:N (add one)
     proposal: str = ""    # stages 1–2: that element's line, rewritten (the whole fix, no alternative)
+    gap: int | None = None    # stage 3: the number of the cold-read gap this finding corrects (its severity and criterion come from it)
 
 
 class Plan(BaseModel):
@@ -305,8 +306,42 @@ def _neighbours(views: list[SlideView], view: SlideView) -> str:
     return "\n\n".join(out)
 
 
+def gaps_block(read) -> str:
+    """The cold reader's gaps for one slide, numbered, for the content call (`read` is None for a slide that is not read cold)."""
+    if read is None:
+        return "ÉCARTS DE LECTURE À FROID DE CETTE SLIDE : (slide fixe du gabarit, non lue à froid)"
+    if not read.gaps:
+        return f"ÉCARTS DE LECTURE À FROID DE CETTE SLIDE : aucun. Ce que le lecteur en a compris : {read.understood}"
+    lines = [f"{i}. [{g.severity} · {g.kind}] « {g.quote} » : {g.why}" for i, g in enumerate(read.gaps, 1)]
+    return ("ÉCARTS DE LECTURE À FROID DE CETTE SLIDE (relevés par un lecteur qui n'a vu ni le média ni la suite ; "
+            f"ce qu'il en a compris : {read.understood}) :\n" + "\n".join(lines))
+
+
+def gap_errors(findings: list[StageFinding], read) -> list[str]:
+    """A finding that cites a gap must cite one that exists and quote it; a finding that quotes none may not claim `clarity`."""
+    gaps = read.gaps if read else []
+    errors = []
+    for i, f in enumerate(findings):
+        if f.gap is None:
+            if f.criterion == "clarity":
+                errors.append(f"findings[{i}] has criterion clarity without a `gap` number: give the number of the gap it corrects")
+        elif not 1 <= f.gap <= len(gaps):
+            errors.append(f"findings[{i}].gap is {f.gap}: there are {len(gaps)} gap(s) on this slide")
+        elif _norm(f.quote) not in _norm(gaps[f.gap - 1].quote) and _norm(gaps[f.gap - 1].quote) not in _norm(f.quote):
+            errors.append(f"findings[{i}].quote must be the quote of gap {f.gap}: « {gaps[f.gap - 1].quote[:80]} »")
+    return errors
+
+
+def apply_gaps(findings: list[StageFinding], read) -> None:
+    """What a gap decides, not the model: a blocking gap is a problem to correct, a minor one an optional improvement."""
+    for f in findings:
+        if f.gap is not None and read and 1 <= f.gap <= len(read.gaps):
+            f.criterion = "clarity"
+            f.severity = "problem" if read.gaps[f.gap - 1].severity == "bloquant" else "improvement"
+
+
 def build_message(stage: Stage, views: list[SlideView], source: str | None, context: str,
-                  view: SlideView | None = None) -> str:
+                  view: SlideView | None = None, read=None) -> str:
     prompt = (_PROMPTS / stage.prompt).read_text(encoding="utf-8").replace("{{max_findings}}", str(stage.slide_cap or stage.cap))
     if stage.n == 2:                                     # the slide sorter: titles and subtitles, no body text, no source
         parts = [prompt, "TITRES ET SOUS-TITRES DES SLIDES :\n" + titles_block(views)]
@@ -319,7 +354,7 @@ def build_message(stage: Stage, views: list[SlideView], source: str | None, cont
     if context:
         parts.append(context)
     if stage.n == 3 and view:
-        parts += [t for t in (_neighbours(views, view), figures_table(views)) if t]
+        parts += [t for t in (_neighbours(views, view), figures_table(views), gaps_block(read)) if t]
     parts.append(deck)
     return "\n\n---\n\n".join(parts)
 
@@ -364,15 +399,24 @@ def _fixed(stage: Stage, views: list[SlideView], source: str | None) -> list[Sta
     return []
 
 
+def _cold(views: list[SlideView], view: SlideView, no_api: bool):
+    """The cold reader's read of one slide, made without the source; None for the template's fixed call-to-action slide."""
+    from tools.deck_cold_read import is_fixed, read_slide        # imported here: the cold read imports this module
+    return None if is_fixed(view) else read_slide(views, [v.n for v in views].index(view.n), no_api)
+
+
 def _ask(stage: Stage, views: list[SlideView], source: str | None, context: str, no_api: bool,
          view: SlideView | None = None) -> StageOutput:
     texts = {v.n: " ".join(e.text for e in v.elements) for v in views}
     label = f"stage{stage.n}" + (f" slide {view.n}" if view else "")
+    read = _cold(views, view, no_api) if stage.n == 3 and view else None
 
     def validator(data):
         out = StageOutput.model_validate(data)
         nums = [v.n for v in views]
         errors = quote_errors(stage, out.findings, texts)
+        if stage.n == 3:
+            errors += gap_errors(out.findings, read)
         if stage.n == 1:
             errors += goal_errors(out.plan, texts)
         if stage.n in (1, 2):
@@ -381,12 +425,13 @@ def _ask(stage: Stage, views: list[SlideView], source: str | None, context: str,
             errors += slide_errors(out.slides, nums)
         return errors
 
-    data = _call_with_retry(build_message(stage, views, source, context, view), StageOutput.model_json_schema(),
+    data = _call_with_retry(build_message(stage, views, source, context, view, read), StageOutput.model_json_schema(),
                             validator, no_api=no_api, label=label)
     out = StageOutput.model_validate(data)
     if view:
         for f in out.findings:
             f.slides = [view.n]
+        apply_gaps(out.findings, read)
     return out
 
 
@@ -437,9 +482,11 @@ def per_slide(model: list[StageFinding], fixed: list[StageFinding], numbers: lis
     out = []
     for n in numbers:
         picked = select(mine(model, n) + mine(fixed, n), [], 10 ** 6)          # problems first, the rest in order
+        gaps = [f for f in picked if f.gap is not None]                         # the cold reader's gaps: all kept, outside the cap
+        picked = [f for f in picked if f.gap is None]
         problems = [f for f in picked if f.severity == "problem"][:cap]
         improvements = [f for f in picked if f.severity != "problem"][:min(max_improvements, cap - len(problems))]
-        out += problems + improvements
+        out += problems + improvements + sorted(gaps, key=lambda f: f.gap)
     return out + [f for f in fixed if not f.slides][:cap]
 
 

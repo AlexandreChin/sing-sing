@@ -27,6 +27,19 @@ def test_parse_blocks_stage3():
     assert b["3.2"].severity == "improvement"
 
 
+def test_a_cold_read_finding_is_parsed_and_tallied_under_comprehension(tmp_path):
+    gen = ("# Relecture — étape 3 · Contenu des slides        D\n\n## À corriger\n\n"
+           "### 3.1 — slide 7 (Trois principes) · à corriger (Compréhension)\n« La décision lit le chemin suivi »\n"
+           "Pourquoi : rien de concret derrière.\nSuggestion : Un jury regarde d'où le candidat est parti.\n")
+    b = d.parse_blocks(3, gen)
+    assert b["3.1"].criterion == "Compréhension" and b["3.1"].severity == "problem" and b["3.1"].quote.startswith("La décision")
+    (tmp_path / ".generated").mkdir()
+    (tmp_path / ".generated" / "3_content.md").write_text(gen, encoding="utf-8")
+    (tmp_path / "3_content.md").write_text(gen.replace("Un jury regarde", "Un jury compare"), encoding="utf-8")
+    assert d.log_decisions(tmp_path, 3) == {"kept": 0, "edited": 1, "deleted": 0}
+    assert "Compréhension" in d.summary(tmp_path)
+
+
 def test_decide_kept_edited_deleted():
     edited = GEN.replace("préciser", "préciser autrement").split("## 3.2")[0]
     assert d.decide(3, GEN, edited) == {"3.1": "edited", "3.2": "deleted"}

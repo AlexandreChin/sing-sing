@@ -54,6 +54,7 @@ python main.py fetch <article-url>         # scrape into samples/articles/<slug>
 python main.py review <deck folder | deck.md> [--source <article.txt>] [--rules-only] [--no-api] [--out <dir>]
 python main.py review <deck folder> --write-manifest      # writes deck.md: edit it, then review it
 python main.py review <deck folder | deck.md> --stage {1,2,3,4} [--source <article.txt>] [--no-api]   # staged review, global to detail: writes review/N_*.md to edit, then run the next stage
+python main.py review <deck folder | deck.md> --cold-read [--no-api]   # a reader's pass: slides in swipe order, no source or plan; writes review/cold_read.md (what was understood, what had to be guessed)
 
 # Utilities
 python main.py simplify <analysis.json>              # reduce an existing carousel
@@ -119,6 +120,7 @@ tools/
   deck_view.py                     a rendered HTML slide as its elements in reading order (Playwright, no archetype knowledge)
   deck_critic.py                   `review`: rules + one model pass per slide + one for the deck → review.md / review.json
   deck_review_stages.py            `review --stage N`: the four staged passes → review/N_*.md (prompts: agent/prompts/deck_critic/stage*.md)
+  deck_cold_read.py                `review --cold-read`: slides read in swipe order, knowing only the slides already read → review/cold_read.md
   scrape.py, search.py, validate.py, verify.py, graph_generator.py
   feeds.py                         curated free FR news feeds → candidates / fetch
 ```
@@ -177,7 +179,7 @@ slide-sorter check: the model sees only each slide's **title and subtitle** and 
 source; it writes the story the titles tell, one `### N. Title` per slide with its role, and a `Suggestion` where the structure
 breaks — retitle, remove, merge (attached to the first slide), move, add (`after:N`) —; it is the only stage that touches the list of
 slides), `3_content.md` (per slide, up to 3 findings each (`Stage.slide_cap`): relevance, logic inside the slide, accuracy against the
-source, comprehension, links to the previous and next slides (both given as read-only context; the fix edits this slide's text), one
+source, comprehension (stage 3 first runs the cold reader on the slide, without the source, and turns each gap it judges real into a finding with a fix: `criterion: clarity`, « Compréhension », severity from the gap (bloquant = à corriger, mineur = amélioration facultative), outside the cap of 3), links to the previous and next slides (both given as read-only context; the fix edits this slide's text), one
 idea per slide (cut the second idea, never split: the list of slides is stage 2's), figures (a table of every figure of the deck and
 its slides is built without a model and given to each call) and pruning (a shorter version keeping the key points); up to 3 problems and at most 1 improvement per slide, no quota (zero is the normal case); the file opens with a per-slide tally, lists the problems (`## À corriger`) then the optional improvements (`## Améliorations facultatives`, to delete as a whole if unwanted: what stays counts as accepted); one short extra call (`stage3_merge.md`) groups findings that ask for the same correction and the code keeps one, naming the other slides in its `Pourquoi`), `4_wording.md`
 (per slide, polish only: language, repeated words, tone, naturalness, plus the voice, echo and layout checks; a rewrite never adds or
@@ -191,6 +193,16 @@ as they stand (a missing file of N-1 is refused). Rerunning a stage overwrites i
 editing the deck run `render` before the next stage. Each run also reports, from the previous stage's file, what the author kept, edited or deleted and which quoted findings are already applied to the deck or still pending (`tools/deck_review_decisions.py`: the generated copy of each file is kept in `review/.generated/`, decisions are appended once per generated version to `review/decisions.jsonl`, and `review <deck> --decisions` prints the tally per stage and criterion; the author's files are never modified). Every run prints the exact next command, and a ⚠ when the deck is unchanged
 since the previous stage while that stage's file still holds findings (`review/deck_state.json` keeps a hash of the deck per stage; a
 warning, never a refusal). The flat `review` is unchanged. Spec `docs/superpowers/specs/2026-12-03-staged-review-design.md`.
+
+**Cold read (`review <deck> --cold-read`, `tools/deck_cold_read.py`, prompt `agent/prompts/deck_critic/cold_read.md`):** a separate pass, not a numbered stage.
+The slides are read in swipe order the way a reader meets them: for slide k the model is given slides 1…k and nothing else (no plan, no
+source, no analysis, no review file, no later slide, no declared purpose or file name), so an idea used before it is introduced shows. It writes
+`review/cold_read.md`: per slide what it understood, then the gaps (`terme`, `idee`, `lien`, `phrase`, `question`), each with a `severity`
+(`bloquant` / `mineur`, required) and a quote that is checked to be on the slide; blocking gaps come first, then by kind. The template's
+call-to-action slide (file `…_cta.html`) is not read, and the prompt tells the reader to accept the fixed lines of slide 1 (source pill,
+signature, article card). It proposes no fix (it has neither the source nor the author's intent) and changes nothing; `--source` is
+ignored and it does not combine with `--stage`. One call per slide, four at a time. The same reader runs inside stage 3 (one cold call per
+slide before its content call, the template's call-to-action slide excepted); the standalone command shows the raw gaps, and nothing reads `cold_read.md`.
 
 **Instructions (editorial angle):** `--instructions`/`--instructions-file` on `analyze` or `produce`
 reach every analysis step and are kept in `analysis.json` (`article_metadata.extra_instructions`),

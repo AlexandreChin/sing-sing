@@ -231,8 +231,10 @@ def slide_text(deck_dir):
 
 
 class FakeStageCall:
-    def __init__(self, slide_text, structure_findings=None, bad_quote=False, silent_slides=False, merge_groups=None):
+    def __init__(self, slide_text, structure_findings=None, bad_quote=False, silent_slides=False, merge_groups=None,
+                 gap_findings=False):
         self.labels, self.messages, self.errors = [], {}, []
+        self.gap_findings = gap_findings
         self.merge_groups = merge_groups or []
         self.slide_text, self.structure, self.bad, self.silent = slide_text, structure_findings, bad_quote, silent_slides
 
@@ -250,18 +252,27 @@ class FakeStageCall:
                     [{"target": "slide:4", "proposal": "p", "criterion": "flow", "severity": "problem", "why": "w"}]}
         elif label == "stage3 merge":
             data = {"groups": self.merge_groups}
+        elif label.startswith("cold read slide"):
+            n = int(label.split()[-1])
+            data = {"understood": f"Compris {n}", "gaps": [{"quote": self.slide_text[n], "kind": "phrase",
+                                                            "severity": "bloquant" if n % 2 else "mineur", "why": "devine"}]}
         else:
             n = int(label.split()[-1])
             quote = "Texte introuvable" if self.bad else self.slide_text[n]
-            data = {"findings": [] if self.silent else [{"slides": [n], "criterion": "relevance", "severity": "improvement",
-                                                         "quote": quote, "why": "w", "piste": "r"}]}
+            found = [] if self.silent else [{"slides": [n], "criterion": "relevance", "severity": "improvement",
+                                             "quote": quote, "why": "w", "piste": "r"}]
+            if self.gap_findings and label.startswith("stage3") and "1. [" in message:
+                found.append({"gap": 1, "quote": self.slide_text[n], "why": "g", "piste": "correction du écart"})
+            data = {"findings": found}
         self.errors += validator(data)
         return data
 
 
 def _fake(monkeypatch, slide_text, **kw):
+    from tools import deck_cold_read as cold
     fake = FakeStageCall(slide_text, **kw)
     monkeypatch.setattr(stages, "_call_with_retry", fake)
+    monkeypatch.setattr(cold, "_call_with_retry", fake)     # stage 3 makes the cold read first
     return fake
 
 
@@ -306,6 +317,57 @@ def test_stages_three_and_four_call_the_model_once_per_slide(deck, slide_text, m
     assert fake.labels.count("stage3 merge") == 1
     assert slide_text[2] not in fake.messages["stage3 slide 1"].split("SLIDE 1", 1)[1]
     assert not fake.errors
+
+
+def test_stage_three_reads_each_slide_cold_first_and_gives_its_gaps_to_the_content_call(deck, slide_text, monkeypatch):
+    fake = _fake(monkeypatch, slide_text)
+    run_stage(deck, 1)
+    run_stage(deck, 2)
+    run_stage(deck, 3)
+    cold_labels = sorted(l for l in fake.labels if l.startswith("cold read"))
+    assert cold_labels == sorted(f"cold read slide {i}" for i in range(1, 9))          # slide 9, the call to action, is not read
+    assert "ÉCARTS DE LECTURE À FROID DE CETTE SLIDE" in fake.messages["stage3 slide 3"]
+    assert "[bloquant · phrase]" in fake.messages["stage3 slide 3"] and "[mineur · phrase]" in fake.messages["stage3 slide 2"]
+    assert "slide fixe du gabarit, non lue à froid" in fake.messages["stage3 slide 9"]
+    assert "MÉDIA SOURCE" not in fake.messages["cold read slide 3"] and "PLAN DU CARROUSEL" not in fake.messages["cold read slide 3"]
+
+
+def test_a_finding_that_corrects_a_gap_takes_its_severity_and_criterion_from_the_gap_and_escapes_the_cap(deck, slide_text, monkeypatch):
+    fake = _fake(monkeypatch, slide_text, gap_findings=True)
+    run_stage(deck, 1)
+    run_stage(deck, 2)
+    text = run_stage(deck, 3).path.read_text(encoding="utf-8")
+    assert not fake.errors
+    problems, optional = text.split("## Améliorations facultatives")
+    assert "(Compréhension)" in problems and "(Compréhension)" in optional                  # blocking gaps are problems, minor ones optional
+    assert text.count("correction du écart") == 8                                           # one per slide read cold, none for slide 9
+
+
+def test_gap_errors_refuse_an_unknown_gap_a_wrong_quote_and_clarity_without_a_gap():
+    from tools.deck_cold_read import Gap, SlideRead
+    read = SlideRead(understood="u", gaps=[Gap(quote="le passage flou", kind="phrase", severity="bloquant", why="w")])
+    ok = StageFinding(gap=1, quote="le passage flou", why="w")
+    assert stages.gap_errors([ok], read) == []
+    assert any("there are 1 gap" in e for e in stages.gap_errors([StageFinding(gap=2, quote="x", why="w")], read))
+    assert any("must be the quote of gap 1" in e for e in stages.gap_errors([StageFinding(gap=1, quote="autre chose", why="w")], read))
+    assert any("without a `gap`" in e for e in stages.gap_errors([StageFinding(criterion="clarity", why="w")], read))
+    assert any("there are 0 gap" in e for e in stages.gap_errors([ok], None))
+
+
+def test_per_slide_keeps_every_gap_finding_outside_the_cap():
+    mk = lambda i: _f("problem", slides=[2], quote=f"q{i}", gap=i)
+    other = [_f("problem", slides=[2], quote=f"o{i}") for i in range(5)]
+    out = stages.per_slide([mk(1), mk(2), mk(3), mk(4), *other], [], [2], 3)
+    assert sum(f.gap is not None for f in out) == 4 and sum(f.gap is None for f in out) == 3
+
+
+def test_apply_gaps_sets_severity_and_criterion_from_the_gap():
+    from tools.deck_cold_read import Gap, SlideRead
+    read = SlideRead(understood="u", gaps=[Gap(quote="a", kind="terme", severity="mineur", why="w"),
+                                           Gap(quote="b", kind="lien", severity="bloquant", why="w")])
+    fs = [StageFinding(gap=1, severity="problem", why="w"), StageFinding(gap=2, severity="improvement", why="w")]
+    stages.apply_gaps(fs, read)
+    assert [(f.criterion, f.severity) for f in fs] == [("clarity", "improvement"), ("clarity", "problem")]
 
 
 def test_more_than_seven_findings_are_cut_to_seven(deck, slide_text, monkeypatch):
