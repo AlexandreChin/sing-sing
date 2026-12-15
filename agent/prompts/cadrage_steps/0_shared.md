@@ -36,6 +36,9 @@ Le plan. Après l'axe, un PLAN (une page, relue et corrigée par l'auteur) t'est
 Clarté (impératif, toutes étapes). Ces règles viennent des options que l'auteur a écartées : floues, abstraites, enchaînant des suppositions.
 - **Une ligne, une seule idée**, dite en mots du quotidien : le lecteur doit pouvoir se la représenter ou la contester sans connaître l'article.
 - **Un mot abstrait ne se pose jamais seul.** Un nom de concept (condition, critère, classement, part, soutien, parcours, départ…) est remplacé par la chose qu'il désigne ou suivi de ce qu'elle est concrètement ; une ligne faite seulement de concepts se réécrit avec un geste, une personne ou une conséquence visible.
+- **Une image ne sert que si la slide la présente.** Un titre ou un tag ne reprend une image (le vent, la balance, l'engrenage…) que si une ligne de la MÊME slide la pose d'abord ; sinon le lecteur la rencontre avant de savoir ce qu'elle désigne. Dis la chose elle-même.
+- **Chaque phrase a un acteur ou un objet concret.** Le sujet est une personne, un groupe, une institution ou une chose qu'on peut montrer ; jamais un sujet abstrait avec un verbe humain (« la décision lit le chemin suivi », « le résultat pèse »). Dis qui fait quoi.
+- **Une cause dit son mécanisme.** Quand une ligne affirme qu'une chose provoque, freine ou explique une autre, elle dit comment : par quel geste, quelle règle ou quelle étape, pas seulement le lien.
 - **Une prudence par phrase.** Un seul « peut » ou « risque de » dans une même phrase ; une phrase qui en a deux enchaîne des suppositions : dis la cause, puis l'effet, à l'indicatif.
 - **Jamais de décor inventé** (école, entreprise, jury, personnage) quand la consigne est générale ; ni de domaine que le média ne traite pas quand tu restes dans son cadre.
 - **Des options qui diffèrent par l'idée, pas par les mots.** Chaque option d'une étape défend un angle distinct ; deux options qui disent la même chose autrement n'en font qu'une.
