@@ -6,11 +6,11 @@
       "slot": "a",
       "reason": "Fil de l'essai : la thèse adverse (effort moral), son renversement par Zhuangzi, puis la conclusion sur l'auteur des résultats.",
       "fields": {
-        "title": "De l'effort **au vent**",
-        "lead": "Si l'action naît des **circonstances**, que devient l'effort ?",
-        "card1": "L'**effort** moral | Le confucianisme tient l'inégalité pour **juste** quand elle suit l'effort moral | Les textes de **Mencius** et de Xunzi, cités par l'autrice",
-        "card2": "Le **brigand** Zhi | Zhuangzi : la **réussite** ne prouve pas la vertu, elle suit le **pouvoir** | Un petit voleur est arrêté, un grand voleur devient **souverain**",
-        "card3": "Le **vent** porteur | Santé, temps, appuis inégaux avant tout effort : **nul n'est seul auteur** | Liezi glisse dans l'air mais **dépend** du vent",
+        "title": "Réussite et **mérite**",
+        "lead": "Trois étapes : que dit la **réussite** de l'effort ?",
+        "card1": "Le **mérite** confucéen | Pour le confucianisme, l'inégalité est juste quand elle suit l'effort moral | Les textes de **Mencius** et de Xunzi, cités par l'autrice",
+        "card2": "Qui gagne, **mérite** | Le vainqueur passe pour vertueux, même s'il est un grand voleur | Le brigand **Zhi** : un petit voleur est arrêté, un grand devient souverain",
+        "card3": "Moyens **inégaux** | Santé, temps, appuis inégaux avant tout effort : **nul n'est seul auteur** | La parabole de **Liezi**, que le vent porte (détaillée ensuite)",
         "lens": "Logique",
         "question": "Conditionné, l'effort perd-il toute valeur morale ?",
         "here": "Le passage de « l'effort dépend du vent » à « nul n'est l'auteur »."
@@ -62,23 +62,23 @@
   ],
   "fragment": {
     "logique": {
-      "title": "De l'effort **au vent**",
-      "lead": "Si l'action naît des **circonstances**, que devient l'effort ?",
+      "title": "Réussite et **mérite**",
+      "lead": "Trois étapes : que dit la **réussite** de l'effort ?",
       "cards": [
         {
-          "tag": "L'**effort** moral",
-          "claim": "Le confucianisme tient l'inégalité pour **juste** quand elle suit l'effort moral",
+          "tag": "Le **mérite** confucéen",
+          "claim": "Pour le confucianisme, l'inégalité est juste quand elle suit l'effort moral",
           "clue": "Les textes de **Mencius** et de Xunzi, cités par l'autrice"
         },
         {
-          "tag": "Le **brigand** Zhi",
-          "claim": "Zhuangzi : la **réussite** ne prouve pas la vertu, elle suit le **pouvoir**",
-          "clue": "Un petit voleur est arrêté, un grand voleur devient **souverain**"
+          "tag": "Qui gagne, **mérite**",
+          "claim": "Le vainqueur passe pour vertueux, même s'il est un grand voleur",
+          "clue": "Le brigand **Zhi** : un petit voleur est arrêté, un grand devient souverain"
         },
         {
-          "tag": "Le **vent** porteur",
+          "tag": "Moyens **inégaux**",
           "claim": "Santé, temps, appuis inégaux avant tout effort : **nul n'est seul auteur**",
-          "clue": "Liezi glisse dans l'air mais **dépend** du vent"
+          "clue": "La parabole de **Liezi**, que le vent porte (détaillée ensuite)"
         }
       ],
       "reflex": {

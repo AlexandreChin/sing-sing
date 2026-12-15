@@ -8,14 +8,14 @@
       "fields": {
         "title": "Trois **principes**",
         "lead": "Pour décider qui est payé ou promu : effort et résultat comptent",
-        "lever1": "Regarder le **parcours** | La décision lit le chemin suivi, en plus du résultat obtenu",
-        "lever2": "Tenir compte du **départ** | Un même résultat se lit au regard des conditions dans lesquelles il est obtenu",
-        "lever3": "Garder une **part** du résultat | Le résultat pèse dans la décision, sans la décider seul",
+        "lever1": "Tenir compte du **départ** | Un résultat obtenu avec moins de moyens au départ est plus significatif",
+        "lever2": "Tenir compte de l'**effort** | Une forte progression est prise en compte, même si le résultat reste moyen",
+        "lever3": "Ne pas écarter le **résultat** | Il reste un critère de décision, avec l'effort et le point de départ",
         "lever1_note": "",
         "lever2_note": "",
         "lever3_note": "",
         "lens": "Équilibre",
-        "question": "Qu'entend-on par conditions d'obtention du résultat ?",
+        "question": "Que faut-il entendre par moyens de départ ?",
         "here": "Santé, temps, stabilité, entourage : ce qui précède tout effort."
       },
       "edited": true,
@@ -202,21 +202,21 @@
       "lead": "Pour décider qui est payé ou promu : effort et résultat comptent",
       "levers": [
         {
-          "title": "Regarder le **parcours**",
-          "detail": "La décision lit le chemin suivi, en plus du résultat obtenu"
-        },
-        {
           "title": "Tenir compte du **départ**",
-          "detail": "Un même résultat se lit au regard des conditions dans lesquelles il est obtenu"
+          "detail": "Un résultat obtenu avec moins de moyens au départ est plus significatif"
         },
         {
-          "title": "Garder une **part** du résultat",
-          "detail": "Le résultat pèse dans la décision, sans la décider seul"
+          "title": "Tenir compte de l'**effort**",
+          "detail": "Une forte progression est prise en compte, même si le résultat reste moyen"
+        },
+        {
+          "title": "Ne pas écarter le **résultat**",
+          "detail": "Il reste un critère de décision, avec l'effort et le point de départ"
         }
       ],
       "reflex": {
         "lens": "Équilibre",
-        "question": "Qu'entend-on par conditions d'obtention du résultat ?",
+        "question": "Que faut-il entendre par moyens de départ ?",
         "here": "Santé, temps, stabilité, entourage : ce qui précède tout effort."
       }
     }

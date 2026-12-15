@@ -62,9 +62,9 @@
         "lead": "Une parabole du premier chapitre du Zhuangzi, lue comme **image** du succès.",
         "quote": "What looks like self-propelled success is always carried by **social, material and historical currents** that have no individual author.",
         "reading": "**Liezi**, philosophe mythique, vole sans effort mais dépend du **vent** : **nul n'est seul auteur** de ce qu'il obtient.",
-        "lens": "Cadrage",
-        "question": "Une image de vent suffit-elle à décrire une réussite réelle ?",
-        "here": "La parabole montre un seul cas imaginaire : l'autrice en tire une règle pour tous."
+        "lens": "Logique",
+        "question": "La parabole prouve-t-elle que personne ne se fait seul ?",
+        "here": "Elle illustre l'idée sans la démontrer : un seul personnage imaginaire."
       },
       "edited": true,
       "flags": []
@@ -84,9 +84,9 @@
       "quote": "What looks like self-propelled success is always carried by **social, material and historical currents** that have no individual author.",
       "reading": "**Liezi**, philosophe mythique, vole sans effort mais dépend du **vent** : **nul n'est seul auteur** de ce qu'il obtient.",
       "reflex": {
-        "lens": "Cadrage",
-        "question": "Une image de vent suffit-elle à décrire une réussite réelle ?",
-        "here": "La parabole montre un seul cas imaginaire : l'autrice en tire une règle pour tous."
+        "lens": "Logique",
+        "question": "La parabole prouve-t-elle que personne ne se fait seul ?",
+        "here": "Elle illustre l'idée sans la démontrer : un seul personnage imaginaire."
       }
     }
   },

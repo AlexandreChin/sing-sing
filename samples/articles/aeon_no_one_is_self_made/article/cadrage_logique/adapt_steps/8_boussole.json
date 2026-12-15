@@ -7,17 +7,17 @@
       "reason": "Pose l'arbitrage avec deux personnes au même résultat, sans décor, et ramène la prémisse à ce que « mériter » désigne.",
       "fields": {
         "title": "L'effort mérite-t-il d'être reconnu ?",
-        "lead": "À résultat égal, **l'effort** doit-il peser ?",
-        "pole1": "Aucune part à l'effort",
-        "pole2": "Une part à l'effort",
-        "question1": "Tout est **reçu** ?",
-        "pro1": "Réussir ne dit plus ce que **vaut** une personne",
-        "con1": "Personne n'a de raison de **se donner** du mal",
-        "question2": "L'effort **compte** ?",
-        "pro2": "Qui a beaucoup plus travaillé est **reconnu** pour cela",
-        "con2": "Un effort se **mesure** mal : il dépend de l'entourage",
+        "lead": "Reconnaître quelqu'un : sur son résultat, ou sur son effort ?",
+        "pole1": "Seul le résultat compte",
+        "pole2": "Seul l'effort compte",
+        "question1": "Le **résultat** seul ?",
+        "pro1": "Le résultat se constate, sans avoir à juger l'effort",
+        "con1": "Il ignore le point de départ : même résultat, pas même mérite",
+        "question2": "L'**effort** seul ?",
+        "pro2": "Chacun est jugé sur ce qu'il fait, pas sur la chance",
+        "con2": "L'effort se mesure mal et dépend lui-même de l'entourage",
         "premise_title": "Qu'est-ce que **mériter** ?",
-        "premise_text": "Mériter suppose d'être l'auteur de son effort : celui-ci vient-il de la personne **seule**, ou aussi d'un entourage qui l'a rendu possible ?",
+        "premise_text": "La chance, dont le résultat dépend en partie, n'est pas du mérite. Reste l'effort : vient-il de la personne **seule**, ou aussi d'un entourage qui l'a rendu possible ?",
         "premise_reading": "",
         "premise_label": "La question de fond"
       },
@@ -151,24 +151,24 @@
   "fragment": {
     "boussole": {
       "title": "L'effort mérite-t-il d'être reconnu ?",
-      "lead": "À résultat égal, **l'effort** doit-il peser ?",
-      "pole1": "Aucune part à l'effort",
-      "pole2": "Une part à l'effort",
+      "lead": "Reconnaître quelqu'un : sur son résultat, ou sur son effort ?",
+      "pole1": "Seul le résultat compte",
+      "pole2": "Seul l'effort compte",
       "options": [
         {
-          "question": "Tout est **reçu** ?",
-          "pro": "Réussir ne dit plus ce que **vaut** une personne",
-          "con": "Personne n'a de raison de **se donner** du mal"
+          "question": "Le **résultat** seul ?",
+          "pro": "Le résultat se constate, sans avoir à juger l'effort",
+          "con": "Il ignore le point de départ : même résultat, pas même mérite"
         },
         {
-          "question": "L'effort **compte** ?",
-          "pro": "Qui a beaucoup plus travaillé est **reconnu** pour cela",
-          "con": "Un effort se **mesure** mal : il dépend de l'entourage"
+          "question": "L'**effort** seul ?",
+          "pro": "Chacun est jugé sur ce qu'il fait, pas sur la chance",
+          "con": "L'effort se mesure mal et dépend lui-même de l'entourage"
         }
       ],
       "premise": {
         "title": "Qu'est-ce que **mériter** ?",
-        "text": "Mériter suppose d'être l'auteur de son effort : celui-ci vient-il de la personne **seule**, ou aussi d'un entourage qui l'a rendu possible ?",
+        "text": "La chance, dont le résultat dépend en partie, n'est pas du mérite. Reste l'effort : vient-il de la personne **seule**, ou aussi d'un entourage qui l'a rendu possible ?",
         "reading": "",
         "label": "La question de fond"
       }
