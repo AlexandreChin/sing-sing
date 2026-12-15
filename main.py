@@ -215,6 +215,19 @@ def _load_fmt_dir(fmt_dir: str):
     return full, fmt / "adapt_steps", _article_beside(analysis_path)
 
 
+def _pick_read_warnings(fmt_dir: str, steps_dir: Path, step: str, no_api: bool) -> list[str]:
+    """cadrage_logique: the cold reader on the slide just picked or fixed, as advisory ⚠ lines (one call).
+    A failure of the reader never fails the pick."""
+    if Path(fmt_dir).name != CADRAGE_FORMAT:
+        return []
+    from agent.cadrage_pick_read import read_pick
+    print(f"Reading {step} cold…", file=sys.stderr, flush=True)
+    try:
+        return read_pick(steps_dir, step, no_api)
+    except Exception as e:    # advisory: a model or network error is reported, not raised
+        return [f"lecture à froid ignorée : {e}"]
+
+
 async def cmd_choose(args: argparse.Namespace) -> None:
     run = _guided_module(args.fmt_dir)
     STEP_BY_NAME = run.STEP_BY_NAME
@@ -243,6 +256,8 @@ async def cmd_choose(args: argparse.Namespace) -> None:
     if hasattr(run, "verify_pick") and args.step in getattr(run, "VERIFIED_STEPS", ()) and not args.no_api:
         print(f"Checking the {args.step} against the web…", file=sys.stderr, flush=True)
         warnings = [*warnings, *await run.verify_pick(steps_dir, args.step)]
+    if not args.no_read:
+        warnings = [*warnings, *_pick_read_warnings(args.fmt_dir, steps_dir, args.step, args.no_api)]
     for w in warnings:
         print(f"⚠ {w}", file=sys.stderr)
     print(f"Kept {', '.join(picks)} at {args.step}; rerun produce (or adapt) with --guided to continue.", file=sys.stderr)
@@ -258,6 +273,8 @@ async def cmd_fix(args: argparse.Namespace) -> None:
     except run.ChoiceError as e:
         print(e, file=sys.stderr)
         sys.exit(1)
+    if not args.no_read:
+        warnings = [*warnings, *_pick_read_warnings(args.fmt_dir, steps_dir, step, args.no_api)]
     for w in warnings:
         print(f"⚠ {w}", file=sys.stderr)
     # trois_regards: a fix of a prism of the axe leaves the later steps stale (they were written for the old prisms)
@@ -267,6 +284,28 @@ async def cmd_fix(args: argparse.Namespace) -> None:
               file=sys.stderr)
     else:
         print(f"Fixed {args.field} in {step}; the later steps keep your version.", file=sys.stderr)
+    if Path(args.fmt_dir).name == CADRAGE_FORMAT:
+        await _rebuild_deck(Path(args.fmt_dir), full, article, render=not args.no_render)
+
+
+async def _rebuild_deck(fmt_dir: Path, full, article: str | None, render: bool) -> None:
+    """After a `fix`: rebuild adapt.json and extract.json from the cached steps and re-render,
+    into the deck folder. Guided, so a step with no pick stops the rebuild instead of calling the model."""
+    agent_mod, extractor_mod, renderer_mod = FORMATS[fmt_dir.name]
+    lay = _layout(fmt_dir.parent.name, fmt_dir.name, base=fmt_dir.parent)
+    presentation = importlib.import_module(agent_mod).adapt(
+        full, no_api=True, article_text=article, steps_dir=fmt_dir / "adapt_steps", guided=True)
+    if presentation is None:
+        print("Deck not rebuilt: a step has no pick yet.", file=sys.stderr)
+        return
+    lay["adapt"].write_text(presentation.model_dump_json(indent=2), encoding="utf-8")
+    doc = importlib.import_module(extractor_mod).extract(full, presentation)
+    lay["extract"].write_text(doc.model_dump_json(indent=2), encoding="utf-8")
+    print(f"Rebuilt {lay['adapt'].name} and {lay['extract'].name} in {fmt_dir}", file=sys.stderr)
+    if render:
+        await asyncio.to_thread(importlib.import_module(renderer_mod).render_from_json, lay["extract"], fmt_dir)
+    else:
+        print("Not rendered (--no-render): run `render` when the fixes are done.", file=sys.stderr)
 
 
 async def cmd_extract(args: argparse.Namespace) -> None:
@@ -701,12 +740,19 @@ def _build_parser() -> argparse.ArgumentParser:
     p.add_argument("--prism", help="with --more (trois_regards, prismes): only this prism's options — "
                                    "a slot (p1, p2, p3) or a prism id")
     p.add_argument("--no-api", action="store_true")
+    p.add_argument("--no-read", action="store_true",
+                   help="cadrage_logique: skip the cold read of the picked slide")
     p.set_defaults(func=cmd_choose)
 
     p = sub.add_parser("fix", help="overwrite one field of a carousel adapt, without regenerating")
     p.add_argument("fmt_dir", help="format folder")
     p.add_argument("field", help="deck field path, e.g. hook.subtitle or display.reading_beats[0].answer")
     p.add_argument("text")
+    p.add_argument("--no-render", action="store_true",
+                   help="cadrage_logique: rebuild adapt.json / extract.json but skip the render (batch several fixes)")
+    p.add_argument("--no-read", action="store_true",
+                   help="cadrage_logique: skip the cold read of the fixed slide")
+    p.add_argument("--no-api", action="store_true", help="use the local claude CLI for the cold read")
     p.set_defaults(func=cmd_fix)
 
     p = sub.add_parser("extract", help="trim a presentation into a render-ready document")

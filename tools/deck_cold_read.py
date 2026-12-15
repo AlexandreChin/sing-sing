@@ -56,13 +56,17 @@ def _block(v: SlideView) -> str:
     return f"SLIDE {v.n}\n{v.text()}"
 
 
-def build_message(views: list[SlideView], k: int) -> str:
-    """The message for the slide at position `k` (0-based): the slides up to it, never the ones after."""
-    read = "\n\n".join(_block(v) for v in views[:k])
+def _compose(read_blocks: list[str], current_block: str) -> str:
+    read = "\n\n".join(read_blocks)
     parts = [_PROMPT.read_text(encoding="utf-8"),
              "SLIDES DÉJÀ LUES :\n" + read if read else "SLIDES DÉJÀ LUES : (aucune : c'est la première slide)",
-             "SLIDE À LIRE :\n" + _block(views[k])]
+             "SLIDE À LIRE :\n" + current_block]
     return "\n\n---\n\n".join(parts)
+
+
+def build_message(views: list[SlideView], k: int) -> str:
+    """The message for the slide at position `k` (0-based): the slides up to it, never the ones after."""
+    return _compose([_block(v) for v in views[:k]], _block(views[k]))
 
 
 def quote_errors(gaps: list[Gap], text: str) -> list[str]:
@@ -79,6 +83,17 @@ def read_slide(views: list[SlideView], k: int, no_api: bool) -> SlideRead:
 
     data = _call_with_retry(build_message(views, k), SlideRead.model_json_schema(), validator, no_api=no_api,
                             label=f"cold read slide {v.n}")
+    return SlideRead.model_validate(data)
+
+
+def read_text(earlier: list[str], current: str, label: str, no_api: bool) -> SlideRead:
+    """The same reader for a slide given as text (blocks already numbered « SLIDE n »), not as a rendered view:
+    used while a deck is still being picked, before anything is rendered."""
+    def validator(data):
+        return quote_errors(SlideRead.model_validate(data).gaps, current)
+
+    data = _call_with_retry(_compose(earlier, current), SlideRead.model_json_schema(), validator, no_api=no_api,
+                            label=label)
     return SlideRead.model_validate(data)
 
 
