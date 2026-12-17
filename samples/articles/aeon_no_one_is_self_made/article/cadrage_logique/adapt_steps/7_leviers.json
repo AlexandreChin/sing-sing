@@ -16,7 +16,7 @@
         "lever3_note": "",
         "lens": "Équilibre",
         "question": "Que faut-il entendre par moyens de départ ?",
-        "here": "Santé, temps, stabilité, entourage : ce qui précède tout effort."
+        "here": "Santé, temps, stabilité : ce qui précède tout effort."
       },
       "edited": true,
       "flags": []
@@ -217,7 +217,7 @@
       "reflex": {
         "lens": "Équilibre",
         "question": "Que faut-il entendre par moyens de départ ?",
-        "here": "Santé, temps, stabilité, entourage : ce qui précède tout effort."
+        "here": "Santé, temps, stabilité : ce qui précède tout effort."
       }
     }
   },

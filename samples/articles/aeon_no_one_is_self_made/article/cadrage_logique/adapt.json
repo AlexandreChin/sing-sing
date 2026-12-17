@@ -125,21 +125,21 @@
     "cards": [
       {
         "claim": "L'essai ne dit rien de **l'effort** à conditions égales",
-        "detail": "Deux élèves du même milieu travaillent différemment : l'essai n'en dit rien",
-        "clue": "**Insee** : enquêtes sur les parcours scolaires et professionnels selon le milieu d'origine",
+        "detail": "Dans les mêmes conditions, l'effort peut différer : l'essai n'en dit rien",
+        "clue": "**Études sur les fratries** : à famille égale, frères et sœurs aux parcours scolaires et professionnels différents",
         "icon": ""
       },
       {
         "claim": "Sans mérite, qui décide de qui est **payé ou promu** ?",
         "detail": "L'essai propose du soutien, pas de règle de paie ni de promotion",
-        "clue": "**Cour des comptes** : évaluations de dispositifs de rémunération et de promotion dans le service public",
+        "clue": "**Edward Lazear** : « Performance Pay and Productivity » (2000), l'effet de la paie à la performance",
         "icon": ""
       }
     ],
     "reflex": {
       "lens": "Causalité",
-      "question": "Les conditions suffisent-elles à expliquer l'effort ?",
-      "here": "Cherchez des élèves de même milieu dont l'effort diffère."
+      "question": "Quelle part du résultat revient aux conditions ?",
+      "here": "L'essai montre qu'elles comptent, pas combien elles pèsent."
     }
   },
   "leviers": {
@@ -165,7 +165,7 @@
     "reflex": {
       "lens": "Équilibre",
       "question": "Que faut-il entendre par moyens de départ ?",
-      "here": "Santé, temps, stabilité, entourage : ce qui précède tout effort."
+      "here": "Santé, temps, stabilité : ce qui précède tout effort."
     }
   },
   "boussole": {
@@ -179,7 +179,7 @@
       {
         "question": "L'**effort** seul ?",
         "pro": "Chacun est jugé sur ce qu'il fait, pas sur la chance",
-        "con": "L'effort se mesure mal et dépend lui-même de l'entourage"
+        "con": "L'effort se mesure mal et dépend de conditions non choisies"
       }
     ],
     "lead": "Reconnaître quelqu'un : sur son résultat, ou sur son effort ?",
@@ -187,8 +187,8 @@
     "pole2": "Seul l'effort compte",
     "premise": {
       "title": "Qu'est-ce que **mériter** ?",
-      "text": "La chance, dont le résultat dépend en partie, n'est pas du mérite. Reste l'effort : vient-il de la personne **seule**, ou aussi d'un entourage qui l'a rendu possible ?",
-      "reading": "",
+      "text": "Le résultat dépend en partie de la chance. L'effort, lui, vient-il de la personne **seule**, ou aussi de ce qui l'a rendu possible ?",
+      "reading": "*Les transclasses ou la non-reproduction*, Chantal Jaquet (PUF, 2014) : la volonté naît de conditions qui la rendent possible.",
       "label": "La question de fond"
     }
   }

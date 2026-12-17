@@ -24,11 +24,11 @@
       "fields": {
         "title": "Les objections **possibles**",
         "lead": "Deux réserves sur **l'abandon du mérite**.",
-        "card1": "L'essai ne dit rien de **l'effort** à conditions égales | Deux élèves du même milieu travaillent différemment : l'essai n'en dit rien | **Insee** : enquêtes sur les parcours scolaires et professionnels selon le milieu d'origine",
-        "card2": "Sans mérite, qui décide de qui est **payé ou promu** ? | L'essai propose du soutien, pas de règle de paie ni de promotion | **Cour des comptes** : évaluations de dispositifs de rémunération et de promotion dans le service public",
+        "card1": "L'essai ne dit rien de **l'effort** à conditions égales | Dans les mêmes conditions, l'effort peut différer : l'essai n'en dit rien | **Études sur les fratries** : à famille égale, frères et sœurs aux parcours scolaires et professionnels différents",
+        "card2": "Sans mérite, qui décide de qui est **payé ou promu** ? | L'essai propose du soutien, pas de règle de paie ni de promotion | **Edward Lazear** : « Performance Pay and Productivity » (2000), l'effet de la paie à la performance",
         "lens": "Causalité",
-        "question": "Les conditions suffisent-elles à expliquer l'effort ?",
-        "here": "Cherchez des élèves de même milieu dont l'effort diffère."
+        "question": "Quelle part du résultat revient aux conditions ?",
+        "here": "L'essai montre qu'elles comptent, pas combien elles pèsent."
       },
       "edited": true,
       "flags": [
@@ -119,19 +119,19 @@
       "cards": [
         {
           "claim": "L'essai ne dit rien de **l'effort** à conditions égales",
-          "detail": "Deux élèves du même milieu travaillent différemment : l'essai n'en dit rien",
-          "clue": "**Insee** : enquêtes sur les parcours scolaires et professionnels selon le milieu d'origine"
+          "detail": "Dans les mêmes conditions, l'effort peut différer : l'essai n'en dit rien",
+          "clue": "**Études sur les fratries** : à famille égale, frères et sœurs aux parcours scolaires et professionnels différents"
         },
         {
           "claim": "Sans mérite, qui décide de qui est **payé ou promu** ?",
           "detail": "L'essai propose du soutien, pas de règle de paie ni de promotion",
-          "clue": "**Cour des comptes** : évaluations de dispositifs de rémunération et de promotion dans le service public"
+          "clue": "**Edward Lazear** : « Performance Pay and Productivity » (2000), l'effet de la paie à la performance"
         }
       ],
       "reflex": {
         "lens": "Causalité",
-        "question": "Les conditions suffisent-elles à expliquer l'effort ?",
-        "here": "Cherchez des élèves de même milieu dont l'effort diffère."
+        "question": "Quelle part du résultat revient aux conditions ?",
+        "here": "L'essai montre qu'elles comptent, pas combien elles pèsent."
       }
     }
   },

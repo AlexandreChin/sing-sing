@@ -15,10 +15,10 @@
         "con1": "Il ignore le point de départ : même résultat, pas même mérite",
         "question2": "L'**effort** seul ?",
         "pro2": "Chacun est jugé sur ce qu'il fait, pas sur la chance",
-        "con2": "L'effort se mesure mal et dépend lui-même de l'entourage",
+        "con2": "L'effort se mesure mal et dépend de conditions non choisies",
         "premise_title": "Qu'est-ce que **mériter** ?",
-        "premise_text": "La chance, dont le résultat dépend en partie, n'est pas du mérite. Reste l'effort : vient-il de la personne **seule**, ou aussi d'un entourage qui l'a rendu possible ?",
-        "premise_reading": "",
+        "premise_text": "Le résultat dépend en partie de la chance. L'effort, lui, vient-il de la personne **seule**, ou aussi de ce qui l'a rendu possible ?",
+        "premise_reading": "*Les transclasses ou la non-reproduction*, Chantal Jaquet (PUF, 2014) : la volonté naît de conditions qui la rendent possible.",
         "premise_label": "La question de fond"
       },
       "edited": true,
@@ -163,13 +163,13 @@
         {
           "question": "L'**effort** seul ?",
           "pro": "Chacun est jugé sur ce qu'il fait, pas sur la chance",
-          "con": "L'effort se mesure mal et dépend lui-même de l'entourage"
+          "con": "L'effort se mesure mal et dépend de conditions non choisies"
         }
       ],
       "premise": {
         "title": "Qu'est-ce que **mériter** ?",
-        "text": "La chance, dont le résultat dépend en partie, n'est pas du mérite. Reste l'effort : vient-il de la personne **seule**, ou aussi d'un entourage qui l'a rendu possible ?",
-        "reading": "",
+        "text": "Le résultat dépend en partie de la chance. L'effort, lui, vient-il de la personne **seule**, ou aussi de ce qui l'a rendu possible ?",
+        "reading": "*Les transclasses ou la non-reproduction*, Chantal Jaquet (PUF, 2014) : la volonté naît de conditions qui la rendent possible.",
         "label": "La question de fond"
       }
     }
