@@ -831,6 +831,9 @@ def _failed(step: Step, steps_dir: Path | None, data, errors: list[str]) -> Runt
                         f"{where}:\n" + "\n".join(f"- {e}" for e in errors))
 
 
+CLARIFY = False     # `--clarify`: the cold reader reads each generated option and sends an unclear one back once (agent/cadrage_option_clarity.py)
+
+
 def generate(step: Step, full: ArticleFullAnalysis, fragments: dict[str, dict], article_text: str | None,
              no_api: bool, rejected: list[Option] = [], remarks: list[str] = [],
              steps_dir: Path | None = None) -> StepFile:
@@ -873,6 +876,10 @@ def generate(step: Step, full: ArticleFullAnalysis, fragments: dict[str, dict], 
     options = _to_options(resp.options, rejected)
     if not options or len(resp.recommended) != 1 or not 0 <= resp.recommended[0] < len(options):
         raise _failed(step, steps_dir, data, ["no option, or no valid recommended index"])
+    if CLARIFY:
+        from agent.cadrage_option_clarity import clarify
+        if (n := clarify(step, options, fragments, article_text, no_api)):
+            print(f"  clarté : {n} option(s) réécrite(s) pour combler un écart de lecture", file=sys.stderr)
     for o in options:
         o.flags = field_errors(step.name, o.fields, fragments, article_text)[1]
     similar_option_flags(options)

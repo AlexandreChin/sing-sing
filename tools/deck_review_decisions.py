@@ -29,11 +29,17 @@ class Block:
     severity: str = ""
     criterion: str = ""
     slide: str = ""
+    suggestion: str = ""     # the « Suggestion » line, to log what the author changed it into
 
 
 def _quote(line: str) -> str:
     m = re.search(r"«\s*(.+?)\s*»", line)
     return m.group(1) if m else ""
+
+
+def _suggestion(sec: str) -> str:
+    m = re.search(r"(?m)^Suggestion : (.+)$", sec)
+    return m.group(1).strip() if m else ""
 
 
 def parse_blocks(n: int, text: str) -> dict[str, Block]:
@@ -48,13 +54,13 @@ def parse_blocks(n: int, text: str) -> dict[str, Block]:
                 q = re.search(r"(?m)^« (.+) »$", sec)
                 out[f"{n}.{m.group(2)}"] = Block(f"{n}.{m.group(2)}", body, q.group(1) if q else "",
                                                  "problem" if m.group(4) == "à corriger" else "improvement",
-                                                 m.group(5) or "", m.group(3))
+                                                 m.group(5) or "", m.group(3), _suggestion(sec))
         elif "Suggestion :" in sec:
             if n == 1 and (k := re.match(r"## (Promesse|Fil|Arrivée)\s*$", first)):
                 actuel = next((ln for ln in sec.split("\n") if ln.startswith("Actuel :")), "")
-                out[k.group(1).lower()] = Block(k.group(1).lower(), body, _quote(actuel))
+                out[k.group(1).lower()] = Block(k.group(1).lower(), body, _quote(actuel), suggestion=_suggestion(sec))
             elif n == 2 and (k := re.match(r"### (\d+)\. ", first)):
-                out[f"slide:{k.group(1)}"] = Block(f"slide:{k.group(1)}", body, slide=k.group(1))
+                out[f"slide:{k.group(1)}"] = Block(f"slide:{k.group(1)}", body, slide=k.group(1), suggestion=_suggestion(sec))
             elif n == 2 and (k := re.match(r"### Nouvelle slide après la slide (\d+)", first)):
                 out[f"after:{k.group(1)}"] = Block(f"after:{k.group(1)}", body, slide=k.group(1))
     return out
@@ -100,13 +106,16 @@ def log_decisions(review_dir: Path, n: int) -> dict[str, int] | None:
         counts[d] += 1
     if done.get(str(n)) == key:
         return counts if decisions else None
-    blocks = parse_blocks(n, generated)
+    blocks, now = parse_blocks(n, generated), parse_blocks(n, edited_path.read_text(encoding="utf-8"))
     with (review_dir / LOG).open("a", encoding="utf-8") as f:
         for i, d in decisions.items():
             b = blocks[i]
-            f.write(json.dumps({"at": time.strftime("%Y-%m-%dT%H:%M:%S"), "stage": n, "id": i, "decision": d,
-                                "criterion": b.criterion, "severity": b.severity, "slide": b.slide},
-                               ensure_ascii=False) + "\n")
+            row = {"at": time.strftime("%Y-%m-%dT%H:%M:%S"), "stage": n, "id": i, "decision": d,
+                   "criterion": b.criterion, "severity": b.severity, "slide": b.slide,
+                   "quote": b.quote, "suggestion": b.suggestion}
+            if d == "edited":
+                row["edited_suggestion"] = now[i].suggestion      # what the author wrote instead: the raw material of a rule
+            f.write(json.dumps(row, ensure_ascii=False) + "\n")
     done[str(n)] = key
     (review_dir / _GENERATED / _LOGGED).write_text(json.dumps(done), encoding="utf-8")
     return counts if decisions else None

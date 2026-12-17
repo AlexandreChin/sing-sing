@@ -663,3 +663,46 @@ def test_stage_one_says_it_sets_the_target_and_stage_two_checks_the_goal_on_the_
     assert "copied word for word between « »" in one and "ready to paste" in one
     for check in ("does the hook slide carry the promise", "do the titles carry the thread", "arrive where the goal says it does"):
         assert check in two
+
+
+# ── a deck with a plan.md starts at stage 3 ─────────────────────────────────
+
+@pytest.fixture
+def with_plan(deck):
+    path = deck / "plan.md"
+    path.write_text("# Plan\n\nPromesse : trancher.\nQuestion finale : dette pour investir ou plafonnée ?\n", encoding="utf-8")
+    yield path
+    path.unlink()
+
+
+def test_stages_one_and_two_are_refused_when_the_deck_has_a_plan(deck, with_plan, slide_text, monkeypatch):
+    fake = _fake(monkeypatch, slide_text)
+    for n in (1, 2):
+        with pytest.raises(StageError, match="starts at stage 3"):
+            run_stage(deck, n)
+    assert fake.labels == []
+
+
+def test_stage_three_reads_the_plan_in_place_of_the_files_of_stages_one_and_two(deck, with_plan, slide_text, monkeypatch):
+    fake = _fake(monkeypatch, slide_text)
+    res = run_stage(deck, 3)
+    msg = fake.messages["stage3 slide 3"]
+    assert res.path.name == "3_content.md" and "PLAN (plan.md" in msg and "Question finale" in msg
+    assert "FILE 1_goal.md" not in msg and "FILE 2_flow.md" not in msg and not fake.errors
+    assert res.warning == ""                                       # no earlier stage file to compare the deck with
+
+
+def test_without_a_plan_stage_three_still_needs_stage_two(deck, slide_text, monkeypatch):
+    fake = _fake(monkeypatch, slide_text)
+    with pytest.raises(StageError, match="2_flow.md"):
+        run_stage(deck, 3)
+    assert fake.labels == []
+
+
+def test_the_later_stages_follow_a_plan_deck_as_usual(deck, with_plan, slide_text, monkeypatch):
+    fake = _fake(monkeypatch, slide_text)
+    run_stage(deck, 3)
+    run_stage(deck, 4)
+    run_stage(deck, 5)
+    assert "FILE 3_content.md" in fake.messages["stage5 slide 3"] and "PLAN (plan.md" not in fake.messages["stage5 slide 3"]
+    assert "PLAN (plan.md" not in fake.messages["stage4 slide 3"]            # the cold reader never sees the plan

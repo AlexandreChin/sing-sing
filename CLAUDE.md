@@ -42,6 +42,9 @@ python main.py render  <extract.json> [<output_dir>] [--format <fmt>]
 # Guided carousel adapt (steps: question enjeu idees moments contexte socle hook)
 python main.py choose <fmt_dir> <step> --pick a,b [--edit ID=TEXT] [--reason "…"]   # or --more [--remark "…"]
 python main.py fix    <fmt_dir> <field> "<text>"      # rewrite one deck field, no regeneration
+# cadrage_logique only: `fix` then rebuilds adapt.json + extract.json and re-renders into <fmt_dir> (--no-render batches several
+# fixes), and `choose`/`fix` run the cold reader on the slide (advisory ⚠, one call; --no-read skips it, --no-api for the local CLI)
+python main.py locate <fmt_dir> "<quote>"             # cadrage_logique: the <step>.<field> that holds a passage of a slide
 python main.py check  <extract.json> [--reader] [--no-api]
 
 # Find source material (free-to-read French news feeds)
@@ -83,6 +86,8 @@ agent/
   temps_long_deck_check.py             `check` for a temps_long deck: cross-slide rules
   anatomie_chiffre_adapt_agent.py      adapt() for anatomie_chiffre: its own guided steps (prompts/anatomie_chiffre_steps/), choose/more/fix
   trois_regards_adapt_agent.py         adapt() for trois_regards: its own guided steps (prompts/trois_regards_steps/), choose/more/fix; one pick per prism slot
+  cadrage_pick_read.py                 the cold reader on one cadrage slide at each pick/fix (text from the step's fields, only the earlier slides, advisory ⚠)
+  cadrage_pre_review.py                the pre-review of a rendered cadrage deck (rules + stage 4 reader, repairs, `locate`), run by `produce --render`
   tells.py                             the author's refused wording (ai_tells.yml): read by `review` and, for `hard: true` entries, by cadrage generation
   trois_regards_prisms.py              PRISMS: the 7 prisms (name, definition, lens icon)
   trois_regards_verify.py              web check of the sources named in the clues (indices) of the picked tensions grid
@@ -119,6 +124,7 @@ tools/
   deck_manifest.py                 the Markdown manifest of a deck to review (deck.md) and the default one for a folder
   deck_view.py                     a rendered HTML slide as its elements in reading order (Playwright, no archetype knowledge)
   deck_critic.py                   `review`: rules + one model pass per slide + one for the deck → review.md / review.json
+  deck_review_learn.py             `review <folder> --learn`: deletion rates per finding type across decks, draft ai_tells entries (report only)
   deck_review_stages.py            `review --stage N`: the five staged passes → review/N_*.md (prompts: agent/prompts/deck_critic/stage*.md)
   deck_cold_read.py                `review --cold-read`: slides read in swipe order, knowing only the slides already read → review/cold_read.md
   scrape.py, search.py, validate.py, verify.py, graph_generator.py
@@ -194,6 +200,9 @@ as they stand (a missing file of N-1 is refused). Rerunning a stage overwrites i
 editing the deck run `render` before the next stage. Each run also reports, from the previous stage's file, what the author kept, edited or deleted and which quoted findings are already applied to the deck or still pending (`tools/deck_review_decisions.py`: the generated copy of each file is kept in `review/.generated/`, decisions are appended once per generated version to `review/decisions.jsonl`, and `review <deck> --decisions` prints the tally per stage and criterion; the author's files are never modified). Every run prints the exact next command, and a ⚠ when the deck is unchanged
 since the previous stage while that stage's file still holds findings (`review/deck_state.json` keeps a hash of the deck per stage; a
 warning, never a refusal). The flat `review` is unchanged. Spec `docs/superpowers/specs/2026-12-03-staged-review-design.md`.
+**A deck with a `plan.md`** (cadrage_logique) starts at stage 3: `--stage 1` and `--stage 2` are refused (the plan already settles goal and flow), and stage 3 reads the plan text in place of the files of stages 1–2 (`plan_text`, `earlier_context`). Without a plan all five stages run as above.
+**Pre-review** (`agent/cadrage_pre_review.py`, run by `produce --render` for cadrage_logique, `--no-pre-review` skips it): once the deck is rendered, the rules/voice/echo/layout checks and the stage 4 reader run with no author decision. By default it only lists. With `--repair-pre-review`, each blocking gap with `fix: replace` whose quote is in exactly one field is applied through `fix` (a rewrite that breaks a hard rule is skipped), the deck is re-rendered and the changed slides are read again. It is opt-in because on the Aeon deck it did not reduce the blocking count (26 before, 26 after; the model writes replacements without knowing the field caps, and it flags the compass pro/con lines, whose ✓/✗ icons it cannot see). Gaps that need a fact (`supply`) and minor ones are never repaired. Everything left goes to `review/pre_review.md` with the ready `fix` command; the run prints the blocking count before and after. Advisory: a failure is reported, never raised.
+**Learning from decisions** (`review <folder> --learn`, `tools/deck_review_learn.py`): `decisions.jsonl` also keeps each finding's quote, its suggestion and, when the author rewrote it, what they wrote instead. The report gives, per stage and criterion, in how many decks most findings were deleted (a type deleted in 4 of the last 5 decks, with at least 4 decks, would be demoted to a one-line note: **the filter is not switched on**) and drafts `ai_tells.yml` entries for a 3-word run quoted in two rewritten or deleted findings. Nothing is written or filtered.
 
 **Cold read (`review <deck> --cold-read`, `tools/deck_cold_read.py`, prompt `agent/prompts/deck_critic/cold_read.md`):** a separate pass, not a numbered stage (stage 4 Clarity reuses the same reader and prompt, with `stage4_clarity.md` appended to ask for a suggestion per gap).
 The slides are read in swipe order the way a reader meets them: for slide k the model is given slides 1…k and nothing else (no plan, no

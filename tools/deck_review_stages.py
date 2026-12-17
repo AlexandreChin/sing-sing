@@ -243,14 +243,27 @@ _CONTEXT_HEAD = ("WHAT THE AUTHOR HAS DECIDED SO FAR (the files of the earlier s
                  "a finding that is absent was discarded; a text they added or rewrote is a decision):")
 
 
+def plan_text(review_dir: Path) -> str | None:
+    """The author's plan.md (the cadrage deck's plan, beside `review/`), None when the deck has none or it is empty."""
+    path = review_dir.parent / "plan.md"
+    text = path.read_text(encoding="utf-8").strip() if path.exists() else ""
+    return text or None
+
+
 def earlier_context(review_dir: Path, n: int) -> str:
-    """The files of the stages before `n`, as they are on disk. Stage 1 has none; a missing file of stage n-1 is refused."""
+    """The files of the stages before `n`, as they are on disk. Stage 1 has none; a missing file of stage n-1 is refused.
+    With a plan.md the author has already fixed the goal and the flow: stage 3 reads the plan in place of the files of
+    stages 1 and 2, and does not need them."""
     if n == 1:
         return ""
+    plan = plan_text(review_dir) if n == 3 else None
     prev = review_dir / filename(STAGES[n - 1])
-    if not prev.exists():
+    if not prev.exists() and not plan:
         raise StageError(f"{prev} does not exist: run `python main.py review <deck> --stage {n - 1}` first")
     parts = [_CONTEXT_HEAD]
+    if plan:
+        parts.append("PLAN (plan.md, written for this deck and corrected by the author: its promise, thread, final question "
+                     f"and slide list are settled):\n{plan}")
     for k in range(1, n):
         f = review_dir / filename(STAGES[k])
         if f.exists():
@@ -513,6 +526,9 @@ def drop_covered(findings: list[StageFinding], covered: list[str]) -> tuple[list
 
 def run_stage(target: Path, n: int, source: Path | None = None, no_api: bool = False) -> StageResult:
     stage, review_dir = STAGES[n], review_dir_for(target)
+    if n in (1, 2) and plan_text(review_dir):
+        raise StageError(f"{review_dir.parent / 'plan.md'} exists: the plan already settles the goal and the flow, "
+                         f"so the review starts at stage 3 (`python main.py review <deck> --stage 3`)")
     context = earlier_context(review_dir, n)            # refuses before any model call
     manifest = load(target, source)
     views = clean(view_deck(manifest))

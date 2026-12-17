@@ -183,12 +183,18 @@ def read_clarity(views: list[SlideView], k: int, no_api: bool) -> ClarityRead:
     return ClarityRead.model_validate(data)
 
 
-def clarity_findings(views: list[SlideView], no_api: bool) -> list[StageFinding]:
-    """Stage 4: the reader's gaps as findings, in slide order. A blocking gap is a problem, a minor one an improvement."""
-    todo = [k for k, v in enumerate(views) if not is_fixed(v)]
+def clarity_gaps(views: list[SlideView], no_api: bool, only: set[int] | None = None) -> list[tuple[int, ClarityGap]]:
+    """Every gap the reader reports, as (slide number, gap), in slide order; the call-to-action slide is not read.
+    `only` limits the reading to some slides, which are still read after all the slides before them."""
+    todo = [k for k, v in enumerate(views) if not is_fixed(v) and (only is None or v.n in only)]
     with ThreadPoolExecutor(max_workers=4) as pool:
         reads = list(pool.map(lambda k: read_clarity(views, k, no_api), todo))
-    return [StageFinding(slides=[views[k].n], criterion="clarity", quote=g.quote,
+    return [(views[k].n, g) for k, r in zip(todo, reads) for g in r.gaps]
+
+
+def clarity_findings(views: list[SlideView], no_api: bool) -> list[StageFinding]:
+    """Stage 4: the reader's gaps as findings, in slide order. A blocking gap is a problem, a minor one an improvement."""
+    return [StageFinding(slides=[n], criterion="clarity", quote=g.quote,
                          severity="problem" if g.severity == "bloquant" else "improvement",
                          why=f"{KIND_LABEL[g.kind].capitalize()} : {g.why}", piste=g.suggestion)
-            for k, r in zip(todo, reads) for g in r.gaps]
+            for n, g in clarity_gaps(views, no_api)]
