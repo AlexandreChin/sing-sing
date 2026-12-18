@@ -1,0 +1,28 @@
+{
+  "deontology": {
+    "violations": [
+      {
+        "category": "lying_by_omission",
+        "label": "Lying by Omission",
+        "severity": "significant",
+        "status": "caution",
+        "evidence": "‘Meritocracy’ itself might be a relatively new word, dating back to Michael Young’s coinage in the 1950s",
+        "explanation": "L'omission du sens satirique de Young nuance l'usage du terme, sans inverser le sens de l'article.",
+        "caution_note": null
+      },
+      {
+        "category": "false_statistics",
+        "label": "False Statistics",
+        "severity": "significant",
+        "status": "caution",
+        "evidence": "Only one mid-level banker went to prison (for 30 months) for mismarking securities.",
+        "explanation": "Deux cas choisis, sans source ni base de comparaison, servent à généraliser une impunité du pouvoir."
+      }
+    ],
+    "verdict": {
+      "overall": "passable",
+      "editorial_note": "Sourcer les chiffres sur Alvin Kennard et la crise de 2008, et signaler que Young employait « méritocratie » de façon satirique."
+    },
+    "summary": "Aucun manquement grave n'a été relevé, mais deux points appellent la prudence : des chiffres non sourcés et deux cas choisis pour généraliser, ainsi qu'une omission de contexte sur l'origine du mot « méritocratie »."
+  }
+}

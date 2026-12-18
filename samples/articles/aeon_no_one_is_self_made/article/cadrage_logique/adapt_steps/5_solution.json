@@ -1,0 +1,161 @@
+{
+  "step": "solution",
+  "options": [
+    {
+      "id": "d",
+      "slot": "a",
+      "reason": "Place l'effort au centre : son origine, son lien au mérite, puis la valeur et les conditions, sans dire ce qui lui reste.",
+      "fields": {
+        "title": "Cinq axes sur **l'effort**",
+        "lead": "Pour lire **l'effort et le mérite** à partir des conditions.",
+        "row1": "Origine | L'**effort** naît des conditions : éducation, santé, soutien",
+        "row2": "Mérite | Le **mérite** est en grande partie un produit social",
+        "row3": "Valeur | Ne pas mesurer la **valeur d'une personne** à ses succès",
+        "row4": "Conditions | S'attacher aux **conditions** de l'épanouissement",
+        "row5": "Soutien | Priorité au **soutien** et au soin",
+        "lens": "Causalité",
+        "question": "Que devient l'effort quand les conditions sont réunies ?",
+        "here": "Les axes disent d'où vient l'effort, pas ce qui lui revient."
+      },
+      "edited": false,
+      "flags": []
+    },
+    {
+      "id": "e",
+      "slot": "a",
+      "reason": "Angle du statut de l'idée : l'effort comme produit social est une thèse de l'article, présentée comme l'un de ses axes.",
+      "fields": {
+        "title": "Quatre axes **sans classer**",
+        "lead": "Pour que **l'effort** ne serve plus à ranger les gens.",
+        "row1": "Effort conditionné | L'**effort** vient de l'éducation, du soutien affectif et matériel, de la santé",
+        "row2": "Soi isolé | Ne plus lire un résultat comme l'œuvre d'un **soi isolé**",
+        "row3": "Valeur | Ne pas définir une personne par ses **réussites**, économiques ou morales",
+        "row4": "Conditions | S'attacher aux **conditions** plutôt que classer l'épanouissement",
+        "row5": "",
+        "lens": "Fait ou opinion",
+        "question": "Sur quoi repose l'idée d'un mérite « produit social » ?",
+        "here": "Les axes reprennent cette idée ; la slide ne cite aucune étude."
+      },
+      "edited": false,
+      "flags": []
+    },
+    {
+      "id": "f",
+      "slot": "a",
+      "reason": "Met en avant le renoncement au mérite et l'effort co-produit, en laissant ouvert ce qui reste à l'effort pour la dernière slide.",
+      "fields": {
+        "title": "Quatre axes **hors du mérite**",
+        "lead": "Ce que l'autrice propose **à la place du mérite**.",
+        "row1": "Lâcher le mérite | Renoncer à l'**obsession du mérite**, économique ou moral",
+        "row2": "Effort et conditions | **L'effort** est co-produit par les circonstances, non par une volonté seule",
+        "row3": "Place et valeur | La position sociale ne **mesure** pas ce que vaut une personne",
+        "row4": "Soutien | Faire du **soutien et du soin** une priorité institutionnelle",
+        "row5": "",
+        "lens": "Angles morts",
+        "question": "Que dit l'article de l'effort à conditions proches ?",
+        "here": "Les axes parlent de conditions ; aucun ne dit ce qui reste à l'effort."
+      },
+      "edited": true,
+      "flags": []
+    }
+  ],
+  "rejected": [
+    {
+      "id": "a",
+      "slot": "a",
+      "reason": "Présente la solution dans l'ordre de l'article : de l'arrêt du classement aux mesures concrètes sur les conditions.",
+      "fields": {
+        "title": "Cinq axes pour **les conditions**",
+        "lead": "Pour que la **valeur d'une personne** ne se lise plus dans sa place.",
+        "row1": "Cesser le tri | Ne plus **trier les gens** selon leur épanouissement",
+        "row2": "Valeur propre | Détacher **la valeur d'une personne** de ses succès",
+        "row3": "Conditions | S'attacher aux **conditions** qui rendent l'épanouissement possible",
+        "row4": "Soutien, soin | Faire du **soutien** et du soin une priorité",
+        "row5": "Désavantages | **Lever les désavantages structurels** qui précèdent tout effort",
+        "lens": "Causalité",
+        "question": "Agir sur les conditions fait-il cesser le classement ?",
+        "here": "Les axes visent les conditions ; aucun ne dit comment on les mesure."
+      },
+      "edited": false,
+      "flags": []
+    },
+    {
+      "id": "b",
+      "slot": "a",
+      "reason": "Met en avant le changement de regard sur la personne, la partie la plus conceptuelle de la solution.",
+      "fields": {
+        "title": "Quatre axes **sans mérite**",
+        "lead": "Pour **abandonner l'obsession du mérite** et voir les liens.",
+        "row1": "Lâcher le mérite | Renoncer à l'**obsession du mérite**, économique comme moral",
+        "row2": "Valeur sans rang | Ne pas définir **la valeur d'une personne** par ses accomplissements",
+        "row3": "Voir en réseau | Comprendre chacun comme un **nœud** d'un réseau de conditions",
+        "row4": "Conditions d'abord | S'attacher aux **conditions** qui rendent l'épanouissement possible",
+        "row5": "",
+        "lens": "Qui agit",
+        "question": "Qui porte la charge de créer ces conditions ?",
+        "here": "Les axes parlent de soutien et de soin sans nommer qui les fournit."
+      },
+      "edited": false,
+      "flags": []
+    },
+    {
+      "id": "c",
+      "slot": "a",
+      "reason": "Met en avant le versant institutionnel : ce que la solution demande aux structures plutôt qu'aux individus.",
+      "fields": {
+        "title": "Quatre axes **de soutien**",
+        "lead": "Pour que **l'épanouissement** ne dépende plus du point de départ.",
+        "row1": "Soutien et soin | Faire du **soutien institutionnel** et du soin une priorité",
+        "row2": "Désavantages | **Lever les désavantages structurels** qui précèdent l'effort",
+        "row3": "Conditions d'abord | S'attacher aux **conditions** qui rendent l'épanouissement possible",
+        "row4": "Cesser de classer | Ne plus **trier les gens** selon leur degré d'épanouissement",
+        "row5": "",
+        "lens": "Chiffres",
+        "question": "Quelle mesure dirait si ces conditions s'améliorent ?",
+        "here": "Les quatre axes décrivent un but ; aucun n'indique de mesure."
+      },
+      "edited": false,
+      "flags": [
+        "solution.lead shares no key word with the axis (« Que reste-t-il à reconnaître à l'effort ? »)"
+      ]
+    }
+  ],
+  "recommended": [
+    "d"
+  ],
+  "picked": [
+    "f"
+  ],
+  "fragment": {
+    "solution": {
+      "title": "Quatre axes **hors du mérite**",
+      "lead": "Ce que l'autrice propose **à la place du mérite**.",
+      "rows": [
+        {
+          "label": "Lâcher le mérite",
+          "text": "Renoncer à l'**obsession du mérite**, économique ou moral"
+        },
+        {
+          "label": "Effort et conditions",
+          "text": "**L'effort** est co-produit par les circonstances, non par une volonté seule"
+        },
+        {
+          "label": "Place et valeur",
+          "text": "La position sociale ne **mesure** pas ce que vaut une personne"
+        },
+        {
+          "label": "Soutien",
+          "text": "Faire du **soutien et du soin** une priorité institutionnelle"
+        }
+      ],
+      "reflex": {
+        "lens": "Angles morts",
+        "question": "Que dit l'article de l'effort à conditions proches ?",
+        "here": "Les axes parlent de conditions ; aucun ne dit ce qui reste à l'effort."
+      }
+    }
+  },
+  "remarks": [
+    "Les propositions précédentes ne touchent pas à l'effort. Je veux que la slide reste dans le cadre de l'article (aucune extrapolation) mais que chaque ligne soit choisie et formulée pour éclairer la question de l'axe « Que reste-t-il à reconnaître à l'effort ? » : ce que l'article dit de l'effort (il naît des conditions, il est « en grande partie un produit social », la valeur d'une personne ne se mesure pas à ses accomplissements) sans trancher ce qui lui reste. Le lead et au moins deux lignes doivent parler de l'effort ou du mérite avec des mots de l'article. Ne pas conclure à la place de la dernière slide."
+  ]
+}

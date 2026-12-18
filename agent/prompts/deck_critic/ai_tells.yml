@@ -48,6 +48,10 @@ phrases:
   - pattern: "\\b(?:plonger|plongez|plongeons|décryptons|explorons)\\b"
     why: "Invitation de présentateur qui remplit la place d'une information."
     hint: "Entrer directement dans le sujet."
+  - pattern: "\\b(?:la|le|l['’]|les|cette|ce|cet)\\s?(?:décision|résultat|choix|système|critère|classement|parcours|condition|chiffre|donnée|mécanisme|logique|modèle|analyse|règle|dispositif|processus|méthode)s?\\s+(?:lit|lisent|pèse|pèsent|juge|jugent|décide|décident|regarde|regardent|voit|voient|sait|savent|comprend|comprennent|croit|croient|veut|veulent|pense|pensent|ressent|ressentent|choisit|choisissent|hésite|hésitent)\\b"
+    why: "Sujet abstrait avec un verbe humain : la phrase ne dit pas qui lit, pèse ou juge."
+    hint: "Nommer la personne ou l'institution qui agit, ou décrire l'effet concret."
+    hard: true
 
 structures:
   - pattern: "\\bce n['’]est pas (?:seulement |simplement |uniquement |juste )?[^.;:!?«»]{1,70}[,;]? ?(?:mais|c['’]est)\\b"

@@ -1,0 +1,69 @@
+{
+  "emotional_register": [
+    {
+      "id": "er1",
+      "emotion": "indignation",
+      "how": "Le contraste entre Alvin Kennard, condamné à perpétuité pour 50,75 $, et les banquiers de 2008, presque tous épargnés, est chiffré et mis en scène.",
+      "effect": "Le lecteur est prêt à voir dans le mérite un récit qui masque des rapports de pouvoir.",
+      "seeds": {
+        "source": "important_fact",
+        "index": 3,
+        "excerpt": "le revenu et le niveau d'éducation des parents prédisent en partie ceux des enfants",
+        "strength": 0.4,
+        "nature": "illustration"
+      }
+    },
+    {
+      "id": "er2",
+      "emotion": "soulagement",
+      "how": "Les paraboles (la tortue dans la boue, le vent de Liezi) et la fin sur un monde « libéré du fantasme cruel » offrent une image apaisante de l'absence de mérite.",
+      "effect": "Le lecteur est disposé à accueillir l'idée qu'on peut cesser de se juger à l'aune de ses réussites.",
+      "seeds": {
+        "source": "context",
+        "index": 1,
+        "excerpt": "La méritocratie est un thème récurrent du débat public contemporain, sur l'école, l'emploi et les inégalités.",
+        "strength": 0.5,
+        "nature": "inference"
+      }
+    }
+  ],
+  "cui_bono": [
+    {
+      "id": "cb1",
+      "beneficiary": "La lecture daoïste du Zhuangzi défendue par l'autrice",
+      "explanation": "Le cadrage fait du confucianisme un adversaire unique et du Zhuangzi la seule réponse. Cela renforce l'approche néo-daoïste de l'autrice, sans passer par les débats savants.",
+      "seeds": {
+        "source": "important_fact",
+        "index": 0,
+        "excerpt": "seuls les sept « chapitres intérieurs » sont généralement attribués à Zhuangzi lui-même",
+        "strength": 0.6,
+        "nature": "specification"
+      }
+    },
+    {
+      "id": "cb2",
+      "beneficiary": "Les positions critiques envers la méritocratie et les inégalités",
+      "explanation": "L'argument donne une assise philosophique ancienne aux critiques actuelles du mérite. Ces positions y gagnent en profondeur historique, sans que les défenses du mérite soient discutées.",
+      "seeds": {
+        "source": "context",
+        "index": 3,
+        "excerpt": "Des philosophes comme John Rawls ou Michael Sandel ont déjà questionné la place du mérite",
+        "strength": 0.5,
+        "nature": "contradiction"
+      }
+    }
+  ],
+  "cadrage": {
+    "title_analysis": [
+      {
+        "label": "Affirmation",
+        "observation": "Le titre énonce en trois mots une thèse absolue, sans nuance ni formulation conditionnelle."
+      },
+      {
+        "label": "Généralisation",
+        "observation": "« No one » englobe tous les individus, alors que le corps du texte part d'un débat entre deux écoles chinoises anciennes."
+      }
+    ],
+    "body": "L'article adopte l'angle de l'histoire des idées : il oppose la doctrine confucéenne du mérite moral à la critique daoïste de Zhuangzi. Il met au centre l'idée que l'agir naît des circonstances plutôt que d'une volonté isolée. Le registre est celui de l'essai philosophique, fait de paraboles et de concepts chinois, avec quelques exemples contemporains. L'autrice parle depuis la philosophie chinoise comparée, en défendant une lecture daoïste de la méritocratie moderne."
+  }
+}

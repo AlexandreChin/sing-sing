@@ -1,0 +1,78 @@
+{
+  "review": {
+    "dimensions": [
+      {
+        "dimension": "source_rigor",
+        "label": "Source Rigor",
+        "score": 2,
+        "rationale": "L'essai s'appuie sur des textes primaires (Mencius, Xunzi, Zhuangzi) mais le cas de Kennard et celui des banquiers de 2008 sont donnés sans source (« In 1983, a man from Alabama named Alvin Kennard stole $50.75 from a bakery »). Aucune étude de mobilité sociale n'est citée et le recueil du Zhuangzi est traité comme un bloc, ce qui limite la solidité de l'appareil de sources.",
+        "lesson": "Vérifier que chaque cas chiffré renvoie à une source identifiable avant de le tenir pour représentatif."
+      },
+      {
+        "dimension": "factual_accuracy",
+        "label": "Factual Accuracy",
+        "score": 3,
+        "rationale": "Les datations et le contexte historique sont admis (Confucius, confidence 92 ; le mot « méritocratie » daté des années 1950, confidence 90). En revanche, l'affirmation « luck, circumstance and privilege do far more to determine who ends up in power than moral cultivation ever could » est présentée comme un fait, avec une confidence de 35 et des études de mobilité qui décrivent un lien seulement partiel.",
+        "lesson": "Distinguer les faits datés et vérifiables des affirmations générales présentées comme des évidences."
+      },
+      {
+        "dimension": "reasoning_structure",
+        "label": "Reasoning Structure",
+        "score": 2,
+        "rationale": "La chaîne est lisible, mais plusieurs étapes sont fragiles : l'analogie entre confucianisme et méritocratie moderne (l1) et le passage de « l'effort est conditionné » à « l'inégalité n'a pas de fondement » (l4, repris dans « And if no one is self-made, then inequality has no foundation »). Deux cas contrastés servent aussi à généraliser (l3), sans prise en compte des degrés de responsabilité.",
+        "lesson": "Repérer les sauts entre « conditionné » et « sans valeur » : demander si l'argument admet des degrés."
+      },
+      {
+        "dimension": "approach_transparency",
+        "label": "Approach Transparency",
+        "score": 2,
+        "rationale": "L'autrice défend une lecture daoïste mais ne signale pas les limites de sa démarche : les implicites ia1 à ia4 restent tus, dont l'unité du Zhuangzi et la portée de l'analogie entre époques. L'objection selon laquelle Zhuangzi serait trop pessimiste est écartée en un court paragraphe (emphasis).",
+        "lesson": "Chercher ce que l'auteur tient pour acquis et qu'il ne dit pas avant d'accepter sa conclusion."
+      },
+      {
+        "dimension": "context_completeness",
+        "label": "Context & Completeness",
+        "score": 2,
+        "rationale": "Le texte omet l'origine satirique du mot chez Michael Young, les examens impériaux, les débats de Rawls et Sandel et les données de mobilité sociale (blind_spots b2 et b3). Les paraboles occupent plus de place que les arguments empiriques, qui tiennent en un seul exemple chiffré.",
+        "lesson": "Comparer la place accordée à l'illustration et à la preuve pour mesurer ce qui porte vraiment l'argument."
+      },
+      {
+        "dimension": "treatment_fairness",
+        "label": "Treatment Fairness",
+        "score": 2,
+        "rationale": "Le confucianisme est réduit à un adversaire unique, et la formule « Zhi and Confucius are both thieves: one of goods, the other of names » met sur le même plan un bandit et un sage. Les défenses contemporaines du mérite ne sont pas représentées, ce qui aplatit un débat plus nuancé.",
+        "lesson": "Vérifier si la position adverse est présentée dans sa version la plus solide ou seulement dans sa version la plus facile à réfuter."
+      },
+      {
+        "dimension": "clarity",
+        "label": "Clarity",
+        "score": 4,
+        "rationale": "L'essai est construit autour de paraboles et d'exemples concrets (la tortue, le brigand, Kennard) qui ancrent des concepts chinois abstraits pour un lecteur non spécialiste. Le titre « No one is self-made » est cependant plus absolu que le corps du texte (title_analysis, généralisation).",
+        "lesson": "Se méfier d'un titre plus tranché que le texte et lire l'argument avant de retenir la formule."
+      },
+      {
+        "dimension": "angle_originality",
+        "label": "Angle & Originality",
+        "score": 4,
+        "rationale": "Mobiliser Zhuangzi pour critiquer la méritocratie moderne offre un angle peu courant, qui relie l'histoire des idées à un débat public actuel. Cet angle est affaibli par l'absence des critiques déjà formulées par Rawls et Sandel (observation o3), qui relativise la nouveauté présentée.",
+        "lesson": "Apprécier l'originalité d'un angle en le situant par rapport aux débats déjà existants."
+      }
+    ],
+    "verdict": {
+      "quality": "adequate",
+      "reading_recommendation": "with_reservations",
+      "for_whom": "Lecteur curieux de philosophie, familier du débat sur la méritocratie, qui veut découvrir une lecture daoïste et saura la confronter aux défenses contemporaines du mérite.",
+      "payoff": "Vous découvrez une critique originale du mérite, nourrie de paraboles chinoises, et vous repérez le passage de « l'effort est conditionné » à « l'inégalité n'a aucun fondement ».",
+      "signature_move": "L'essai philosophique par paraboles : des récits anciens et deux cas contrastés portent la thèse, plus que des données, au prix d'un saut entre « conditionné » et « sans fondement ».",
+      "main_blind_side": "L'essai ne dit rien des examens impériaux ni des défenses actuelles du mérite, ce qui laisse penser que la thèse est construite en écartant ses meilleurs contradicteurs.",
+      "further_resource": {
+        "title": "La Tyrannie du mérite : Que faisons-nous du bien commun ?",
+        "source": "Michael J. Sandel, Albin Michel",
+        "media_type": "book",
+        "why_explore": "Sandel critique la méritocratie tout en examinant ses effets et ses défenses, ce qui permet de confronter la thèse de l'essai à un regard plus nuancé.",
+        "url": null
+      },
+      "summary": "Lecture avec réserves pour qui s'intéresse à la philosophie du mérite : l'essai offre un angle original et des paraboles parlantes, mais sa conclusion dépasse ce que ses deux cas et ses paraboles établissent."
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "distill": {
+    "points": [
+      {
+        "text": "Le raisonnement central glisse de « conditionné » à « sans fondement » sans passer par les degrés, et la phrase focale en fait une conclusion. Les deux cas choisis pour leur contraste (Kennard, les banquiers de 2008) tiennent lieu de démonstration, sans source, et la confiance dans l'affirmation sur la chance reste faible.",
+        "references": [
+          "lr_3",
+          "bias_2",
+          "focus",
+          "ia_1",
+          "pr_2",
+          "lr_2",
+          "er_0",
+          "bias_0",
+          "claim_2",
+          "pr_3",
+          "obs_3",
+          "claim_3",
+          "bs_2"
+        ]
+      },
+      {
+        "text": "Le cadrage fait du confucianisme l'adversaire unique et du Zhuangzi la seule réponse. Il écarte les examens impériaux, les défenses du mérite (Rawls, Sandel) et les lectures savantes concurrentes, et il en laisse aussi la version solide hors champ : degrés de responsabilité, risques d'un monde sans mérite.",
+        "references": [
+          "cb_0",
+          "cb_1",
+          "bs_0",
+          "bs_1",
+          "obs_2",
+          "obs_4",
+          "ia_2",
+          "bs_3",
+          "lr_3"
+        ]
+      },
+      {
+        "text": "Le silence sur le sens satirique de « méritocratie » chez Young, que l'éthique qualifie de mensonge par omission, retire au lecteur un indice sur la portée critique du terme. Ce silence coïncide avec un cadrage qui en fait l'héritier d'une doctrine ancienne.",
+        "references": [
+          "obs_0",
+          "claim_1",
+          "ia_0",
+          "lr_0"
+        ]
+      },
+      {
+        "text": "Le texte présente le Zhuangzi comme une pensée unique sans dire que seuls les chapitres intérieurs lui sont attribués. La parabole du brigand Zhi, la plus tranchante, vient d'un autre chapitre : l'hypothèse d'unité de l'œuvre la porte sans être énoncée.",
+        "references": [
+          "ia_3",
+          "obs_1",
+          "bias_1",
+          "cb_0"
+        ]
+      }
+    ],
+    "open_questions": [
+      "Quelle part de la mobilité sociale s'explique réellement par la chance et le privilège, et non par l'effort ?",
+      "Que changerait au raisonnement la prise en compte des défenses modernes du mérite, comme celles de Rawls ou de Sandel ?",
+      "Quels passages du Zhuangzi relèvent des chapitres intérieurs, et que devient la critique du mérite sans les autres ?"
+    ]
+  }
+}

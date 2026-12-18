@@ -55,7 +55,11 @@ def _call_no_api(user_message: str, schema: dict, system: str | None = None) -> 
         result = subprocess.run(
             # Prompt goes on stdin, not argv: adapt-stage prompts embed the whole
             # analysis and exceed the OS per-arg limit (MAX_ARG_STRLEN, ~128 KB).
-            ["claude", "-p", "--output-format", "json"],
+            # The flags keep each call from loading CLAUDE.md, skills, plugins, MCP
+            # servers and the tool set: ~37K tokens of context per call down to ~5K.
+            ["claude", "-p", "--output-format", "json",
+             "--tools", "", "--disable-slash-commands", "--strict-mcp-config",
+             "--no-session-persistence", "--setting-sources", "local"],
             input=prompt,
             capture_output=True,
             text=True,

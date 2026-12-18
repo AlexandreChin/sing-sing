@@ -1,0 +1,100 @@
+{
+  "step": "resume",
+  "options": [
+    {
+      "id": "a",
+      "slot": "a",
+      "reason": "Angle central : la thèse de l'autrice sur l'auteur de ses résultats, qui prépare directement la question finale sur la part de l'effort.",
+      "fields": {
+        "title": "Le **mérite** et l'effort",
+        "lead": "Selon l'autrice, **personne ne se fait seul** : l'inégalité perd son fondement moral.",
+        "row1": "Le constat | L'article lie la **méritocratie** au confucianisme, doctrine qui justifie l'inégalité par l'effort moral.",
+        "row2": "L'explication | Pour le daoïste Zhuangzi, **l'action naît des circonstances** : nul n'est seul auteur de ses résultats.",
+        "row3": "La solution | Cesser de classer les gens et s'attacher aux **conditions** qui rendent l'épanouissement possible.",
+        "row4": "Ce qui est en jeu | Dans la **méritocratie**, la place d'une personne passe pour sa **valeur** : l'inégalité paraît méritée.",
+        "lens": "Sources",
+        "question": "Quels textes l'article cite-t-il sur le confucianisme ?",
+        "here": "Dans « Le constat », cherchez sur quoi repose le rapprochement."
+      },
+      "edited": true,
+      "flags": []
+    },
+    {
+      "id": "b",
+      "slot": "a",
+      "reason": "Met en avant l'exemple concret du pouvoir qui échappe à la sanction, qui prépare le moment de la slide suivante.",
+      "fields": {
+        "title": "Chance, privilège et **pouvoir**",
+        "lead": "Selon l'autrice, la **chance et le privilège** font plus que la vertu pour gouverner.",
+        "row1": "Le constat | Une peine à vie pour un vol de boulangerie, presque aucune prison pour les **banquiers de 2008**.",
+        "row2": "L'explication | Le **pouvoir** produit l'apparence de la vertu : ceux qui gouvernent sont dits justes.",
+        "row3": "La solution | Un **soutien institutionnel** et la fin des désavantages structurels, plutôt que le tri des gens.",
+        "row4": "Ce qui est en jeu | Si le **rang** reflète la chance, il ne dit plus la valeur d'une personne.",
+        "lens": "Chiffres",
+        "question": "D'où viennent la peine à vie et le cas des banquiers ?",
+        "here": "Dans « Le constat », cherchez d'où viennent les deux cas rapportés."
+      },
+      "edited": false,
+      "flags": [
+        "resume.title shares no key word with the axis (« Que reste-t-il à reconnaître à l'effort ? »)"
+      ]
+    },
+    {
+      "id": "c",
+      "slot": "a",
+      "reason": "Met l'enjeu humain au premier plan : l'aliénation et l'auto-exploitation que produit le classement par la vertu.",
+      "fields": {
+        "title": "Le **classement** par la vertu",
+        "lead": "Selon l'autrice, **classer selon la vertu** pousse à s'exploiter soi-même.",
+        "row1": "Le constat | Le confucianisme tient l'**inégalité** pour juste quand elle suit l'effort moral de chacun.",
+        "row2": "L'explication | Un rang fondé sur la vertu fait de la **vie un moyen** : on s'y consume pour une réputation.",
+        "row3": "La solution | Mesurer moins la **valeur des personnes**, regarder les conditions de l'épanouissement.",
+        "row4": "Ce qui est en jeu | La culture du « hustle », où l'on se prive du **nécessaire** pour monter.",
+        "lens": "Sources",
+        "question": "Quelle étude relie classement et épuisement de soi ?",
+        "here": "Dans « Ce qui est en jeu », cherchez qui constate ce « hustle »."
+      },
+      "edited": false,
+      "flags": [
+        "resume.title shares no key word with the axis (« Que reste-t-il à reconnaître à l'effort ? »)"
+      ]
+    }
+  ],
+  "rejected": [],
+  "recommended": [
+    "a"
+  ],
+  "picked": [
+    "a"
+  ],
+  "fragment": {
+    "resume": {
+      "title": "Le **mérite** et l'effort",
+      "lead": "Selon l'autrice, **personne ne se fait seul** : l'inégalité perd son fondement moral.",
+      "rows": [
+        {
+          "label": "Le constat",
+          "text": "L'article lie la **méritocratie** au confucianisme, doctrine qui justifie l'inégalité par l'effort moral."
+        },
+        {
+          "label": "L'explication",
+          "text": "Pour le daoïste Zhuangzi, **l'action naît des circonstances** : nul n'est seul auteur de ses résultats."
+        },
+        {
+          "label": "La solution",
+          "text": "Cesser de classer les gens et s'attacher aux **conditions** qui rendent l'épanouissement possible."
+        },
+        {
+          "label": "Ce qui est en jeu",
+          "text": "Dans la **méritocratie**, la place d'une personne passe pour sa **valeur** : l'inégalité paraît méritée."
+        }
+      ],
+      "reflex": {
+        "lens": "Sources",
+        "question": "Quels textes l'article cite-t-il sur le confucianisme ?",
+        "here": "Dans « Le constat », cherchez sur quoi repose le rapprochement."
+      }
+    }
+  },
+  "remarks": []
+}

@@ -1,0 +1,71 @@
+{
+  "guide": {
+    "pre_reading": [
+      "Repérez dès le départ que l'essai veut montrer que personne ne se fait tout seul, et demandez-vous ce qu'il faudrait pour que cette idée tienne.",
+      "Gardez en tête que l'autrice défend une lecture daoïste : les récits anciens servent ici d'argument, pas de simple décor.",
+      "Rappelez-vous que le mot « méritocratie » a une histoire et que le mérite a des défenseurs sérieux : cela aide à jauger ce que le texte laisse de côté."
+    ],
+    "watch_out": {
+      "items": [
+        {
+          "id": "w1",
+          "text": "Le raisonnement passe de « l'effort dépend de circonstances » à « l'inégalité n'a aucun fondement » comme si c'était la même chose. Demandez-vous si l'argument admet des degrés.",
+          "references": [
+            "lr_3",
+            "bias_2",
+            "ia_1"
+          ]
+        },
+        {
+          "id": "w2",
+          "text": "Deux cas choisis pour leur contraste servent de preuve générale, sans source identifiable. Une illustration frappante ne remplace pas des données sur la mobilité sociale.",
+          "references": [
+            "pr_2",
+            "lr_2",
+            "claim_2"
+          ]
+        },
+        {
+          "id": "w3",
+          "text": "Le titre est plus absolu que le texte, et le cadrage oppose un seul adversaire, le confucianisme, à une seule réponse, le Zhuangzi. Les examens impériaux et les défenses modernes du mérite n'apparaissent pas.",
+          "references": [
+            "cb_0",
+            "cb_1",
+            "bs_0",
+            "bs_1"
+          ]
+        },
+        {
+          "id": "w4",
+          "text": "Le Zhuangzi est présenté comme une pensée d'un seul bloc, alors que ses chapitres n'ont pas tous la même origine. La parabole la plus tranchante repose sur cette unité, qui n'est pas énoncée.",
+          "references": [
+            "ia_3",
+            "obs_1",
+            "bias_1"
+          ]
+        },
+        {
+          "id": "w5",
+          "text": "L'affirmation sur le poids de la chance et du privilège est présentée comme un fait établi, alors que les études de mobilité décrivent un lien seulement partiel.",
+          "references": [
+            "claim_3",
+            "obs_3",
+            "bs_2"
+          ]
+        }
+      ]
+    },
+    "after_reading": [
+      "Retenez la distinction entre « conditionné » et « sans valeur » : l'un n'entraîne pas automatiquement l'autre.",
+      "Cherchez des données de mobilité sociale pour vérifier ce que les paraboles et les deux cas ne prouvent pas seuls.",
+      "Confrontez la thèse aux défenses actuelles du mérite, par exemple chez Rawls ou Sandel, avant de vous faire un avis.",
+      "Lisez les paraboles comme des illustrations d'une lecture possible du Zhuangzi, pas comme sa seule interprétation."
+    ],
+    "title_note": "Le titre énonce une règle sans exception, plus tranchée que ce que le texte établit réellement.",
+    "perspective": {
+      "framing": "L'essai aborde le mérite par la philosophie daoïste, en faisant du confucianisme son contrepoint et des paraboles son matériau principal. Le registre est indigné, et l'angle vise à défaire l'idée que l'on se fait seul.",
+      "blind_spots": "Le texte ne dit rien des examens impériaux ni des défenses contemporaines du mérite, pas plus que de l'origine satirique du mot « méritocratie ». Les données de mobilité sociale, qui permettraient de mesurer la part de la chance, restent absentes.",
+      "balance": "Un essai d'opinion défend un point de vue et n'a pas à présenter toutes les positions, et un format court ne peut pas tout couvrir. Ces limites sont réelles, mais elles pèsent surtout si l'on prend l'essai pour une démonstration plutôt que pour un plaidoyer."
+    }
+  }
+}

@@ -1,0 +1,146 @@
+{
+  "step": "axe",
+  "options": [
+    {
+      "id": "e",
+      "slot": "a",
+      "reason": "L'essai montre que éducation, réseaux et santé précèdent l'effort ; il ne dit pas comment recruter. Le CV et l'épreuve anonyme se défendent l'un contre l'autre, avec une conséquence visible sur qui est retenu.",
+      "fields": {
+        "title": "Embaucher sur le CV ou sur un test anonyme",
+        "variable": "Que reste-t-il à reconnaître à l'effort ?",
+        "position1": "L'effort reste une part du mérite",
+        "position2": "L'effort ne mérite rien en propre",
+        "thesis": "Personne ne se fait tout seul ; sans cela, l'inégalité n'a pas de fondement.",
+        "premise": "Dire « je le mérite », c'est dire « j'en suis l'auteur »."
+      },
+      "edited": true,
+      "flags": []
+    },
+    {
+      "id": "f",
+      "slot": "a",
+      "reason": "L'essai cite la culture du « hustle » et l'auto-exploitation ; il ne propose aucun mode de rémunération. Un salaire fixé par la fonction ou par le résultat change visiblement l'effort demandé aux salariés.",
+      "fields": {
+        "title": "Fixer les salaires à la fonction ou au résultat",
+        "variable": "Sur quoi fonder un salaire : fonction ou résultats",
+        "position1": "Payer selon la fonction tenue",
+        "position2": "Payer selon les résultats obtenus",
+        "thesis": "Classer les gens selon la vertu crée une aliénation et pousse à l'auto-exploitation.",
+        "premise": "Ce qu'on gagne doit refléter ce qu'on a accompli."
+      },
+      "edited": false,
+      "flags": []
+    },
+    {
+      "id": "g",
+      "slot": "a",
+      "reason": "L'essai dit que santé, éducation et réseaux sont inégalement répartis avant tout effort, sans trancher qui doit être aidé. Les deux critères se défendent et désignent des boursiers différents.",
+      "fields": {
+        "title": "Une bourse sur critères sociaux ou sur résultats",
+        "variable": "À qui va une bourse d'études : modestes ou meilleurs",
+        "position1": "Selon les revenus de la famille",
+        "position2": "Attribuer selon les notes obtenues",
+        "thesis": "Chance, circonstances et privilège pèsent plus que la vertu dans l'accès au pouvoir.",
+        "premise": ""
+      },
+      "edited": false,
+      "flags": []
+    },
+    {
+      "id": "h",
+      "slot": "a",
+      "reason": "L'essai oppose Kennard, condamné à vie pour un vol, aux banquiers de 2008 ; il ne dit pas sur quoi une peine doit reposer. Une peine fondée sur l'acte seul ou sur le contexte produit des verdicts différents.",
+      "fields": {
+        "title": "Une peine fondée sur l'acte ou sur le parcours",
+        "variable": "Ce qui fonde une peine : l'acte ou le contexte de vie",
+        "position1": "Juger l'acte, sans regarder le passé",
+        "position2": "Tenir compte de la situation",
+        "thesis": "Le pouvoir échappe à la sanction : une petite faute est punie, une grande faute mène au pouvoir.",
+        "premise": ""
+      },
+      "edited": false,
+      "flags": []
+    }
+  ],
+  "rejected": [
+    {
+      "id": "a",
+      "slot": "a",
+      "reason": "L'essai conclut qu'il faut s'occuper des conditions qui rendent l'épanouissement possible, sans dire jusqu'où ; c'est l'arbitrage laissé ouvert, entre conditions de départ et reconnaissance de l'effort.",
+      "fields": {
+        "title": "Récompenser l'effort ou corriger les conditions",
+        "variable": "Ce que la société rend égal : l'effort ou le point de départ",
+        "position1": "Égaliser les conditions de départ",
+        "position2": "Récompenser l'effort sur le parcours",
+        "thesis": "Personne ne se fait seul : sans un moi qui possède ses résultats, l'inégalité perd son moteur moral.",
+        "premise": "Une inégalité ne se justifie que si chacun est l'auteur de son sort."
+      },
+      "edited": false,
+      "flags": []
+    },
+    {
+      "id": "b",
+      "slot": "a",
+      "reason": "L'article passe de « l'effort est conditionné » à « il n'y a aucun fondement » sans degrés. La variable est le dosage du mérite, que sa solution ne règle pas entièrement.",
+      "fields": {
+        "title": "Mérite partiel ou mérite écarté",
+        "variable": "Le degré de place accordé au mérite dans la répartition",
+        "position1": "Garder une part de mérite",
+        "position2": "Ne plus fonder la répartition sur lui",
+        "thesis": "Sans sujet auteur de ses résultats, la méritocratie perd son fondement : personne ne se fait seul.",
+        "premise": "Le mérite ne peut être que total ou illusoire."
+      },
+      "edited": false,
+      "flags": []
+    },
+    {
+      "id": "c",
+      "slot": "a",
+      "reason": "L'essai lie le classement par la vertu à l'aliénation et à la culture du « hustle » ; il laisse ouverte la manière d'évaluer, de la valeur d'une personne ou de ses actes, dans les institutions.",
+      "fields": {
+        "title": "Juger les résultats ou juger les conditions",
+        "variable": "L'objet sur lequel porte l'évaluation d'une personne",
+        "position1": "Évaluer les résultats obtenus",
+        "position2": "Évaluer les conditions de l'action",
+        "thesis": "Classer selon la vertu pousse à l'auto-exploitation et fait lire la place comme une valeur.",
+        "premise": "La valeur d'une personne ne dépend pas de ce qu'elle accomplit."
+      },
+      "edited": false,
+      "flags": []
+    },
+    {
+      "id": "d",
+      "slot": "a",
+      "reason": "Selon l'article, l'autorité décide qui est compté comme digne. L'étendue des écarts reste ouverte : l'essai dit comment ils se justifient, non combien en tolérer.",
+      "fields": {
+        "title": "Une reconnaissance sociale graduée ou égale",
+        "variable": "L'étendue des écarts de statut que la société admet",
+        "position1": "Admettre des écarts de statut",
+        "position2": "Viser un statut égal pour tous",
+        "thesis": "Le pouvoir produit l'apparence de la vertu : ceux qui dominent sont dits dignes.",
+        "premise": ""
+      },
+      "edited": false,
+      "flags": []
+    }
+  ],
+  "recommended": [
+    "f"
+  ],
+  "picked": [
+    "e"
+  ],
+  "fragment": {
+    "axe": {
+      "title": "Embaucher sur le CV ou sur un test anonyme",
+      "variable": "Que reste-t-il à reconnaître à l'effort ?",
+      "position1": "L'effort reste une part du mérite",
+      "position2": "L'effort ne mérite rien en propre",
+      "thesis": "Personne ne se fait tout seul ; sans cela, l'inégalité n'a pas de fondement.",
+      "premise": "Dire « je le mérite », c'est dire « j'en suis l'auteur »."
+    }
+  },
+  "remarks": [
+    "Les options précédentes sont floues. Je veux une variable concrète, formulée en mots simples, que l'essai ne règle pas : une décision que quelqu'un pourrait réellement prendre (par ex. sur quoi fonder un salaire, une peine, une bourse, un statut), pas un concept. Deux positions qu'un lecteur pourrait vraiment défendre l'une contre l'autre, avec une conséquence visible. Pas de formules du type « degré de », « étendue de », « objet de »."
+  ]
+}

@@ -317,6 +317,35 @@ def test_a_clue_that_concludes_is_flagged_not_blocked():
     assert any("reads as a conclusion" in f for f in flags("logique", card1=card))
 
 
+_AEON_CLAIM = "L'essai ne dit rien de **l'effort** à conditions égales | Dans les mêmes conditions, l'effort peut différer : l'essai n'en dit rien | "
+_AEON_PAY = "Sans mérite, qui décide de qui est **payé ou promu** ? | L'essai propose du soutien, pas de règle de paie ni de promotion | "
+
+
+def test_a_limites_clue_of_the_same_theme_but_not_of_the_detail_is_flagged():
+    old = _AEON_CLAIM + "**Insee** : enquêtes sur les parcours scolaires et professionnels selon le milieu d'origine"
+    assert hard("limites", card1=old) == []
+    assert any("shares no word with the claim" in f for f in flags("limites", card1=old))
+
+
+def test_a_limites_clue_that_checks_the_detail_is_not_flagged():
+    for card in (_AEON_CLAIM + "**Études sur les fratries** : à famille égale, frères et sœurs aux parcours différents",
+                 _AEON_PAY + "**Edward Lazear** : « Performance Pay and Productivity » (2000), l'effet de la paie à la performance"):
+        assert not any("clue" in f for f in flags("limites", card1=card))
+
+
+def test_a_limites_clue_narrower_than_its_claim_is_flagged():
+    card = _AEON_PAY + "**Cour des comptes** : dispositifs de rémunération et de promotion dans le service public"
+    assert any("narrower than the claim" in f and "service public" in f for f in flags("limites", card1=card))
+    wide = "Sans mérite, qui décide du **service public** payé ? | Le détail dit la paie. | **Cour des comptes** : la paie dans le service public"
+    assert not any("narrower" in f for f in flags("limites", card1=wide))     # the claim carries the word itself
+
+
+def test_the_clue_check_is_for_limites_only():
+    """A logique clue is the media's landmark for the step, not a source to check: it may share no word with its claim."""
+    card = "Le point de départ | L'automatisation remplace du travail. | **Effet d'entraînement** : la thèse des techno-optimistes."
+    assert not any("shares no word" in f for f in flags("logique", card1=card))
+
+
 def test_two_clues_that_say_the_same_thing_are_flagged():
     a = "Le point de départ | Une phrase. | **Caisses automatiques** : moins de caissiers, pas d'embauche."
     b = "Pourquoi | Une autre phrase. | **Caisses automatiques** : moins de caissiers, pas d'embauche."

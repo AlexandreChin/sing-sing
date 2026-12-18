@@ -215,6 +215,33 @@ def _load_fmt_dir(fmt_dir: str):
     return full, fmt / "adapt_steps", _article_beside(analysis_path)
 
 
+def _pick_read_warnings(fmt_dir: str, steps_dir: Path, step: str, no_api: bool) -> list[str]:
+    """cadrage_logique: the cold reader on the slide just picked or fixed, as advisory ⚠ lines (one call).
+    A failure of the reader never fails the pick."""
+    if Path(fmt_dir).name != CADRAGE_FORMAT:
+        return []
+    from agent.cadrage_pick_read import read_pick
+    print(f"Reading {step} cold…", file=sys.stderr, flush=True)
+    try:
+        return read_pick(steps_dir, step, no_api)
+    except Exception as e:    # advisory: a model or network error is reported, not raised
+        return [f"lecture à froid ignorée : {e}"]
+
+
+def _clue_check_warnings(fmt_dir: str, steps_dir: Path, step: str, no_api: bool) -> list[str]:
+    """cadrage_logique: the clues of the limites cards read against their card (one call), advisory like the cold reader."""
+    if Path(fmt_dir).name != CADRAGE_FORMAT:
+        return []
+    from agent.cadrage_clue_check import CHECKED_STEPS, check_pick
+    if step not in CHECKED_STEPS:
+        return []
+    print(f"Checking the {step} clues…", file=sys.stderr, flush=True)
+    try:
+        return check_pick(steps_dir, step, no_api)
+    except Exception as e:
+        return [f"contrôle des repères ignoré : {e}"]
+
+
 async def cmd_choose(args: argparse.Namespace) -> None:
     run = _guided_module(args.fmt_dir)
     STEP_BY_NAME = run.STEP_BY_NAME
@@ -243,9 +270,62 @@ async def cmd_choose(args: argparse.Namespace) -> None:
     if hasattr(run, "verify_pick") and args.step in getattr(run, "VERIFIED_STEPS", ()) and not args.no_api:
         print(f"Checking the {args.step} against the web…", file=sys.stderr, flush=True)
         warnings = [*warnings, *await run.verify_pick(steps_dir, args.step)]
+    if not args.no_read:
+        warnings = [*warnings, *_pick_read_warnings(args.fmt_dir, steps_dir, args.step, args.no_api)]
+        warnings = [*warnings, *_clue_check_warnings(args.fmt_dir, steps_dir, args.step, args.no_api)]
     for w in warnings:
         print(f"⚠ {w}", file=sys.stderr)
     print(f"Kept {', '.join(picks)} at {args.step}; rerun produce (or adapt) with --guided to continue.", file=sys.stderr)
+
+
+async def _pre_review(fmt_dir: Path, full, article: str | None, repair: bool, no_api: bool) -> None:
+    """cadrage_logique, once the deck is rendered: the checks that need no decision (rules, voice, echo, then the cold
+    reader). With `repair` (`produce --repair-pre-review`, off by default) the blocking gaps whose repair adds no fact
+    are applied through `fix`, the deck is re-rendered and the slides it changed are read again; otherwise they are only
+    listed. Everything left goes to review/pre_review.md. Advisory: nothing here fails the run."""
+    from agent import cadrage_pre_review as pre
+    print("Pre-review: reading the deck…", file=sys.stderr, flush=True)
+    try:
+        first = await asyncio.to_thread(pre.read, fmt_dir, no_api)
+        repairs = pre.plan_repairs(fmt_dir / "adapt_steps", first.gaps, full, article)
+        before, applied, after = pre.blocking(first.gaps), [], pre.blocking(first.gaps)
+        final = first
+        if repair and any(not r.skipped for r in repairs):
+            applied = await asyncio.to_thread(pre.apply_repairs, full, fmt_dir / "adapt_steps", article, repairs, no_api)
+            if applied:
+                await _rebuild_deck(fmt_dir, full, article, render=True)
+                changed = {r.slide for r in applied}
+                again = await asyncio.to_thread(pre.read, fmt_dir, no_api, changed)
+                kept = [(n, g) for n, g in first.gaps if n not in changed]
+                final = pre.Reading(first.views, first.rules, kept + again.gaps)
+                after = pre.blocking(final.gaps)
+        # what is listed: the gaps still there, each with the repair plan that tells why it was not applied
+        left = [r for r in repairs if r.slide not in {a.slide for a in applied}]
+        left += [pre.Repair(n, g, skipped="relu après réparation") for n, g in final.gaps
+                 if n in {a.slide for a in applied}]
+        text = pre.report(fmt_dir.name, fmt_dir, final, left, applied, before, after, repaired=bool(applied))
+        path = pre.write(fmt_dir, text)
+    except Exception as e:      # advisory: a reader or render failure is reported, not raised
+        print(f"⚠ pre-review skipped: {type(e).__name__}: {e}", file=sys.stderr)
+        return
+    print(f"Pre-review: {before} blocking gap(s) before repair, {after} after; {len(applied)} repaired, "
+          f"{len(final.rules)} rule finding(s). See {path}", file=sys.stderr)
+    for r in applied:
+        print(f"  repaired slide {r.slide}: « {r.gap.quote} » → « {r.text} »", file=sys.stderr)
+    for r in left:
+        if r.gap.severity == "bloquant":
+            print(f"⚠ slide {r.slide}: « {r.gap.quote} » ({r.gap.kind}) — {r.gap.suggestion}", file=sys.stderr)
+
+
+async def cmd_locate(args: argparse.Namespace) -> None:
+    """The field(s) of a cadrage deck that hold a quoted passage: what turns a review finding into a `fix` call."""
+    from agent.cadrage_pre_review import locate
+    hits = locate(Path(args.fmt_dir) / "adapt_steps", args.quote)
+    if not hits:
+        print("no field holds that passage", file=sys.stderr)
+        sys.exit(1)
+    for name, value in hits:
+        print(f"{name}\t{value}")
 
 
 async def cmd_fix(args: argparse.Namespace) -> None:
@@ -258,6 +338,9 @@ async def cmd_fix(args: argparse.Namespace) -> None:
     except run.ChoiceError as e:
         print(e, file=sys.stderr)
         sys.exit(1)
+    if not args.no_read:
+        warnings = [*warnings, *_pick_read_warnings(args.fmt_dir, steps_dir, step, args.no_api)]
+        warnings = [*warnings, *_clue_check_warnings(args.fmt_dir, steps_dir, step, args.no_api)]
     for w in warnings:
         print(f"⚠ {w}", file=sys.stderr)
     # trois_regards: a fix of a prism of the axe leaves the later steps stale (they were written for the old prisms)
@@ -267,6 +350,28 @@ async def cmd_fix(args: argparse.Namespace) -> None:
               file=sys.stderr)
     else:
         print(f"Fixed {args.field} in {step}; the later steps keep your version.", file=sys.stderr)
+    if Path(args.fmt_dir).name == CADRAGE_FORMAT:
+        await _rebuild_deck(Path(args.fmt_dir), full, article, render=not args.no_render)
+
+
+async def _rebuild_deck(fmt_dir: Path, full, article: str | None, render: bool) -> None:
+    """After a `fix`: rebuild adapt.json and extract.json from the cached steps and re-render,
+    into the deck folder. Guided, so a step with no pick stops the rebuild instead of calling the model."""
+    agent_mod, extractor_mod, renderer_mod = FORMATS[fmt_dir.name]
+    lay = _layout(fmt_dir.parent.name, fmt_dir.name, base=fmt_dir.parent)
+    presentation = importlib.import_module(agent_mod).adapt(
+        full, no_api=True, article_text=article, steps_dir=fmt_dir / "adapt_steps", guided=True)
+    if presentation is None:
+        print("Deck not rebuilt: a step has no pick yet.", file=sys.stderr)
+        return
+    lay["adapt"].write_text(presentation.model_dump_json(indent=2), encoding="utf-8")
+    doc = importlib.import_module(extractor_mod).extract(full, presentation)
+    lay["extract"].write_text(doc.model_dump_json(indent=2), encoding="utf-8")
+    print(f"Rebuilt {lay['adapt'].name} and {lay['extract'].name} in {fmt_dir}", file=sys.stderr)
+    if render:
+        await asyncio.to_thread(importlib.import_module(renderer_mod).render_from_json, lay["extract"], fmt_dir)
+    else:
+        print("Not rendered (--no-render): run `render` when the fixes are done.", file=sys.stderr)
 
 
 async def cmd_extract(args: argparse.Namespace) -> None:
@@ -462,6 +567,8 @@ async def cmd_produce(args: argparse.Namespace) -> None:
         render_from_json = importlib.import_module(renderer_mod).render_from_json
         print(f"Rendering into {lay['fmt_dir']}/", file=sys.stderr)
         await asyncio.to_thread(render_from_json, lay["extract"], lay["fmt_dir"])
+    if args.render and args.format == CADRAGE_FORMAT and not args.no_pre_review:
+        await _pre_review(lay["fmt_dir"], full, text, repair=args.repair_pre_review, no_api=args.no_api)
     _report_check(lay["extract"], args.format)
 
 
@@ -566,10 +673,28 @@ async def cmd_review(args: argparse.Namespace) -> None:
     from tools.deck_manifest import ManifestError, load, to_markdown as manifest_md
 
     target = Path(args.deck)
+    if args.learn:
+        from tools.deck_review_learn import report
+        print(report(target))
+        return
     if args.decisions:
         from tools.deck_review_decisions import summary
         from tools.deck_review_stages import review_dir_for
         print(summary(review_dir_for(target)))
+        return
+    if args.cold_read:
+        from tools.deck_cold_read import run_cold_read
+        if args.stage or args.rules_only:
+            print("review: --cold-read is its own pass: it does not combine with --stage or --rules-only", file=sys.stderr)
+            sys.exit(2)
+        if args.source:
+            print("review: --source is ignored by --cold-read: the cold reader never sees the source", file=sys.stderr)
+        try:
+            res = await asyncio.to_thread(run_cold_read, target, args.no_api)
+        except ManifestError as e:
+            print(f"review: {e}", file=sys.stderr)
+            sys.exit(2)
+        print(f"{res.count} écart(s) relevé(s) dans {res.path}. Rien n'est modifié.")
         return
     if args.stage:
         from tools.deck_review_stages import StageError, next_hint, run_stage
@@ -591,7 +716,7 @@ async def cmd_review(args: argparse.Namespace) -> None:
         if res.merged:
             print(f"{res.merged} constat(s) fusionné(s) : la même correction était demandée à plusieurs endroits.", file=sys.stderr)
         if res.dropped:
-            print(f"{res.dropped} constat(s) de formulation écarté(s) : l'étape 3 vise déjà ce passage.", file=sys.stderr)
+            print(f"{res.dropped} constat(s) de formulation écarté(s) : les étapes 3 et 4 visent déjà ce passage.", file=sys.stderr)
         print(next_hint(args.stage, args.deck, args.source, args.no_api))
         return
     try:
@@ -672,6 +797,8 @@ def _build_parser() -> argparse.ArgumentParser:
     p.add_argument("analysis", help="analysis.json")
     _add_format(p)
     p.add_argument("--no-api", action="store_true")
+    p.add_argument("--clarify", action="store_true",
+                   help="cadrage_logique: the cold reader reads each generated option and sends an unclear one back once, with the article")
     _add_stop_after(p)
     p.set_defaults(func=cmd_adapt)
 
@@ -687,13 +814,27 @@ def _build_parser() -> argparse.ArgumentParser:
     p.add_argument("--prism", help="with --more (trois_regards, prismes): only this prism's options — "
                                    "a slot (p1, p2, p3) or a prism id")
     p.add_argument("--no-api", action="store_true")
+    p.add_argument("--clarify", action="store_true",
+                   help="cadrage_logique: the cold reader reads each generated option and sends an unclear one back once, with the article")
+    p.add_argument("--no-read", action="store_true",
+                   help="cadrage_logique: skip the cold read of the picked slide")
     p.set_defaults(func=cmd_choose)
 
     p = sub.add_parser("fix", help="overwrite one field of a carousel adapt, without regenerating")
     p.add_argument("fmt_dir", help="format folder")
     p.add_argument("field", help="deck field path, e.g. hook.subtitle or display.reading_beats[0].answer")
     p.add_argument("text")
+    p.add_argument("--no-render", action="store_true",
+                   help="cadrage_logique: rebuild adapt.json / extract.json but skip the render (batch several fixes)")
+    p.add_argument("--no-read", action="store_true",
+                   help="cadrage_logique: skip the cold read of the fixed slide")
+    p.add_argument("--no-api", action="store_true", help="use the local claude CLI for the cold read")
     p.set_defaults(func=cmd_fix)
+
+    p = sub.add_parser("locate", help="cadrage_logique: the deck field that holds a quoted passage (for a `fix`)")
+    p.add_argument("fmt_dir", help="format folder")
+    p.add_argument("quote")
+    p.set_defaults(func=cmd_locate)
 
     p = sub.add_parser("extract", help="trim a presentation into a render-ready document")
     p.add_argument("analysis", help="analysis.json")
@@ -707,6 +848,13 @@ def _build_parser() -> argparse.ArgumentParser:
     _add_format(p)
     p.add_argument("--no-api", action="store_true")
     p.add_argument("--render", action="store_true")
+    p.add_argument("--clarify", action="store_true",
+                   help="cadrage_logique: the cold reader reads each generated option and sends an unclear one back once, with the article")
+    p.add_argument("--no-pre-review", action="store_true",
+                   help="cadrage_logique with --render: skip the automatic pre-review of the finished deck")
+    p.add_argument("--repair-pre-review", action="store_true",
+                   help="cadrage_logique with --render: let the pre-review apply the blocking-gap repairs that add no fact "
+                        "(off by default: it only lists them)")
     _add_stop_after(p)
     _add_instruction_args(p)
     p.add_argument("--medium", choices=["article", "video", "podcast"], default="article",
@@ -781,11 +929,18 @@ def _build_parser() -> argparse.ArgumentParser:
     p.add_argument("--no-api", action="store_true", help="use the local claude CLI instead of the API")
     p.add_argument("--out", help="where review.md and review.json go (default: beside the deck)")
     p.add_argument("--write-manifest", action="store_true", help="write deck.md for a deck folder and stop")
+    p.add_argument("--learn", action="store_true",
+                   help="what the author's decisions say across decks: give a folder (e.g. samples) holding decks with a "
+                        "review/decisions.jsonl; prints which finding types are mostly deleted and draft ai_tells entries "
+                        "(report only, nothing is changed)")
     p.add_argument("--decisions", action="store_true",
                    help="staged review: tally what was kept, edited and deleted in each stage file, per criterion")
-    p.add_argument("--stage", type=int, choices=[1, 2, 3, 4],
-                   help="staged review, from the whole deck to the wording: 1 plan, 2 flow, 3 content, 4 wording; "
+    p.add_argument("--stage", type=int, choices=[1, 2, 3, 4, 5],
+                   help="staged review, from the whole deck to the wording: 1 goal, 2 flow, 3 content, 4 clarity, 5 wording; "
                         "writes review/N_*.md to edit (keep, delete or rewrite each suggestion), then run the next stage")
+    p.add_argument("--cold-read", action="store_true",
+                   help="read the slides in swipe order knowing only the slides already read (no source, plan or later "
+                        "slide) and report what a reader had to guess: writes review/cold_read.md")
     p.set_defaults(func=cmd_review)
 
     return parser
@@ -793,6 +948,9 @@ def _build_parser() -> argparse.ArgumentParser:
 
 async def main() -> None:
     args = _build_parser().parse_args()
+    if getattr(args, "clarify", False):
+        from agent import cadrage_adapt_agent
+        cadrage_adapt_agent.CLARIFY = True
     await args.func(args)
 
 

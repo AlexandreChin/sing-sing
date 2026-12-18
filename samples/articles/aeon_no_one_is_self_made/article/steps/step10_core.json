@@ -1,0 +1,64 @@
+{
+  "elements": [
+    {
+      "statement": "La méritocratie et l'idée que le succès est mérité reposent sur un agent supposé auteur de ses résultats, que Zhuangzi conteste.",
+      "kind": "affirmation",
+      "centrality": 5,
+      "seeds": {
+        "source": "logical_reasoning",
+        "index": 3,
+        "excerpt": "Si l'action naît des circonstances, personne n'est l'auteur de ses résultats, donc l'inégalité n'a pas de fondement.",
+        "strength": 0.8,
+        "nature": "inference"
+      }
+    },
+    {
+      "statement": "Le confucianisme justifie l'inégalité économique et politique par l'effort moral individuel, d'où une analogie avec la méritocratie moderne.",
+      "kind": "angle",
+      "centrality": 4,
+      "seeds": {
+        "source": "premisse",
+        "index": 0,
+        "excerpt": "Le confucianisme justifie l'inégalité par l'effort moral individuel, à partir d'une égalité de capacité à la naissance.",
+        "strength": 0.8,
+        "nature": "specification"
+      }
+    },
+    {
+      "statement": "Chance, circonstances et privilège pèsent plus que la vertu dans l'accès au pouvoir, illustrés par Kennard et les banquiers de 2008.",
+      "kind": "fait",
+      "centrality": 3,
+      "seeds": {
+        "source": "premisse",
+        "index": 2,
+        "excerpt": "Chance, circonstances et privilège pèsent plus que la culture morale dans l'accès au pouvoir.",
+        "strength": 0.7,
+        "nature": "illustration"
+      }
+    },
+    {
+      "statement": "Classer les gens selon la vertu crée une aliénation et pousse à l'auto-exploitation, y compris dans la culture du « hustle » actuelle.",
+      "kind": "enjeu",
+      "centrality": 3,
+      "seeds": {
+        "source": "premisse",
+        "index": 1,
+        "excerpt": "Zhuangzi nie qu'on puisse mesurer et classer la valeur morale de façon stable.",
+        "strength": 0.5,
+        "nature": "inference"
+      }
+    },
+    {
+      "statement": "L'essai s'appuie surtout sur des paraboles et laisse de côté les défenses du mérite, les données empiriques et les lectures concurrentes.",
+      "kind": "angle",
+      "centrality": 2,
+      "seeds": {
+        "source": "blind_spot",
+        "index": 1,
+        "excerpt": "Les défenses contemporaines de la méritocratie",
+        "strength": 0.6,
+        "nature": "specification"
+      }
+    }
+  ]
+}

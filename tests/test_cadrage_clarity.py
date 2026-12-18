@@ -89,3 +89,31 @@ def test_the_reflex_and_the_title_do_not_count_in_the_comparison():
                 lever1="Tirer au sort les places | Un tirage départage les candidats")
     agent.similar_option_flags([a, b])
     assert a.flags == [] and b.flags == []
+
+
+# ── the author's corrections of the Aeon deck, as generation rules ──────────
+
+def test_the_shared_prompt_carries_the_three_wording_rules():
+    text = (PROMPTS / "0_shared.md").read_text(encoding="utf-8")
+    assert "Une image ne sert que si la slide la présente" in text
+    assert "Chaque phrase a un acteur ou un objet concret" in text
+    assert "Une cause dit son mécanisme" in text
+    assert "≤" not in text
+
+
+@pytest.mark.parametrize("line", ["La décision lit le chemin suivi.", "Le résultat pèse sur les familles.",
+                                  "Le critère juge le parcours."])
+def test_an_abstract_subject_with_a_human_verb_is_a_hard_error(line):
+    from tests.test_cadrage_v2_agent import hard
+    assert any("sujet abstrait" in e.lower() or "verbe humain" in e.lower()
+               for e in hard("resume", lead=line))
+
+
+def test_the_same_wording_inside_a_quote_is_kept():
+    from tests.test_cadrage_v2_agent import hard
+    assert not any("verbe humain" in e.lower() for e in hard("resume", lead="Selon l'auteur : « la décision lit le chemin »."))
+
+
+def test_a_concrete_subject_passes():
+    from tests.test_cadrage_v2_agent import hard
+    assert not any("verbe humain" in e.lower() for e in hard("resume", lead="Le jury lit le chemin suivi."))

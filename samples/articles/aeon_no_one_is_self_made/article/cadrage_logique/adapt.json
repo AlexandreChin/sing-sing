@@ -1,0 +1,195 @@
+{
+  "caption": "Dire « je le mérite », est-ce dire « j'en suis l'auteur » ? Tout dépend de ce qu'on appelle mériter.\n\nDans « No one is self-made », publié par Aeon, la philosophe Christine Abigail L Tan défend que personne ne se fait tout seul. Elle rapproche la méritocratie du confucianisme, qui justifie l'inégalité par l'effort moral, et appuie sa critique sur le penseur daoïste Zhuangzi.\n\nCe carrousel suit le raisonnement de l'article, le teste sur une parabole, sort ensuite du texte avec deux objections possibles, puis propose trois principes pour tenir compte des conditions sans écarter l'effort.\n\nL'arbitrage : reconnaître à l'effort une part, ou aucune. À chacun de voir ce que « mériter » veut dire.\n\nOn sélectionne, on éclaire, vous jugez. Enregistrez et partagez ce carrousel.\n\n#mérite #philosophie #inégalités #lecturecritique",
+  "axe": {
+    "title": "Embaucher sur le CV ou sur un test anonyme",
+    "variable": "Que reste-t-il à reconnaître à l'effort ?",
+    "position1": "L'effort reste une part du mérite",
+    "position2": "L'effort ne mérite rien en propre",
+    "thesis": "Personne ne se fait tout seul ; sans cela, l'inégalité n'a pas de fondement.",
+    "premise": "Dire « je le mérite », c'est dire « j'en suis l'auteur »."
+  },
+  "hook": {
+    "title": "Dire « je le mérite », c'est dire : j'en suis l'auteur.",
+    "promise": "",
+    "signature": "Christine Abigail L Tan",
+    "article_title": "No one is self-made",
+    "article_ref": "Aeon · essai",
+    "tagline": "Que reste-t-il du mérite, si nul ne se fait seul ?\n**à vous de trancher**."
+  },
+  "constat": null,
+  "these": null,
+  "angle_mort": null,
+  "depassement": null,
+  "resume": {
+    "title": "Le **mérite** et l'effort",
+    "lead": "Selon l'autrice, **personne ne se fait seul** : l'inégalité perd son fondement moral.",
+    "rows": [
+      {
+        "label": "Le constat",
+        "text": "L'article lie la **méritocratie** au confucianisme, doctrine qui justifie l'inégalité par l'effort moral.",
+        "icon": ""
+      },
+      {
+        "label": "L'explication",
+        "text": "Pour le daoïste Zhuangzi, **l'action naît des circonstances** : nul n'est seul auteur de ses résultats.",
+        "icon": ""
+      },
+      {
+        "label": "La solution",
+        "text": "Cesser de classer les gens et s'attacher aux **conditions** qui rendent l'épanouissement possible.",
+        "icon": ""
+      },
+      {
+        "label": "Ce qui est en jeu",
+        "text": "Dans la **méritocratie**, la place d'une personne passe pour sa **valeur** : l'inégalité paraît méritée.",
+        "icon": ""
+      }
+    ],
+    "reflex": {
+      "lens": "Sources",
+      "question": "Quels textes l'article cite-t-il sur le confucianisme ?",
+      "here": "Dans « Le constat », cherchez sur quoi repose le rapprochement."
+    }
+  },
+  "logique": {
+    "title": "Réussite et **mérite**",
+    "lead": "Trois étapes : que dit la **réussite** de l'effort ?",
+    "cards": [
+      {
+        "tag": "Le **mérite** confucéen",
+        "claim": "Pour le confucianisme, l'inégalité est juste quand elle suit l'effort moral",
+        "clue": "Les textes de **Mencius** et de Xunzi, cités par l'autrice"
+      },
+      {
+        "tag": "Qui gagne, **mérite**",
+        "claim": "Le vainqueur passe pour vertueux, même s'il est un grand voleur",
+        "clue": "Le brigand **Zhi** : un petit voleur est arrêté, un grand devient souverain"
+      },
+      {
+        "tag": "Moyens **inégaux**",
+        "claim": "Santé, temps, appuis inégaux avant tout effort : **nul n'est seul auteur**",
+        "clue": "La parabole de **Liezi**, que le vent porte (détaillée ensuite)"
+      }
+    ],
+    "reflex": {
+      "lens": "Logique",
+      "question": "Conditionné, l'effort perd-il toute valeur morale ?",
+      "here": "Le passage de « l'effort dépend du vent » à « nul n'est l'auteur »."
+    }
+  },
+  "moment": {
+    "title": "Liezi et le **vent**",
+    "lead": "Une parabole du premier chapitre du Zhuangzi, lue comme **image** du succès.",
+    "quote": "What looks like self-propelled success is always carried by **social, material and historical currents** that have no individual author.",
+    "reading": "**Liezi**, philosophe mythique, vole sans effort mais dépend du **vent** : **nul n'est seul auteur** de ce qu'il obtient.",
+    "reflex": {
+      "lens": "Logique",
+      "question": "La parabole prouve-t-elle que personne ne se fait seul ?",
+      "here": "Elle illustre l'idée sans la démontrer : un seul personnage imaginaire."
+    }
+  },
+  "solution": {
+    "title": "Quatre axes **hors du mérite**",
+    "lead": "Ce que l'autrice propose **à la place du mérite**.",
+    "rows": [
+      {
+        "label": "Lâcher le mérite",
+        "text": "Renoncer à l'**obsession du mérite**, économique ou moral",
+        "icon": ""
+      },
+      {
+        "label": "Effort et conditions",
+        "text": "**L'effort** est co-produit par les circonstances, non par une volonté seule",
+        "icon": ""
+      },
+      {
+        "label": "Place et valeur",
+        "text": "La position sociale ne **mesure** pas ce que vaut une personne",
+        "icon": ""
+      },
+      {
+        "label": "Soutien",
+        "text": "Faire du **soutien et du soin** une priorité institutionnelle",
+        "icon": ""
+      }
+    ],
+    "reflex": {
+      "lens": "Angles morts",
+      "question": "Que dit l'article de l'effort à conditions proches ?",
+      "here": "Les axes parlent de conditions ; aucun ne dit ce qui reste à l'effort."
+    }
+  },
+  "limites": {
+    "title": "Les objections **possibles**",
+    "lead": "Deux réserves sur **l'abandon du mérite**.",
+    "cards": [
+      {
+        "claim": "L'essai ne dit rien de **l'effort** à conditions égales",
+        "detail": "Dans les mêmes conditions, l'effort peut différer : l'essai n'en dit rien",
+        "clue": "**Études sur les fratries** : à famille égale, frères et sœurs aux parcours scolaires et professionnels différents",
+        "icon": ""
+      },
+      {
+        "claim": "Sans mérite, qui décide de qui est **payé ou promu** ?",
+        "detail": "L'essai propose du soutien, pas de règle de paie ni de promotion",
+        "clue": "**Edward Lazear** : « Performance Pay and Productivity » (2000), l'effet de la paie à la performance",
+        "icon": ""
+      }
+    ],
+    "reflex": {
+      "lens": "Causalité",
+      "question": "Quelle part du résultat revient aux conditions ?",
+      "here": "L'essai montre qu'elles comptent, pas combien elles pèsent."
+    }
+  },
+  "leviers": {
+    "title": "Trois **principes**",
+    "lead": "Pour décider qui est payé ou promu : effort et résultat comptent",
+    "levers": [
+      {
+        "title": "Tenir compte du **départ**",
+        "detail": "Un résultat obtenu avec moins de moyens au départ est plus significatif",
+        "note": null
+      },
+      {
+        "title": "Tenir compte de l'**effort**",
+        "detail": "Une forte progression est prise en compte, même si le résultat reste moyen",
+        "note": null
+      },
+      {
+        "title": "Ne pas écarter le **résultat**",
+        "detail": "Il reste un critère de décision, avec l'effort et le point de départ",
+        "note": null
+      }
+    ],
+    "reflex": {
+      "lens": "Équilibre",
+      "question": "Que faut-il entendre par moyens de départ ?",
+      "here": "Santé, temps, stabilité : ce qui précède tout effort."
+    }
+  },
+  "boussole": {
+    "title": "L'effort mérite-t-il d'être reconnu ?",
+    "options": [
+      {
+        "question": "Le **résultat** seul ?",
+        "pro": "Le résultat se constate, sans avoir à juger l'effort",
+        "con": "Il ignore le point de départ : même résultat, pas même mérite"
+      },
+      {
+        "question": "L'**effort** seul ?",
+        "pro": "Chacun est jugé sur ce qu'il fait, pas sur la chance",
+        "con": "L'effort se mesure mal et dépend de conditions non choisies"
+      }
+    ],
+    "lead": "Reconnaître quelqu'un : sur son résultat, ou sur son effort ?",
+    "pole1": "Seul le résultat compte",
+    "pole2": "Seul l'effort compte",
+    "premise": {
+      "title": "Qu'est-ce que **mériter** ?",
+      "text": "Le résultat dépend en partie de la chance. L'effort, lui, vient-il de la personne **seule**, ou aussi de ce qui l'a rendu possible ?",
+      "reading": "*Les transclasses ou la non-reproduction*, Chantal Jaquet (PUF, 2014) : la volonté naît de conditions qui la rendent possible.",
+      "label": "La question de fond"
+    }
+  }
+}
