@@ -228,6 +228,20 @@ def _pick_read_warnings(fmt_dir: str, steps_dir: Path, step: str, no_api: bool) 
         return [f"lecture à froid ignorée : {e}"]
 
 
+def _clue_check_warnings(fmt_dir: str, steps_dir: Path, step: str, no_api: bool) -> list[str]:
+    """cadrage_logique: the clues of the limites cards read against their card (one call), advisory like the cold reader."""
+    if Path(fmt_dir).name != CADRAGE_FORMAT:
+        return []
+    from agent.cadrage_clue_check import CHECKED_STEPS, check_pick
+    if step not in CHECKED_STEPS:
+        return []
+    print(f"Checking the {step} clues…", file=sys.stderr, flush=True)
+    try:
+        return check_pick(steps_dir, step, no_api)
+    except Exception as e:
+        return [f"contrôle des repères ignoré : {e}"]
+
+
 async def cmd_choose(args: argparse.Namespace) -> None:
     run = _guided_module(args.fmt_dir)
     STEP_BY_NAME = run.STEP_BY_NAME
@@ -258,6 +272,7 @@ async def cmd_choose(args: argparse.Namespace) -> None:
         warnings = [*warnings, *await run.verify_pick(steps_dir, args.step)]
     if not args.no_read:
         warnings = [*warnings, *_pick_read_warnings(args.fmt_dir, steps_dir, args.step, args.no_api)]
+        warnings = [*warnings, *_clue_check_warnings(args.fmt_dir, steps_dir, args.step, args.no_api)]
     for w in warnings:
         print(f"⚠ {w}", file=sys.stderr)
     print(f"Kept {', '.join(picks)} at {args.step}; rerun produce (or adapt) with --guided to continue.", file=sys.stderr)
@@ -325,6 +340,7 @@ async def cmd_fix(args: argparse.Namespace) -> None:
         sys.exit(1)
     if not args.no_read:
         warnings = [*warnings, *_pick_read_warnings(args.fmt_dir, steps_dir, step, args.no_api)]
+        warnings = [*warnings, *_clue_check_warnings(args.fmt_dir, steps_dir, step, args.no_api)]
     for w in warnings:
         print(f"⚠ {w}", file=sys.stderr)
     # trois_regards: a fix of a prism of the axe leaves the later steps stale (they were written for the old prisms)

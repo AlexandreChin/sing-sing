@@ -22,6 +22,12 @@ def steps(monkeypatch, tmp_path):
     return fmt / "adapt_steps"
 
 
+@pytest.fixture(autouse=True)
+def no_clue_check(monkeypatch):
+    """The clue check has its own tests (test_cadrage_clue_check.py): here only the cold reader is under test."""
+    monkeypatch.setattr(main, "_clue_check_warnings", lambda *a, **k: [])
+
+
 class Spy:
     def __init__(self, gaps=()):
         self.messages, self.gaps = [], list(gaps)

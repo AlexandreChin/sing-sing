@@ -11,7 +11,9 @@ Moved verbatim from CLAUDE.md.
   article's own landmark, never a conclusion; no numbering) → Le moment (4: ONE example quoted word for word, key words in
   gold, and a reading line tying it to the thesis) → La solution (5: the article's own axes, 4–5 rows `libellé | texte`) →
   Les limites (6, out of frame: two different limits `claim | détail | clue`, the clue an organisation and what one finds there;
-  the renderer tags it « à vérifier ») → Les leviers (7, out of frame: three levers `titre | détail` that go beyond the article,
+  the renderer tags it « à vérifier ». The clue is where the detail can be checked: it bears on what the detail says, on the
+  claim's own population, and backs the objection instead of answering it — a flag when it shares no word with the card or
+  brings a restricting word (public service, pupils…) the claim lacks, and a model check at each pick/fix, `agent/cadrage_clue_check.py`) → Les leviers (7, out of frame: three levers `titre | détail` that go beyond the article,
   one optional note) → La boussole (8: the arbitrage — a gauge between two poles, two short questions each with a pro and a con —
   then the premise block « Et pourquoi donc **X** ? » with `premise_text` (what really settles the choice), optional
   `premise_reading` (`*italic*` titles) and optional `premise_label` replacing the line « La question qui départage vraiment »)

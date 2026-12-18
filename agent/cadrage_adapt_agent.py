@@ -416,6 +416,34 @@ def _clue_flags(step: str, fields: dict[str, Any]) -> list[str]:
             sa, sb = _stems(_plain(ca)), _stems(_plain(cb))
             if sa and sb and len(sa & sb) / min(len(sa), len(sb)) >= 0.8:
                 flags.append(f"{step}: the clues of {a} and {b} say the same thing")
+    flags += _limites_clue_flags(step, fields)
+    return flags
+
+
+_NARROWING = re.compile(r"service public|fonction publique|agents? publics?|élèves|étudiants|secteur (?:public|privé)|salariés du privé", re.I)
+
+
+def _limites_clue_flags(step: str, fields: dict[str, Any]) -> list[str]:
+    """Advisory, no model: the clue of a limites card is where its detail can be checked. It shares at least one word
+    with the claim or the detail (else it is a landmark of the same theme, not of this card), and it brings no
+    restricting word (public service, pupils…) that the claim does not carry (else it checks a narrower claim)."""
+    flags = []
+    if step != "limites":
+        return flags
+    for name, value in fields.items():
+        if re.sub(r"\d+$", "", name) != "card" or not str(value).strip():
+            continue
+        claim, detail, clue = _parts(value, 3)
+        if not clue:
+            continue
+        card = _plain(f"{claim} {detail}")
+        if not (_stems(_plain(clue)) - _STRUCTURAL) & (_stems(card) - _STRUCTURAL):
+            flags.append(f"{step}.{name}: the clue shares no word with the claim or the detail — it must let one check what "
+                         f"the detail says, not name a source of the same theme")
+        narrow = {m.group(0).lower() for m in _NARROWING.finditer(_plain(clue))} - {m.group(0).lower() for m in _NARROWING.finditer(card)}
+        if narrow:
+            flags.append(f"{step}.{name}: the clue is narrower than the claim (« {', '.join(sorted(narrow))} », which the card does not say) "
+                         f"— same population as the claim")
     return flags
 
 

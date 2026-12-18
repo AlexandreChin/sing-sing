@@ -87,6 +87,7 @@ agent/
   anatomie_chiffre_adapt_agent.py      adapt() for anatomie_chiffre: its own guided steps (prompts/anatomie_chiffre_steps/), choose/more/fix
   trois_regards_adapt_agent.py         adapt() for trois_regards: its own guided steps (prompts/trois_regards_steps/), choose/more/fix; one pick per prism slot
   cadrage_pick_read.py                 the cold reader on one cadrage slide at each pick/fix (text from the step's fields, only the earlier slides, advisory ⚠)
+  cadrage_clue_check.py                the clues of the limites cards read against their card at each pick/fix (one call, advisory ⚠; `--no-read` skips it)
   cadrage_pre_review.py                the pre-review of a rendered cadrage deck (rules + stage 4 reader, repairs, `locate`), run by `produce --render`
   tells.py                             the author's refused wording (ai_tells.yml): read by `review` and, for `hard: true` entries, by cadrage generation
   trois_regards_prisms.py              PRISMS: the 7 prisms (name, definition, lens icon)
