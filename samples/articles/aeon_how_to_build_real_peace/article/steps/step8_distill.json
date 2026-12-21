@@ -1,0 +1,58 @@
+{
+  "distill": {
+    "points": [
+      {
+        "text": "Le recul militaire de Rojava est lu comme **une confirmation de la menace** que représente le modèle : **un même fait sert la thèse quelle que soit son issue**. La thèse devient infalsifiable et repose sur des faits non attribués.",
+        "references": [
+          "lr_2",
+          "bias_0",
+          "claim_3",
+          "obs_2"
+        ]
+      },
+      {
+        "text": "La généralisation « few, if any » est posée comme acquise alors que **le Kroc Institute, cité par l'autrice, juge l'accord colombien très complet**. Cette tension entre prémisse et source fragilise la chaîne d'arguments et rejoint l'alerte éthique sur les statistiques.",
+        "references": [
+          "pr_0",
+          "claim_0",
+          "claim_2",
+          "pr_2"
+        ]
+      },
+      {
+        "text": "**Le lien entre coopératives et bien-être n'est jamais testé** : ni voix critique, ni donnée chiffrée. Les images sensorielles (pain, lait, assemblées) **occupent la place de la démonstration** et installent l'espoir avant toute mesure.",
+        "references": [
+          "ia_2",
+          "bs_0",
+          "bs_2",
+          "pr_3",
+          "er_1",
+          "bias_1"
+        ]
+      },
+      {
+        "text": "Le plaidoyer assumé pour inscrire les coopératives dans les négociations PKK-Turquie **organise les choix de cadrage** : deux cas opposés ramenés à un même pari, Rojava détaillé, ECOMÚN réduit. Le conflit d'intérêts agit ici comme principe de construction du texte.",
+        "references": [
+          "cb_0",
+          "bias_2",
+          "lr_3",
+          "obs_0"
+        ]
+      },
+      {
+        "text": "Les explications **alternatives de l'autonomie de Rojava** (pétrole, forces armées) et le statut du PKK sont omises. **Cette omission sélective profite au modèle défendu** et réduit l'équité de traitement.",
+        "references": [
+          "bs_1",
+          "bs_3",
+          "obs_4",
+          "cb_1"
+        ]
+      }
+    ],
+    "open_questions": [
+      "Quelle part de l'autonomie de Rojava revient aux coopératives, par rapport au pétrole et aux forces armées ?",
+      "Le bien-être observé dans les coopératives est-il mesurable, et dépasse-t-il celui de communautés comparables sans coopératives ?",
+      "Un modèle né dans un contexte militant volontaire peut-il produire la paix au quotidien dans d'autres sociétés ?"
+    ]
+  }
+}

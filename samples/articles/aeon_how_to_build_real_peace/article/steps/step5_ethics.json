@@ -1,0 +1,41 @@
+{
+  "deontology": {
+    "violations": [
+      {
+        "id": "",
+        "category": "false_statistics",
+        "label": "Statistiques fausses",
+        "severity": "significant",
+        "status": "caution",
+        "evidence": "Since the end of the Cold War, more than 30 comprehensive peace agreements have been signed around the world but few, if any, have succeeded in building a durable peace.",
+        "explanation": "Le « few, if any » n'est ni mesuré ni comparé, et les travaux comparatifs sur la durabilité des accords le nuancent.",
+        "strength": null
+      },
+      {
+        "id": "",
+        "category": "lying_by_omission",
+        "label": "Omission",
+        "severity": "significant",
+        "status": "caution",
+        "evidence": "What I witnessed in Rojava was something I had rarely seen in post-conflict contexts: peace built not as the absence of war – because war continues in Rojava – but as a way of daily life.",
+        "explanation": "Aucune voix critique ni donnée économique n'est donnée, ce qui renforce la thèse sans la mettre à l'épreuve.",
+        "strength": null
+      },
+      {
+        "id": "",
+        "category": "conflict_of_interest",
+        "label": "Conflit d'intérêts",
+        "severity": "significant",
+        "status": "caution",
+        "evidence": "one of my aims in writing this essay is to make the case for cooperatives to be on the agenda for a potential peace agreement.",
+        "explanation": "L'autrice, auteure d'un livre sur Rojava, plaide pour sa thèse ; l'intérêt est signalé dans le texte mais pas pleinement mis en perspective.",
+        "strength": null
+      }
+    ],
+    "verdict": {
+      "overall": "passable",
+      "editorial_note": "Il faudrait nuancer l'affirmation sur l'échec des accords de paix et signaler clairement le caractère de plaidoyer de l'essai, en l'absence de voix critiques."
+    },
+    "summary": "Aucun manquement grave n'a été relevé. Trois points de vigilance subsistent : une généralisation statistique non étayée, l'absence de voix contradictoires et un plaidoyer assumé mais très orienté."
+  }
+}

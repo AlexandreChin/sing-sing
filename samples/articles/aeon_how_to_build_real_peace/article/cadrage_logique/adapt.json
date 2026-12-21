@@ -1,0 +1,200 @@
+{
+  "caption": "Pourquoi si peu d'accords de paix durent-ils ? Pour la sociologue Azize Aslan, parce qu'ils laissent l'économie aux seuls propriétaires.\n\nDans « How to build real peace », publié par Aeon, elle défend qu'une paix durable exige des économies fondées sur une autre logique que celle du capital, dont les coopératives seraient un des moyens. Elle s'appuie sur le Guatemala, le Rojava et les coopératives d'ECOMÚN en Colombie.\n\nCe carrousel suit le raisonnement de l'autrice, le teste sur l'exemple de Rojava, sort de l'article pour en examiner les limites, puis dit qui doit agir. L'arbitrage : réformer le capitalisme sans toucher à la propriété, ou rompre avec lui. Chaque voie a ses atouts et ses coûts.\n\nOn sélectionne, on éclaire, vous jugez. Enregistrez et partagez ce carrousel pour en discuter.\n\n#Paix #Coopératives #Économie #LectureCritique",
+  "axe": {
+    "title": "Rompre avec le capital ou le transformer de l'intérieur",
+    "variable": "La distance à prendre avec la logique du capital",
+    "position1": "Sortir de sa logique, entièrement",
+    "position2": "Réformer sa logique, marché conservé",
+    "thesis": "Une paix durable exige des économies fondées sur une logique différente de celle du capital.",
+    "premise": "Le capitalisme est une source structurelle de violence."
+  },
+  "hook": {
+    "title": "peace is not a state reached by signing a document",
+    "promise": "",
+    "signature": "Azize Aslan, sociologue",
+    "article_title": "How to build real peace",
+    "article_ref": "Aeon · essai",
+    "tagline": "Pourquoi si peu d'accords de paix\n**durent** ?"
+  },
+  "constat": null,
+  "these": null,
+  "angle_mort": null,
+  "depassement": null,
+  "resume": {
+    "title": "Les **coopératives** et la paix",
+    "lead": "Selon l'autrice, la paix dure quand les gens décident eux-mêmes de leur vie économique.",
+    "rows": [
+      {
+        "label": "Le constat",
+        "text": "Les accords de paix arrêtent la violence, mais peu bâtissent une paix durable.",
+        "icon": ""
+      },
+      {
+        "label": "L'explication",
+        "text": "Pour l'autrice, le **capitalisme** est source de violence : seuls les propriétaires décident.",
+        "icon": ""
+      },
+      {
+        "label": "La solution",
+        "text": "Des **coopératives** où les gens décident quoi produire, pour qui, comment : Rojava (Syrie kurde), Colombie.",
+        "icon": ""
+      },
+      {
+        "label": "Ce qui est en jeu",
+        "text": "Une paix **vécue chaque jour** : reprendre la main sur son temps et ses besoins, partout.",
+        "icon": ""
+      }
+    ],
+    "reflex": {
+      "lens": "Sources",
+      "question": "Le Rojava décrit ici repose-t-il sur un seul témoin ?",
+      "here": "Elle décrit ce qu'elle a vu en 2018 ; aucune autre voix n'est citée."
+    }
+  },
+  "logique": {
+    "title": "Quand la paix **échoue**",
+    "lead": "Sans traiter les revendications de fond, la paix ne dure pas",
+    "cards": [
+      {
+        "tag": "Revendications",
+        "claim": "Les insurgés exigeaient une répartition équitable des terres, trop concentrées.",
+        "clue": "**Guatemala** : inégalité des terres et discrimination des Mayas"
+      },
+      {
+        "tag": "**Fond** non traité",
+        "claim": "L'accord ne traite pas le fond des revendications : les propriétaires restent.",
+        "clue": "**Guatemala** : aucune redistribution équitable des terres après 1996"
+      },
+      {
+        "tag": "Paix **fragile**",
+        "claim": "Sans réponse aux revendications, l'injustice demeure : la paix ne peut durer.",
+        "clue": "**Guatemala** : plus de violence après 1996, selon la Banque mondiale"
+      }
+    ],
+    "reflex": {
+      "lens": "Angles morts",
+      "question": "Était-ce la seule revendication ?",
+      "here": "Il cite une commission sur les crimes, sans la lier aux demandes."
+    }
+  },
+  "moment": {
+    "title": "À Rojava, les gens **décident**",
+    "lead": "Quoi produire, pour qui, comment vivre : les choix de la vie économique.",
+    "quote": "What do I produce? For whom? How do I want to live? Under capitalism, such questions are answered not by people but by the market.",
+    "reading": "Au **Rojava**, les **assemblées** donnent à chaque habitant voix et pouvoir sur l'organisation de l'économie.",
+    "reflex": {
+      "lens": "Causalité",
+      "question": "Un mécanisme local tient-il à grande échelle ?",
+      "here": "Il montre l'effet sur place, pas à l'échelle d'une économie."
+    }
+  },
+  "solution": {
+    "title": "Une autre **économie**",
+    "lead": "La guerre naît d'injustices économiques ; la paix doit les traiter.",
+    "rows": [
+      {
+        "label": "Le constat",
+        "text": "Ceux qui possèdent décident de l'économie, pas ceux qui travaillent",
+        "icon": ""
+      },
+      {
+        "label": "Le lien avec la paix",
+        "text": "Cette injustice entretient les causes de la guerre ; la corriger rend la paix durable",
+        "icon": ""
+      },
+      {
+        "label": "Les coopératives",
+        "text": "Nées de luttes sociales, elles donnent la décision à ceux qui travaillent",
+        "icon": ""
+      },
+      {
+        "label": "Dans la paix elle-même",
+        "text": "Organiser l'économie avec ceux qui travaillent fait partie de la paix",
+        "icon": ""
+      },
+      {
+        "label": "Aussi en temps de paix",
+        "text": "Valable pour le salarié épuisé, la personne endettée, celle qui soigne",
+        "icon": ""
+      }
+    ],
+    "reflex": {
+      "lens": "Angles morts",
+      "question": "Où les travailleurs décident, y a-t-il moins de guerre ?",
+      "here": "Aucun chiffre ne compare ces zones à d'autres."
+    }
+  },
+  "limites": {
+    "title": "Les objections **possibles**",
+    "lead": "Deux réserves sur **le pouvoir de décider**, pour que la paix dure.",
+    "cards": [
+      {
+        "claim": "Décider ne protège pas des **armes**",
+        "detail": "Des habitants qui décident peuvent être écrasés par une offensive.",
+        "clue": "**Rojava** : offensive de janvier 2026 et cessez-le-feu, cités par l'autrice",
+        "icon": ""
+      },
+      {
+        "claim": "Une coopérative reste dans le **marché**",
+        "detail": "Elle vend ses produits et dépend d'un État : décide-t-elle vraiment ?",
+        "clue": "**ECOMÚN** : coopératives dans le marché, sous contrôle de l'État, note l'autrice",
+        "icon": ""
+      }
+    ],
+    "reflex": {
+      "lens": "Causalité",
+      "question": "Peut-on décider sans posséder ses moyens de production ?",
+      "here": "Elle cite le manque de réforme agraire, sans dire ce qu'il change."
+    }
+  },
+  "leviers": {
+    "title": "Qui doit **agir**",
+    "lead": "Pour que la décision passe aux gens, chacun a son rôle :",
+    "levers": [
+      {
+        "title": "Les **habitants**",
+        "detail": "Créent assemblées et coopératives, ensemble, à leur échelle",
+        "note": null
+      },
+      {
+        "title": "Les **institutions**",
+        "detail": "Reconnaissent, financent et protègent ces structures",
+        "note": null
+      },
+      {
+        "title": "Les **négociateurs de paix**",
+        "detail": "Les inscrivent dans l'accord, comme en Colombie en 2016",
+        "note": null
+      }
+    ],
+    "reflex": {
+      "lens": "Angles morts",
+      "question": "Qui pousse les pouvoirs en place à les accepter ?",
+      "here": "Le texte propose de négocier, sans dire avec quel rapport de force."
+    }
+  },
+  "boussole": {
+    "title": "Paix durable : **réformer** le capitalisme ou **rompre** ?",
+    "options": [
+      {
+        "question": "**Réformer**",
+        "pro": "Sans rupture, plus acceptable pour qui a beaucoup à perdre.",
+        "con": "Pour l'autrice, elles traitent les effets, pas la cause."
+      },
+      {
+        "question": "**Rompre**",
+        "pro": "Ceux qui **travaillent** décident : on traite la cause.",
+        "con": "Aucune alternative **éprouvée** à l'échelle d'une économie."
+      }
+    ],
+    "lead": "Réformer garde les propriétaires ; rompre change qui possède.",
+    "pole1": "Réformer",
+    "pole2": "Rompre",
+    "premise": {
+      "title": "Qui doit **décider** ?",
+      "text": "Ceux qui possèdent, ceux qui travaillent, ou tous ceux que l'économie touche : à qui revient la décision ?",
+      "reading": "",
+      "label": "La question de fond"
+    }
+  }
+}

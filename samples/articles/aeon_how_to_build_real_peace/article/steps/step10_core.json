@@ -1,0 +1,64 @@
+{
+  "elements": [
+    {
+      "statement": "L'autrice soutient qu'une paix durable exige des économies coopératives, fondées sur une logique non capitaliste, pour les zones de guerre comme pour tous.",
+      "kind": "affirmation",
+      "centrality": 5,
+      "seeds": {
+        "source": "premisse",
+        "index": 1,
+        "excerpt": "Le capitalisme est une source structurelle de violence, et les accords actuels le laissent intact.",
+        "strength": 0.8,
+        "nature": "inference"
+      }
+    },
+    {
+      "statement": "Le Rojava sert de cas central : assemblées, coopératives et temps libéré décrits comme une paix vécue au quotidien malgré la guerre.",
+      "kind": "angle",
+      "centrality": 4,
+      "seeds": {
+        "source": "blind_spot",
+        "index": 2,
+        "excerpt": "Les résultats économiques des coopératives (revenus, production, survie) ne sont pas chiffrés.",
+        "strength": 0.7,
+        "nature": "specification"
+      }
+    },
+    {
+      "statement": "Les accords de paix dominants, dont celui du Guatemala, arrêtent la violence directe sans traiter les inégalités structurelles (terre, pauvreté).",
+      "kind": "enjeu",
+      "centrality": 4,
+      "seeds": {
+        "source": "premisse",
+        "index": 2,
+        "excerpt": "Le Guatemala illustre l'échec du modèle dominant de paix.",
+        "strength": 0.7,
+        "nature": "illustration"
+      }
+    },
+    {
+      "statement": "Les limites d'ECOMÚN et l'offensive de 2026 contre le Rojava sont lues comme des preuves de la menace que pose le modèle.",
+      "kind": "biais",
+      "centrality": 3,
+      "seeds": {
+        "source": "logical_reasoning",
+        "index": 2,
+        "excerpt": "Les limites d'ECOMÚN et la défaite de Rojava sont lues comme des signes que le modèle est réel et menaçant.",
+        "strength": 0.8,
+        "nature": "inference"
+      }
+    },
+    {
+      "statement": "L'autrice, kurde et partie prenante, plaide pour inscrire les coopératives dans les négociations entre le PKK et la Turquie.",
+      "kind": "angle",
+      "centrality": 3,
+      "seeds": {
+        "source": "context",
+        "index": 3,
+        "excerpt": "Le texte est signé et assumé comme un plaidoyer",
+        "strength": 0.9,
+        "nature": "illustration"
+      }
+    }
+  ]
+}

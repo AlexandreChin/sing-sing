@@ -1,0 +1,146 @@
+{
+  "step": "axe",
+  "options": [
+    {
+      "id": "e",
+      "slot": "a",
+      "reason": "Le média s'appuie sur le terrain de l'autrice (assemblées, pain, lait) sans chiffres ni voix extérieures ; la solution ne règle pas la question de la preuve, que les leviers peuvent compléter.",
+      "fields": {
+        "title": "Preuves de l'observatrice ou mesures indépendantes",
+        "variable": "Ce qui prouve qu'une économie coopérative crée la paix",
+        "position1": "Le vécu des participants et le terrain",
+        "position2": "Des mesures et études indépendantes",
+        "thesis": "Une paix durable exige des économies fondées sur une logique différente de celle du capital.",
+        "premise": "Ce que les gens vivent au quotidien suffit à établir qu'il y a paix."
+      },
+      "edited": false,
+      "flags": []
+    },
+    {
+      "id": "f",
+      "slot": "a",
+      "reason": "Le média dit qu'ECOMÚN doit « survivre dans le marché capitaliste » tout en voulant le dépasser, et reproche aux théoriciens de la paix de rester dans le même système : jusqu'où s'éloigner du marché reste ouvert.",
+      "fields": {
+        "title": "Rompre avec le capital ou le transformer de l'intérieur",
+        "variable": "La distance à prendre avec la logique du capital",
+        "position1": "Sortir de sa logique, entièrement",
+        "position2": "Réformer sa logique, marché conservé",
+        "thesis": "Une paix durable exige des économies fondées sur une logique différente de celle du capital.",
+        "premise": "Le capitalisme est une source structurelle de violence."
+      },
+      "edited": false,
+      "flags": []
+    },
+    {
+      "id": "g",
+      "slot": "a",
+      "reason": "L'offensive de 2026 à Rojava et la dépendance d'ECOMÚN aux aides et à l'État montrent que l'organisation peut être détruite ou dépendre d'ailleurs ; l'article ne dit pas ce qui la fait durer.",
+      "fields": {
+        "title": "Compter sur la volonté des habitants ou sur des garanties",
+        "variable": "Ce sur quoi repose la durée d'une économie coopérative",
+        "position1": "L'engagement volontaire des habitants",
+        "position2": "Des garanties de sécurité et de moyens",
+        "thesis": "Une paix durable exige des économies fondées sur une logique différente de celle du capital.",
+        "premise": "Les coopératives tiennent par la participation volontaire des gens."
+      },
+      "edited": false,
+      "flags": []
+    },
+    {
+      "id": "h",
+      "slot": "a",
+      "reason": "L'article rapproche Rojava, ECOMÚN et la vie ordinaire sous le capitalisme, tout en reconnaissant que les contextes diffèrent ; la solution ne dit pas ce qui doit être commun.",
+      "fields": {
+        "title": "Un modèle commun à tous ou des formes locales",
+        "variable": "Le degré d'uniformité des coopératives d'un lieu à l'autre",
+        "position1": "Un même modèle, partout",
+        "position2": "Des formes propres à chaque lieu",
+        "thesis": "Une paix durable exige des économies fondées sur une logique différente de celle du capital.",
+        "premise": "Ce qui marche dans un lieu peut servir ailleurs."
+      },
+      "edited": false,
+      "flags": []
+    }
+  ],
+  "rejected": [
+    {
+      "id": "a",
+      "slot": "a",
+      "reason": "L'article oppose la paix « signée dans des salles de conférence » à la paix vécue à Rojava ; la solution des coopératives ne dit pas ce qu'on doit exiger en premier.",
+      "fields": {
+        "title": "Paix signée d'abord ou paix vécue d'abord",
+        "variable": "Ce qu'on exige d'abord pour parler de paix",
+        "position1": "Une paix vécue chaque jour, même en guerre",
+        "position2": "Un accord signé qui arrête les armes",
+        "thesis": "La paix n'est pas un état atteint en signant un document mais une manière de vivre ensemble au quotidien.",
+        "premise": "La paix se mesure d'abord à la vie quotidienne des gens."
+      },
+      "edited": false,
+      "flags": []
+    },
+    {
+      "id": "b",
+      "slot": "a",
+      "reason": "Rojava a bâti ses coopératives pendant la guerre, ECOMÚN après un accord ; le texte ne dit pas quand il faut s'y prendre.",
+      "fields": {
+        "title": "Changer l'économie avant ou après l'accord de paix",
+        "variable": "Le moment où l'on change l'organisation économique",
+        "position1": "Avant l'accord, pendant la lutte",
+        "position2": "Après l'accord, par étapes",
+        "thesis": "Une paix durable exige des économies fondées sur une logique différente de celle du capital.",
+        "premise": "Les injustices économiques doivent être traitées dès la paix."
+      },
+      "edited": false,
+      "flags": []
+    },
+    {
+      "id": "c",
+      "slot": "a",
+      "reason": "L'autrice étend sa thèse du Guatemala à l'ouvrier urbain et au professionnel endetté ; elle ne dit pas jusqu'où cette extension tient.",
+      "fields": {
+        "title": "Paix anticapitaliste pour zones de guerre ou pour tous",
+        "variable": "Les lieux où l'on applique cette idée de la paix",
+        "position1": "Partout, y compris en temps de paix",
+        "position2": "Seulement là où une guerre a eu lieu",
+        "thesis": "Il faut des économies coopératives après-guerre mais aussi ailleurs, car chacun a besoin de paix.",
+        "premise": "Le travail ordinaire sous le capitalisme est une forme de violence."
+      },
+      "edited": false,
+      "flags": []
+    },
+    {
+      "id": "d",
+      "slot": "a",
+      "reason": "Rojava était autonome, ECOMÚN dépend de l'État et de l'aide internationale : l'article constate la différence sans dire laquelle sert mieux la paix.",
+      "fields": {
+        "title": "Coopératives autonomes de l'État ou encadrées par lui",
+        "variable": "Le rôle de l'État dans les coopératives de paix",
+        "position1": "Bâties en parallèle de l'État",
+        "position2": "Inscrites dans le cadre légal",
+        "thesis": "Les coopératives bâtissent la paix par le bas, quand les gens reprennent le contrôle de leur temps.",
+        "premise": "Une paix par le bas vaut mieux qu'une paix négociée d'en haut."
+      },
+      "edited": false,
+      "flags": []
+    }
+  ],
+  "recommended": [
+    "f"
+  ],
+  "picked": [
+    "f"
+  ],
+  "fragment": {
+    "axe": {
+      "title": "Rompre avec le capital ou le transformer de l'intérieur",
+      "variable": "La distance à prendre avec la logique du capital",
+      "position1": "Sortir de sa logique, entièrement",
+      "position2": "Réformer sa logique, marché conservé",
+      "thesis": "Une paix durable exige des économies fondées sur une logique différente de celle du capital.",
+      "premise": "Le capitalisme est une source structurelle de violence."
+    }
+  },
+  "remarks": [
+    "Garder la thèse « Une paix durable exige des économies fondées sur une logique différente de celle du capital ». Éviter le moment (avant/après l'accord), l'extension aux zones de guerre ou à tous, et le rôle de l'État : proposer d'autres variables que la solution de l'article ne règle pas."
+  ]
+}

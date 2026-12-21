@@ -1,0 +1,96 @@
+{
+  "step": "resume",
+  "options": [
+    {
+      "id": "a",
+      "slot": "a",
+      "reason": "Angle du constat : les accords qui n'atteignent pas les causes de la guerre, avec le Guatemala en arrière-plan.",
+      "fields": {
+        "title": "La **paix** et le capital",
+        "lead": "Selon l'autrice, une paix durable exige **une autre logique économique** que celle du capital.",
+        "row1": "Le constat | Les accords de paix **arrêtent les armes** mais laissent intactes la pauvreté et la question de la terre.",
+        "row2": "L'explication | Le capitalisme est une **source de violence** que les accords actuels ne remettent pas en cause.",
+        "row3": "La solution | Des **coopératives** liées à des mouvements sociaux, citées par l'autrice au Rojava et en Colombie.",
+        "row4": "Ce qui est en jeu | Une **paix vécue chaque jour**, pour les zones de guerre comme pour tous.",
+        "lens": "Sources",
+        "question": "Qui a mesuré que peu d'accords de paix ont duré ?",
+        "here": "Voir la ligne « Le constat », qui juge les accords de paix limités."
+      },
+      "edited": false,
+      "flags": []
+    },
+    {
+      "id": "b",
+      "slot": "a",
+      "reason": "Angle du terrain : le Rojava comme cas central et la place des coopératives dans les négociations.",
+      "fields": {
+        "title": "Les **coopératives** et la paix",
+        "lead": "Selon l'autrice, la paix dure quand les gens décident eux-mêmes de leur vie économique.",
+        "row1": "Le constat | Les accords de paix arrêtent la violence, mais peu bâtissent une paix durable.",
+        "row2": "L'explication | Pour l'autrice, le **capitalisme** est source de violence : seuls les propriétaires décident.",
+        "row3": "La solution | Des **coopératives** où les gens décident quoi produire, pour qui, comment : Rojava (Syrie kurde), Colombie.",
+        "row4": "Ce qui est en jeu | Une paix **vécue chaque jour** : reprendre la main sur son temps et ses besoins, partout.",
+        "lens": "Sources",
+        "question": "Le Rojava décrit ici repose-t-il sur un seul témoin ?",
+        "here": "Elle décrit ce qu'elle a vu en 2018 ; aucune autre voix n'est citée."
+      },
+      "edited": true,
+      "flags": []
+    },
+    {
+      "id": "c",
+      "slot": "a",
+      "reason": "Angle de l'élargissement : la thèse dépasse les zones de guerre et vise le quotidien de chacun.",
+      "fields": {
+        "title": "Une paix **pour tous**",
+        "lead": "Selon l'autrice, la paix concerne aussi **la vie quotidienne de tous**, pas que la guerre.",
+        "row1": "Le constat | L'ouvrier épuisé, la personne endettée ou celle qui soigne subissent une **violence sans nom**.",
+        "row2": "L'explication | Sous le capitalisme, c'est **le marché** qui décide du travail et du temps de chacun.",
+        "row3": "La solution | Des **coopératives** où chacun délibère de sa façon de vivre, sans patrons ni propriétaires.",
+        "row4": "Ce qui est en jeu | **Reprendre la main** sur son temps, ses besoins et ses relations.",
+        "lens": "Chiffres",
+        "question": "Quel chiffre mesure cette violence du quotidien ?",
+        "here": "Voir la ligne « Le constat », qui énumère les situations de la vie courante."
+      },
+      "edited": false,
+      "flags": []
+    }
+  ],
+  "rejected": [],
+  "recommended": [
+    "a"
+  ],
+  "picked": [
+    "b"
+  ],
+  "fragment": {
+    "resume": {
+      "title": "Les **coopératives** et la paix",
+      "lead": "Selon l'autrice, la paix dure quand les gens décident eux-mêmes de leur vie économique.",
+      "rows": [
+        {
+          "label": "Le constat",
+          "text": "Les accords de paix arrêtent la violence, mais peu bâtissent une paix durable."
+        },
+        {
+          "label": "L'explication",
+          "text": "Pour l'autrice, le **capitalisme** est source de violence : seuls les propriétaires décident."
+        },
+        {
+          "label": "La solution",
+          "text": "Des **coopératives** où les gens décident quoi produire, pour qui, comment : Rojava (Syrie kurde), Colombie."
+        },
+        {
+          "label": "Ce qui est en jeu",
+          "text": "Une paix **vécue chaque jour** : reprendre la main sur son temps et ses besoins, partout."
+        }
+      ],
+      "reflex": {
+        "lens": "Sources",
+        "question": "Le Rojava décrit ici repose-t-il sur un seul témoin ?",
+        "here": "Elle décrit ce qu'elle a vu en 2018 ; aucune autre voix n'est citée."
+      }
+    }
+  },
+  "remarks": []
+}

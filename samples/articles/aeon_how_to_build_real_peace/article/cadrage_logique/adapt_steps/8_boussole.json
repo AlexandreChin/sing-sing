@@ -1,0 +1,108 @@
+{
+  "step": "boussole",
+  "options": [
+    {
+      "id": "a",
+      "slot": "a",
+      "reason": "Pose l'arbitrage de l'axe tel quel et fait porter la prémisse sur la cause de la violence, ce qui départage vraiment les deux voies.",
+      "fields": {
+        "title": "Paix durable : **réformer** le capitalisme ou **rompre** ?",
+        "lead": "Réformer garde les propriétaires ; rompre change qui possède.",
+        "pole1": "Réformer",
+        "pole2": "Rompre",
+        "question1": "**Réformer**",
+        "pro1": "Sans rupture, plus acceptable pour qui a beaucoup à perdre.",
+        "con1": "Pour l'autrice, elles traitent les effets, pas la cause.",
+        "question2": "**Rompre**",
+        "pro2": "Ceux qui **travaillent** décident : on traite la cause.",
+        "con2": "Aucune alternative **éprouvée** à l'échelle d'une économie.",
+        "premise_title": "Qui doit **décider** ?",
+        "premise_text": "Ceux qui possèdent, ceux qui travaillent, ou tous ceux que l'économie touche : à qui revient la décision ?",
+        "premise_reading": "",
+        "premise_label": "La question de fond"
+      },
+      "edited": true,
+      "flags": []
+    },
+    {
+      "id": "b",
+      "slot": "a",
+      "reason": "Met en jeu la définition de la violence, que le média tient pour acquise avec Marx, et qui change le poids des deux voies.",
+      "fields": {
+        "title": "Sortir du capital ou le **réformer** ?",
+        "lead": "Changer toute l'économie, ou d'abord la terre et les accords.",
+        "pole1": "Réformer, marché gardé",
+        "pole2": "Sortir de sa logique",
+        "question1": "On **répare** l'accord",
+        "pro1": "Une réforme de la **terre** se vote et se mesure.",
+        "con1": "Les ex-combattants restent **dépendants** du marché.",
+        "question2": "On **refonde** tout",
+        "pro2": "La paix **se vit** chaque jour : on délibère après le travail.",
+        "con2": "Peu de **résultats** chiffrés : on ignore si cela dure.",
+        "premise_title": "Violence **structurelle** ?",
+        "premise_text": "Le choix dépend de ce qu'on appelle violence : un travail épuisant qui ne laisse pas la parole est-il une violence, au même titre qu'une guerre ?",
+        "premise_reading": "",
+        "premise_label": ""
+      },
+      "edited": false,
+      "flags": []
+    },
+    {
+      "id": "c",
+      "slot": "a",
+      "reason": "Déplace l'arbitrage vers la preuve : la paix durable se mesure-t-elle par des résultats ou par le vécu, ce que le texte laisse ouvert.",
+      "fields": {
+        "title": "Une paix durable, **avec** ou sans marché ?",
+        "lead": "Des coopératives hors du marché, ou dedans avec des **règles**.",
+        "pole1": "Réformer, marché gardé",
+        "pole2": "Sortir de sa logique",
+        "question1": "On **encadre**",
+        "pro1": "Des coopératives qui **négocient** ensemble leurs prix tiennent.",
+        "con1": "Un prix commun suppose que **quelqu'un** le fixe : qui ?",
+        "question2": "On **quitte** tout",
+        "pro2": "**Personne** ne dépend d'un patron : les habitants décident.",
+        "con2": "Peu de **résultats** chiffrés : on ignore si elles durent.",
+        "premise_title": "Qui **juge** que ça tient ?",
+        "premise_text": "Pour choisir, il faut savoir comment on reconnaît une paix qui tient : des chiffres sur la durée, ou ce que disent les habitants au quotidien.",
+        "premise_reading": "",
+        "premise_label": "La question de fond"
+      },
+      "edited": false,
+      "flags": []
+    }
+  ],
+  "rejected": [],
+  "recommended": [
+    "a"
+  ],
+  "picked": [
+    "a"
+  ],
+  "fragment": {
+    "boussole": {
+      "title": "Paix durable : **réformer** le capitalisme ou **rompre** ?",
+      "lead": "Réformer garde les propriétaires ; rompre change qui possède.",
+      "pole1": "Réformer",
+      "pole2": "Rompre",
+      "options": [
+        {
+          "question": "**Réformer**",
+          "pro": "Sans rupture, plus acceptable pour qui a beaucoup à perdre.",
+          "con": "Pour l'autrice, elles traitent les effets, pas la cause."
+        },
+        {
+          "question": "**Rompre**",
+          "pro": "Ceux qui **travaillent** décident : on traite la cause.",
+          "con": "Aucune alternative **éprouvée** à l'échelle d'une économie."
+        }
+      ],
+      "premise": {
+        "title": "Qui doit **décider** ?",
+        "text": "Ceux qui possèdent, ceux qui travaillent, ou tous ceux que l'économie touche : à qui revient la décision ?",
+        "reading": "",
+        "label": "La question de fond"
+      }
+    }
+  },
+  "remarks": []
+}

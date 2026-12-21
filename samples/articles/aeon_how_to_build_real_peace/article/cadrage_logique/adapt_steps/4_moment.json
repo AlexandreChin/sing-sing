@@ -1,0 +1,92 @@
+{
+  "step": "moment",
+  "options": [
+    {
+      "id": "a",
+      "slot": "a",
+      "reason": "Cas concret de décision collective sur la production, qui montre en petit la logique non capitaliste de la thèse.",
+      "fields": {
+        "title": "Le cas du **pain et du lait**",
+        "lead": "Les assemblées de commune débattent de ce qu'elles produisent, ici le lait.",
+        "quote": "Then there was the question of milk, from a cooperative built to raise animals: should it go to the children first, to the neighbours, or should it become the basis of a yogurt factory?",
+        "reading": "Des habitants décident ensemble **ce qu'on produit** et pour qui, là où le marché le fixe ailleurs.",
+        "lens": "Causalité",
+        "question": "Ces débats sur le lait changent-ils le rythme de travail ?",
+        "here": "Voir « should it go to the children first, to the neighbours » : le texte pose des choix, pas leurs résultats."
+      },
+      "edited": false,
+      "flags": []
+    },
+    {
+      "id": "b",
+      "slot": "a",
+      "reason": "Illustre le gain de temps qui fonde la paix au quotidien dans le plan, et c'est le moment le plus proche du constat du résumé.",
+      "fields": {
+        "title": "Le **temps libéré** à Rojava",
+        "lead": "L'autrice décrit une journée type, avec ses horaires et ses assemblées.",
+        "quote": "In Rojava, people typically work until 2.30 pm, return home to eat and rest, then go out again at 5 pm – not to work more hours, but to take part in an assembly",
+        "reading": "Le **temps de travail** laisse de la place à la décision collective, malgré la guerre qui continue.",
+        "lens": "Cadrage",
+        "question": "Ces horaires viennent-ils des coopératives ou de la guerre ?",
+        "here": "Voir « typically work until 2.30 pm » : l'autrice décrit une habitude, sans dire d'où elle vient."
+      },
+      "edited": false,
+      "flags": [
+        "moment.reading shares no key word with the axis (« La distance à prendre avec la logique du capital »)"
+      ]
+    },
+    {
+      "id": "c",
+      "slot": "a",
+      "reason": "Cas très concret et vérifiable de reprise en main de la production, qui montre la logique différente de celle du capital.",
+      "fields": {
+        "title": "Le cas du **pain de commune**",
+        "lead": "Les habitants refont eux-mêmes un pain que l'État subventionnait.",
+        "quote": "Answering ‘How many loaves will we produce?’ required knowing how many families ate bread and how much bread they typically consumed.",
+        "reading": "Les habitants calculent **leurs besoins** eux-mêmes, au lieu de s'en remettre au marché ou à l'État.",
+        "lens": "Causalité",
+        "question": "Compter les familles et leur pain suffit-il à bâtir une paix ?",
+        "here": "Voir « how many families ate bread » : le passage décrit un calcul de besoins, pas un effet sur la paix."
+      },
+      "edited": false,
+      "flags": []
+    },
+    {
+      "id": "d",
+      "slot": "a",
+      "reason": "Résume la thèse en une phrase du texte : le marché décide, les coopératives rendent la décision aux gens.",
+      "fields": {
+        "title": "À Rojava, les gens **décident**",
+        "lead": "Quoi produire, pour qui, comment vivre : les choix de la vie économique.",
+        "quote": "What do I produce? For whom? How do I want to live? Under capitalism, such questions are answered not by people but by the market.",
+        "reading": "Au **Rojava**, les **assemblées** donnent à chaque habitant voix et pouvoir sur l'organisation de l'économie.",
+        "lens": "Causalité",
+        "question": "Un mécanisme local tient-il à grande échelle ?",
+        "here": "Il montre l'effet sur place, pas à l'échelle d'une économie."
+      },
+      "edited": true,
+      "flags": []
+    }
+  ],
+  "rejected": [],
+  "recommended": [
+    "b"
+  ],
+  "picked": [
+    "d"
+  ],
+  "fragment": {
+    "moment": {
+      "title": "À Rojava, les gens **décident**",
+      "lead": "Quoi produire, pour qui, comment vivre : les choix de la vie économique.",
+      "quote": "What do I produce? For whom? How do I want to live? Under capitalism, such questions are answered not by people but by the market.",
+      "reading": "Au **Rojava**, les **assemblées** donnent à chaque habitant voix et pouvoir sur l'organisation de l'économie.",
+      "reflex": {
+        "lens": "Causalité",
+        "question": "Un mécanisme local tient-il à grande échelle ?",
+        "here": "Il montre l'effet sur place, pas à l'échelle d'une économie."
+      }
+    }
+  },
+  "remarks": []
+}

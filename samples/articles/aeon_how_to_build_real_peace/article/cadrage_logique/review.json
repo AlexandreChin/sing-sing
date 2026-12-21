@@ -1,0 +1,80 @@
+{
+  "title": "cadrage_logique",
+  "slides": [
+    {
+      "n": 1,
+      "file": "01_hook.html",
+      "purpose": "",
+      "inferred": true,
+      "works": [],
+      "findings": []
+    },
+    {
+      "n": 2,
+      "file": "02_resume.html",
+      "purpose": "",
+      "inferred": true,
+      "works": [],
+      "findings": []
+    },
+    {
+      "n": 3,
+      "file": "03_logique.html",
+      "purpose": "",
+      "inferred": true,
+      "works": [],
+      "findings": []
+    },
+    {
+      "n": 4,
+      "file": "04_moment.html",
+      "purpose": "",
+      "inferred": true,
+      "works": [],
+      "findings": []
+    },
+    {
+      "n": 5,
+      "file": "05_solution.html",
+      "purpose": "",
+      "inferred": true,
+      "works": [],
+      "findings": []
+    },
+    {
+      "n": 6,
+      "file": "06_limites.html",
+      "purpose": "",
+      "inferred": true,
+      "works": [],
+      "findings": []
+    },
+    {
+      "n": 7,
+      "file": "07_leviers.html",
+      "purpose": "",
+      "inferred": true,
+      "works": [],
+      "findings": []
+    },
+    {
+      "n": 8,
+      "file": "08_boussole.html",
+      "purpose": "",
+      "inferred": true,
+      "works": [],
+      "findings": []
+    },
+    {
+      "n": 9,
+      "file": "09_cta.html",
+      "purpose": "",
+      "inferred": true,
+      "works": [],
+      "findings": []
+    }
+  ],
+  "rules": [],
+  "deck": null,
+  "ran_model": false
+}

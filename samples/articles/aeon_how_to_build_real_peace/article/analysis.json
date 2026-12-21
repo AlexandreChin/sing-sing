@@ -1,0 +1,1007 @@
+{
+  "article_metadata": {
+    "url": "https://aeon.co/essays/what-cooperatives-for-an-anticapitalist-peace-look-like",
+    "title": "How to build real peace",
+    "source": "Aeon",
+    "published_at": null,
+    "type": "opinion",
+    "medium": "article",
+    "category": "Autre",
+    "reading_time_minutes": 21,
+    "chapo": "In Rojava, a formerly autonomous region in northeastern Syria, August 2017. Photo by Jade Sacker/NurPhoto/Getty Images",
+    "extra_instructions": null,
+    "language": null
+  },
+  "extraction": {
+    "authority_anchors": [
+      {
+        "entity": "Johan Galtung",
+        "used_for": "Poser la distinction entre paix négative et positive, puis la dépasser par une paix « anticapitaliste »"
+      },
+      {
+        "entity": "Caroline Moser et Cathy McIlwaine (Banque mondiale)",
+        "used_for": "Appuyer l'idée que le Guatemala est devenu plus violent après l'accord de 1996"
+      },
+      {
+        "entity": "Kroc Institute for International Peace Studies, Université de Notre Dame",
+        "used_for": "Établir le caractère exceptionnel de l'accord colombien de 2016"
+      },
+      {
+        "entity": "International Cooperative Alliance",
+        "used_for": "Définir les coopératives par la démocratie, l'autonomie et la solidarité"
+      },
+      {
+        "entity": "Karl Marx",
+        "used_for": "Qualifier le travail aliéné et la violence invisible du capitalisme"
+      },
+      {
+        "entity": "Abdullah Öcalan",
+        "used_for": "Fonder le rôle des coopératives et des femmes dans l'économie communale"
+      },
+      {
+        "entity": "Juan Camilo Londoño (ECOMÚN)",
+        "used_for": "Attester des liens créés entre signataires et communautés locales"
+      }
+    ],
+    "key_quotes": [
+      "Peace, as currently practised, doesn’t break the cycle of injustice that leads to war in the first place",
+      "real peace requires building economies that operate on an entirely different logic from that of capital – not just in postwar communities but more widely, because we all need more peace in our daily lives.",
+      "To build anticapitalist peace, Rojava shows, negative peace is not indispensable. The form of social organisation is what matters.",
+      "This is the characteristic hypocrisy of state multiculturalism: erasing real power while preserving folklore.",
+      "The project must sustain itself within the capitalist market even as it attempts to transcend it",
+      "What self-management it achieves is real, but limited.",
+      "Peace is not a state reached by signing a document but a way of living together each day",
+      "Cooperatives are not the only possible answer to that question, but they do propose something that the dominant peacebuilding paradigm – and the economic system that sustains it – systematically refuses to admit"
+    ],
+    "notable_omissions": [
+      "Aucune donnée chiffrée sur les résultats économiques des coopératives (revenus, production, survie des entreprises) à Rojava ou à ECOMÚN.",
+      "Aucune voix critique ou extérieure : habitants désabusés, opposants, ou observateurs indépendants des deux expériences.",
+      "Les tensions et contraintes internes de l'administration de Rojava (pouvoir des partis, sécurité, rôle de l'économie pétrolière, conscription) ne sont pas abordées.",
+      "Pas de comparaison avec des processus de paix réputés plus réussis ni avec des coopératives en économie de marché (Mondragon, par exemple).",
+      "Le lien causal entre coopératives et paix durable n'est pas étayé par des données comparatives : les deux cas sont l'un en guerre, l'autre limité par l'État.",
+      "Le rôle des autres causes de la violence en Colombie et au Guatemala (narcotrafic, groupes armés, institutions) n'est pas discuté.",
+      "Les propos de l'autrice sur le rôle d'Öcalan, dirigeant du PKK emprisonné et classé organisation terroriste par la Turquie, l'UE et les États-Unis, ne sont pas mis en regard de ce statut."
+    ],
+    "rhetorical_patterns": [
+      "Récit personnel d'ouverture (exil, enfance) qui ancre la thèse dans l'expérience vécue et le témoignage.",
+      "Structure en deux études de cas (Rojava, Colombie) présentées comme des preuves d'une thèse posée dès le départ.",
+      "Opposition binaire entre « paradigme dominant » de la paix et « paix anticapitaliste », la première étant décrite comme homogène.",
+      "Reprise de la question de l'ex-combattant (« What now? ») en début et en fin de texte pour boucler le propos.",
+      "Élargissement progressif : de zones de guerre à la vie quotidienne de tous (travailleur urbain, professionnel endetté), la thèse devenant universelle.",
+      "Aveux de limites (contradictions d'ECOMÚN, offensive de 2026) intégrés comme preuves supplémentaires : l'échec de Rojava « rend plus urgent » de le comprendre.",
+      "Vocabulaire valorisant pour les coopératives (« émancipatoire », « richesse sociale », « pédagogie de la paix ») et péjoratif pour le système adverse (« hypocrisie caractéristique », « folklore »).",
+      "Images concrètes et sensorielles en conclusion (pain cuit à la main, lait partagé) pour clore sur l'émotion."
+    ]
+  },
+  "context": {
+    "contexts": [
+      {
+        "id": "ctx_0",
+        "text": "Le conflit kurde en Turquie dure depuis près de quarante ans ; des pourparlers de paix entre l'État turc et le PKK ont échoué en 2015 et ont repris ces deux dernières années."
+      },
+      {
+        "id": "ctx_1",
+        "text": "L'accord de paix colombien de 2016 avec les FARC-EP prévoyait la réincorporation collective des ex-combattants, notamment via des coopératives."
+      },
+      {
+        "id": "ctx_2",
+        "text": "Début 2026, une offensive des forces gouvernementales syriennes et de groupes alliés a repoussé les SDF, et un cessez-le-feu de janvier a imposé l'intégration individuelle de leurs combattants dans l'armée syrienne."
+      },
+      {
+        "id": "ctx_3",
+        "text": "L'essai paraît dans Aeon, dans le cadre de débats sur la reconstruction après-guerre et les alternatives au modèle de paix libéral."
+      }
+    ],
+    "who_is_speaking": [
+      "Aeon est un magazine numérique d'essais à but non lucratif, consacré aux idées, à la philosophie, à la science et à la culture, avec un ton d'essai long et réflexif.",
+      "Azize Aslan est professeure associée en politique et économie à Mexico, d'origine kurde, et autrice d'un livre sur l'économie anticapitaliste au Rojava (2023).",
+      "L'autrice se décrit comme sociologue des mouvements sociaux révolutionnaires, et elle est partie prenante : elle a vécu les persécutions kurdes et souhaite voir les coopératives à l'ordre du jour des négociations PKK-Turquie.",
+      "Le texte est signé et assumé comme un plaidoyer : l'autrice écrit vouloir « faire valoir » la place des coopératives dans un éventuel accord."
+    ],
+    "important_facts": [
+      {
+        "id": "fact_0",
+        "text": "Le PKK est classé organisation terroriste par la Turquie, l'Union européenne et les États-Unis, et Abdullah Öcalan est emprisonné en Turquie depuis 1999."
+      },
+      {
+        "id": "fact_1",
+        "text": "Le Guatemala a connu en 2016 une procédure historique pour génocide contre l'ex-président Ríos Montt, dont la condamnation de 2013 a été annulée peu après pour vice de procédure."
+      },
+      {
+        "id": "fact_2",
+        "text": "Le Rojava a aussi reposé sur une économie pétrolière et sur des forces armées (SDF) soutenues par les États-Unis, des éléments qui pèsent sur son autonomie économique."
+      },
+      {
+        "id": "fact_3",
+        "text": "Des travaux comparatifs sur les accords de paix, dont ceux du Kroc Institute, associent les accords détaillés et bien appliqués à une paix plus durable, sans examiner le rôle des coopératives."
+      }
+    ],
+    "key_terms": [
+      {
+        "term": "Paix négative / paix positive",
+        "definition": "Concepts de Johan Galtung : la paix négative est l'absence de violence directe, la paix positive suppose aussi la justice et la fin des injustices structurelles."
+      },
+      {
+        "term": "DDR (désarmement, démobilisation, réinsertion)",
+        "definition": "Programme de l'ONU où les anciens combattants rendent leurs armes, quittent leurs structures et reçoivent une aide pour retrouver une vie civile."
+      },
+      {
+        "term": "Confédéralisme démocratique",
+        "definition": "Théorie d'Öcalan d'une organisation sociale par le bas, fondée sur des assemblées locales, l'écologie et l'égalité des sexes, sans État-nation."
+      },
+      {
+        "term": "Rojava",
+        "definition": "Nom kurde de la région autonome du nord-est de la Syrie, administrée depuis 2014 par une structure d'assemblées et de coopératives."
+      },
+      {
+        "term": "ECOMÚN",
+        "definition": "Fédération colombienne de coopératives d'anciens combattants des FARC et de communautés voisines, née après l'accord de 2016."
+      },
+      {
+        "term": "Travail aliéné",
+        "definition": "Notion de Marx : un travail qui n'exprime pas les capacités de la personne et qui lui échappe, faisant d'elle une marchandise."
+      },
+      {
+        "term": "Violence structurelle",
+        "definition": "Dommage causé non par un acte direct mais par l'organisation de la société (pauvreté, inégalités, discriminations)."
+      }
+    ]
+  },
+  "analysis": {
+    "fond": {
+      "main_claim": "Une paix durable exige des économies coopératives, non capitalistes, à Rojava, en Colombie et partout.",
+      "premisses": [
+        {
+          "id": "pr_0",
+          "statement": "Les accords de paix signés depuis la fin de la Guerre froide n'ont presque jamais produit de paix durable.",
+          "quality": "Assertion non étayée : « few, if any » n'est accompagné d'aucune mesure ni comparaison, et l'autrice cite elle-même le Kroc Institute pour un accord jugé très complet."
+        },
+        {
+          "id": "pr_1",
+          "statement": "Le capitalisme est une source structurelle de violence, et les accords actuels le laissent intact.",
+          "quality": "Simple assertion : elle est posée comme point de départ, appuyée sur Marx et l'expérience de terrain, sans données comparatives."
+        },
+        {
+          "id": "pr_2",
+          "statement": "Le Guatemala illustre l'échec du modèle dominant de paix.",
+          "quality": "Cas isolé généralisé : un pays sert d'exemple à toute une catégorie d'accords, et les autres causes de violence (narcotrafic, institutions) ne sont pas examinées."
+        },
+        {
+          "id": "pr_3",
+          "statement": "Les coopératives observées à Rojava et à ECOMÚN produisent un sentiment de paix au quotidien.",
+          "quality": "Fragile : repose sur l'observation de l'autrice et sur des témoignages choisis, sans voix extérieure ni données de résultats, d'où un risque de biais de confirmation."
+        }
+      ],
+      "implicit_assumptions": [
+        {
+          "id": "ia_0",
+          "statement": "Le paradigme dominant de la paix forme un bloc homogène, ancré dans un capitalisme qui expliquerait ses échecs.",
+          "impact": "Si les accords diffèrent beaucoup entre eux, l'échec de certains ne dit rien sur l'ensemble ni sur le rôle du capitalisme."
+        },
+        {
+          "id": "ia_1",
+          "statement": "La paix au sens de l'autrice (vie quotidienne, temps libre, délibération) est la même chose que l'absence durable de guerre.",
+          "impact": "Si les deux notions se distinguent, l'exemple de Rojava, en guerre, ne dit rien sur la prévention des conflits."
+        },
+        {
+          "id": "ia_2",
+          "statement": "Les coopératives sont la cause de la cohésion et du bien-être observés, et non leur conséquence ou un effet de la mobilisation révolutionnaire.",
+          "impact": "Si l'engagement militant ou le contexte de guerre explique la participation, le modèle ne se transpose pas à d'autres lieux."
+        },
+        {
+          "id": "ia_3",
+          "statement": "Ce qui fonctionne dans un mouvement révolutionnaire volontaire peut s'étendre aux travailleurs urbains de n'importe quel pays.",
+          "impact": "Si l'adhésion dépend d'un contexte militant, la thèse universelle perd sa base."
+        }
+      ],
+      "blind_spots": [
+        {
+          "id": "bs_0",
+          "topic": "Les voix critiques et indépendantes sur Rojava et ECOMÚN sont absentes.",
+          "significance": "Des habitants désabusés ou des observateurs extérieurs pourraient nuancer ce que l'autrice a vu."
+        },
+        {
+          "id": "bs_1",
+          "topic": "Le rôle du pétrole, des forces armées soutenues par les États-Unis et des partis dans l'administration de Rojava n'est pas abordé.",
+          "significance": "Ces éléments permettraient de juger dans quelle mesure l'autonomie économique tient aux coopératives ou à d'autres ressources."
+        },
+        {
+          "id": "bs_2",
+          "topic": "Les résultats économiques des coopératives (revenus, production, survie) ne sont pas chiffrés.",
+          "significance": "Sans eux, on ne peut pas savoir si ces coopératives soutiennent une paix durable ou restent marginales."
+        },
+        {
+          "id": "bs_3",
+          "topic": "Le statut du PKK, organisation classée terroriste par la Turquie, l'UE et les États-Unis, n'est pas mis en regard du rôle d'Öcalan.",
+          "significance": "Il éclairerait pourquoi la proposition peut rencontrer de la méfiance dans les négociations qu'elle vise."
+        }
+      ],
+      "emphasis": [
+        "Le texte consacre de longs passages au quotidien de Rojava (horaires, assemblées, pain, lait, conserves) alors qu'ECOMÚN, seul cas en situation de paix, n'occupe que deux paragraphes.",
+        "Les limites d'ECOMÚN et l'offensive de 2026 sont mentionnées en quelques phrases, puis reformulées comme preuves de la menace que représente le modèle.",
+        "Le Guatemala occupe une place importante en ouverture et en clôture, alors qu'aucune coopérative n'y est présentée."
+      ],
+      "logical_reasoning": [
+        {
+          "id": "lr_0",
+          "step": "Les accords de paix actuels ne s'attaquent pas aux injustices structurelles, donc la paix durable passe par un autre système économique.",
+          "problem_type": "validity",
+          "diagnosis": "Du constat que les accords négligent la justice sociale, on passe à l'idée qu'il faut sortir du capitalisme, sans examiner les réformes ni d'autres explications possibles de l'échec."
+        },
+        {
+          "id": "lr_1",
+          "step": "Rojava, malgré la guerre, aurait montré que la paix négative n'est pas indispensable à la paix anticapitaliste.",
+          "problem_type": "soundness",
+          "diagnosis": "La paix décrite repose sur des observations de terrain sans mesure, et une expérience qui s'achève par une capitulation militaire sert aussi de preuve de sa solidité."
+        },
+        {
+          "id": "lr_2",
+          "step": "Les limites d'ECOMÚN et la défaite de Rojava sont lues comme des signes que le modèle est réel et menaçant.",
+          "problem_type": "validity",
+          "diagnosis": "Un même fait, l'échec ou la limite, est interprété comme confirmation, si bien qu'aucune issue ne pourrait infirmer la thèse."
+        },
+        {
+          "id": "lr_3",
+          "step": "Les cas sont présentés comme révélateurs d'un modèle valable partout, puis la thèse est étendue à la vie quotidienne de tous.",
+          "problem_type": "validity",
+          "diagnosis": "Deux cas particuliers, l'un en guerre et l'autre encadré par l'État, ne suffisent pas à établir un modèle universel."
+        }
+      ],
+      "observations": [
+        {
+          "id": "obs_0",
+          "aspect": "Positionnement",
+          "summary": "Dans un **essai d'Aeon**, l'autrice, **kurde et partie prenante**, plaide pour inscrire les coopératives dans les **pourparlers PKK-Turquie**, repris après l'échec de 2015.",
+          "seeds": {
+            "source": "context",
+            "index": 3,
+            "excerpt": "Le texte est signé et assumé comme un plaidoyer",
+            "strength": 0.9,
+            "nature": "illustration"
+          },
+          "proven_by": [
+            {
+              "type": "focus",
+              "index": 0
+            }
+          ]
+        },
+        {
+          "id": "obs_1",
+          "aspect": "Sourçage",
+          "summary": "Le cas colombien est présenté pour sa **réincorporation collective**, sans mention des **travaux comparatifs** qui lient la paix durable à des accords détaillés et bien appliqués.",
+          "seeds": {
+            "source": "context",
+            "index": 1,
+            "excerpt": "prévoyait la réincorporation collective des ex-combattants, notamment via des coopératives",
+            "strength": 0.7,
+            "nature": "specification"
+          },
+          "proven_by": [
+            {
+              "type": "claim",
+              "index": 0
+            },
+            {
+              "type": "claim",
+              "index": 2
+            }
+          ]
+        },
+        {
+          "id": "obs_2",
+          "aspect": "Chronologie",
+          "summary": "L'offensive de 2026 et le cessez-le-feu sont décrits comme une **capitulation** et traités comme une preuve de la **menace** que représente le modèle.",
+          "seeds": {
+            "source": "context",
+            "index": 2,
+            "excerpt": "Début 2026, une offensive des forces gouvernementales syriennes",
+            "strength": 0.8,
+            "nature": "illustration"
+          },
+          "proven_by": [
+            {
+              "type": "claim",
+              "index": 3
+            },
+            {
+              "type": "bias",
+              "index": 0
+            }
+          ]
+        },
+        {
+          "id": "obs_3",
+          "aspect": "Classification",
+          "summary": "Öcalan est présenté comme **théoricien** des coopératives, sans mention de son **emprisonnement** ni du **classement du PKK** comme organisation terroriste.",
+          "seeds": {
+            "source": "important_fact",
+            "index": 0,
+            "excerpt": "Le PKK est classé organisation terroriste par la Turquie, l'Union européenne et les États-Unis",
+            "strength": 0.8,
+            "nature": "specification"
+          },
+          "proven_by": []
+        },
+        {
+          "id": "obs_4",
+          "aspect": "Omissions",
+          "summary": "L'**économie pétrolière** et les **forces armées** soutenues par les États-Unis ne figurent pas dans l'autonomie de Rojava, et l'**annulation** de la condamnation de Ríos Montt, au Guatemala, n'est pas mentionnée.",
+          "seeds": {
+            "source": "important_fact",
+            "index": 2,
+            "excerpt": "Le Rojava a aussi reposé sur une économie pétrolière et sur des forces armées (SDF)",
+            "strength": 0.8,
+            "nature": "specification"
+          },
+          "proven_by": []
+        }
+      ],
+      "steel_man": [
+        {
+          "counterargument": "L'échec de nombreux accords s'explique par leur mise en œuvre incomplète (terres non redistribuées, garanties de sécurité absentes), non par le capitalisme. Des accords bien appliqués donneraient une paix plus durable sans changer de système économique.",
+          "seeds": {
+            "source": "logical_reasoning",
+            "index": 0,
+            "excerpt": "Les accords de paix actuels ne s'attaquent pas aux injustices structurelles, donc la paix durable passe par un autre système économique.",
+            "strength": 0.8,
+            "nature": "contradiction"
+          },
+          "alternative_conclusion": "La paix durable dépend surtout de la qualité et de l'application des accords, y compris la réforme agraire, à l'intérieur d'une économie de marché."
+        },
+        {
+          "counterargument": "Rojava a tenu grâce au pétrole, à une armée soutenue par l'étranger et à une mobilisation militante propre à un moment révolutionnaire. Les coopératives n'étaient qu'une partie du dispositif et le modèle ne se transpose pas à des sociétés ordinaires.",
+          "seeds": {
+            "source": "implicit_assumption",
+            "index": 2,
+            "excerpt": "Les coopératives sont la cause de la cohésion et du bien-être observés",
+            "strength": 0.7,
+            "nature": "contradiction"
+          },
+          "alternative_conclusion": "Les coopératives de Rojava reflètent des conditions exceptionnelles de guerre et de mobilisation, et ne prouvent pas qu'une paix anticapitaliste soit généralisable."
+        },
+        {
+          "counterargument": "Si l'on ne retient que les observations de l'autrice, aucune donnée ne distingue une paix vécue d'un enthousiasme militant. Sans voix extérieures ni résultats chiffrés, l'argument ne se distingue pas d'un plaidoyer.",
+          "seeds": {
+            "source": "blind_spot",
+            "index": 0,
+            "excerpt": "Les voix critiques et indépendantes sur Rojava et ECOMÚN sont absentes.",
+            "strength": 0.7,
+            "nature": "specification"
+          },
+          "alternative_conclusion": "Les deux cas constituent des hypothèses intéressantes, à confirmer par des études indépendantes avant d'en faire un modèle de paix."
+        }
+      ]
+    },
+    "forme": {
+      "emotional_register": [
+        {
+          "id": "er_0",
+          "emotion": "empathie",
+          "how": "Le récit d'exil d'enfance et le cri de l'ex-combattant (« What now? ») ancrent la thèse dans des vies concrètes, reprises en ouverture et en clôture.",
+          "effect": "Le lecteur est disposé à juger les accords de paix actuels à l'aune de cette souffrance et à accueillir l'alternative proposée.",
+          "seeds": {
+            "source": "context",
+            "index": 0,
+            "excerpt": "Le conflit kurde en Turquie dure depuis près de quarante ans",
+            "strength": 0.7,
+            "nature": "illustration"
+          }
+        },
+        {
+          "id": "er_1",
+          "emotion": "espoir",
+          "how": "Des images sensorielles (pain cuit à la main, lait partagé, assemblées en fin de journée) closent le texte sur un quotidien apaisé.",
+          "effect": "Le lecteur est porté à voir les coopératives comme une réponse désirable, avant d'en examiner les résultats.",
+          "seeds": {
+            "source": "blind_spot",
+            "index": 2,
+            "excerpt": "Les résultats économiques des coopératives (revenus, production, survie) ne sont pas chiffrés.",
+            "strength": 0.6,
+            "nature": "specification"
+          }
+        }
+      ],
+      "cui_bono": [
+        {
+          "id": "cb_0",
+          "beneficiary": "Le plaidoyer pour inscrire les coopératives dans les négociations PKK-Turquie",
+          "explanation": "Le cadrage présente les accords existants comme insuffisants et les coopératives comme leur complément naturel. L'argument sert directement la demande formulée par l'autrice.",
+          "seeds": {
+            "source": "context",
+            "index": 3,
+            "excerpt": "Le texte est signé et assumé comme un plaidoyer",
+            "strength": 0.8,
+            "nature": "illustration"
+          }
+        },
+        {
+          "id": "cb_1",
+          "beneficiary": "Le mouvement kurde du confédéralisme démocratique",
+          "explanation": "Rojava est décrit surtout par ses réussites quotidiennes, et son recul militaire est lu comme la preuve d'une menace pour l'ordre établi. Le modèle d'Öcalan en sort valorisé.",
+          "seeds": {
+            "source": "important_fact",
+            "index": 2,
+            "excerpt": "Le Rojava a aussi reposé sur une économie pétrolière et sur des forces armées (SDF)",
+            "strength": 0.6,
+            "nature": "specification"
+          }
+        }
+      ],
+      "cadrage": {
+        "title_analysis": [
+          {
+            "label": "Présupposé",
+            "observation": "L'adjectif « real » suppose que la paix actuelle est factice, avant toute démonstration."
+          },
+          {
+            "label": "Promesse",
+            "observation": "« How to build » annonce un mode d'emploi, alors que le corps décrit deux expériences partielles."
+          }
+        ],
+        "body": "L'article adopte l'angle d'un plaidoyer à la première personne, fondé sur l'expérience de terrain de l'autrice et sur deux études de cas, Rojava et ECOMÚN. Il place au centre l'organisation économique et le rapport au temps, et lit la paix comme une manière de vivre au quotidien plutôt que comme l'arrêt des combats. Le registre est militant et réflexif, avec un lexique issu de la sociologie critique et du marxisme. L'autrice parle en chercheuse d'origine kurde, engagée dans la cause qu'elle décrit."
+      }
+    }
+  },
+  "annotations": {
+    "facts_vs_opinions": {
+      "claims_and_sources": [
+        {
+          "id": "claim_0",
+          "quote": "Since the end of the Cold War, more than 30 comprehensive peace agreements have been signed around the world but few, if any, have succeeded in building a durable peace.",
+          "presentation": "presented_as_established_fact",
+          "proves": {
+            "type": "observation",
+            "label": "Sourçage",
+            "strength": 0.6,
+            "nature": "nuance"
+          },
+          "explanation": "Le nombre d'accords correspond aux bases de données du Kroc Institute, mais « few, if any » n'est pas mesuré ni comparé à d'autres types d'accords.",
+          "external_sources": [
+            {
+              "name": "Kroc Institute, Peace Accords Matrix",
+              "supports": "neutral",
+              "evidence_type": "academic"
+            },
+            {
+              "name": "Travaux comparatifs sur la durabilité des accords de paix (Fortna, Walter)",
+              "supports": "contradicts",
+              "evidence_type": "academic"
+            }
+          ],
+          "confidence": 35,
+          "confidence_label": "likely false"
+        },
+        {
+          "id": "claim_1",
+          "quote": "Between 1960 and 1996, civil war had ravaged the country, killing more than 200,000 people and displacing more than a million",
+          "presentation": "presented_as_established_fact",
+          "proves": {
+            "type": "emotional_register",
+            "label": "empathie",
+            "strength": 0.5,
+            "nature": "illustration"
+          },
+          "explanation": "Le bilan correspond à celui de la Commission pour l'éclaircissement historique, soit environ 200 000 morts ou disparus.",
+          "external_sources": [
+            {
+              "name": "Commission pour l'éclaircissement historique (CEH), Guatemala : mémoire du silence, 1999",
+              "supports": "validates",
+              "evidence_type": "official_data"
+            },
+            {
+              "name": "Nations unies, rapports sur le Guatemala",
+              "supports": "validates",
+              "evidence_type": "official_data"
+            }
+          ],
+          "confidence": 90,
+          "confidence_label": "true"
+        },
+        {
+          "id": "claim_2",
+          "quote": "The accord, signed after more than half a century of armed conflict, was described by the Kroc Institute for International Peace Studies at the University of Notre Dame in Indiana as the most comprehensive of the 34 agreements signed worldwide since the end of the Cold War.",
+          "presentation": "attributed_to_source",
+          "proves": {
+            "type": "observation",
+            "label": "Sourçage",
+            "strength": 0.7,
+            "nature": "nuance"
+          },
+          "explanation": "L'appréciation est attribuée au Kroc Institute, qui juge l'accord très complet ; elle côtoie pourtant l'idée d'un modèle dominant défaillant.",
+          "external_sources": [
+            {
+              "name": "Kroc Institute, Peace Accords Matrix, suivi de l'accord colombien de 2016",
+              "supports": "validates",
+              "evidence_type": "academic"
+            }
+          ],
+          "confidence": 85,
+          "confidence_label": "true"
+        },
+        {
+          "id": "claim_3",
+          "quote": "At the beginning of 2026, Syrian government forces, jihadist groups and Turkish-backed militias launched a large-scale offensive on Kurdish-administered territories",
+          "presentation": "presented_as_established_fact",
+          "proves": {
+            "type": "observation",
+            "label": "Chronologie",
+            "strength": 0.7,
+            "nature": "illustration"
+          },
+          "explanation": "Les faits sont décrits sans source ni attribution, et leur qualification (« jihadist groups », « capitulation ») reste celle de l'autrice.",
+          "external_sources": [
+            {
+              "name": "Presse internationale sur l'offensive de janvier 2026 et le cessez-le-feu avec les FDS",
+              "supports": "neutral",
+              "evidence_type": "media"
+            },
+            {
+              "name": "Déclarations des FDS et du gouvernement syrien",
+              "supports": "neutral",
+              "evidence_type": "party_statement"
+            }
+          ],
+          "confidence": null,
+          "confidence_label": "unverifiable"
+        }
+      ]
+    },
+    "biases_and_focus": {
+      "biases_and_rhetoric": [
+        {
+          "id": "bias_0",
+          "quote": "This development does not invalidate what Rojava built – on the contrary, it makes it more urgent to understand.",
+          "item_type": "fallacy",
+          "label": "Un échec lu comme une confirmation",
+          "effect": "Remarquez comment le recul militaire devient un argument en faveur du modèle, si bien qu'aucun fait ne semble pouvoir l'infirmer.",
+          "proves": {
+            "type": "observation",
+            "label": "Chronologie",
+            "strength": 0.9,
+            "nature": "illustration"
+          }
+        },
+        {
+          "id": "bias_1",
+          "quote": "And it answers with bread baked by hand, milk shared before it is sold, assembly meetings where people still have time and energy to decide.",
+          "item_type": "bias",
+          "label": "Images sensorielles apaisantes",
+          "effect": "Remarquez comment le pain et le lait installent une impression de douceur avant toute question sur les résultats économiques.",
+          "proves": {
+            "type": "emotional_register",
+            "label": "espoir",
+            "strength": 0.8,
+            "nature": "illustration"
+          }
+        },
+        {
+          "id": "bias_2",
+          "quote": "What Rojava and ECOMÚN have in common is not their context – one is a revolution in the midst of war; the other is a post-conflict process within a capitalist state – but their wager: that peace is built from below",
+          "item_type": "fallacy",
+          "label": "Deux cas très différents ramenés à un même modèle",
+          "effect": "Remarquez comment des contextes opposés servent ensemble à soutenir une thèse présentée comme valable partout.",
+          "proves": {
+            "type": "cui_bono",
+            "label": "Le plaidoyer pour inscrire les coopératives dans les négociations PKK-Turquie",
+            "strength": 0.6,
+            "nature": "illustration"
+          }
+        }
+      ],
+      "focus": {
+        "quote": "real peace requires building economies that operate on an entirely different logic from that of capital – not just in postwar communities but more widely, because we all need more peace in our daily lives.",
+        "proves": {
+          "type": "observation",
+          "label": "Positionnement",
+          "strength": null,
+          "nature": null
+        },
+        "analysis": "La phrase pose la thèse centrale et l'étend des zones de guerre à tout le monde. Elle suppose que la paix au sens de la vie quotidienne et la paix au sens de l'arrêt des conflits relèvent d'une même logique économique. Elle ne dit pas sur quelles données repose ce passage du cas particulier à la règle générale : qu'est-ce qui permettrait de le vérifier ?"
+      }
+    }
+  },
+  "deontology": {
+    "violations": [
+      {
+        "id": "",
+        "category": "false_statistics",
+        "label": "Statistiques fausses",
+        "severity": "significant",
+        "status": "caution",
+        "evidence": "Since the end of the Cold War, more than 30 comprehensive peace agreements have been signed around the world but few, if any, have succeeded in building a durable peace.",
+        "explanation": "Le « few, if any » n'est ni mesuré ni comparé, et les travaux comparatifs sur la durabilité des accords le nuancent."
+      },
+      {
+        "id": "",
+        "category": "lying_by_omission",
+        "label": "Omission",
+        "severity": "significant",
+        "status": "caution",
+        "evidence": "What I witnessed in Rojava was something I had rarely seen in post-conflict contexts: peace built not as the absence of war – because war continues in Rojava – but as a way of daily life.",
+        "explanation": "Aucune voix critique ni donnée économique n'est donnée, ce qui renforce la thèse sans la mettre à l'épreuve."
+      },
+      {
+        "id": "",
+        "category": "conflict_of_interest",
+        "label": "Conflit d'intérêts",
+        "severity": "significant",
+        "status": "caution",
+        "evidence": "one of my aims in writing this essay is to make the case for cooperatives to be on the agenda for a potential peace agreement.",
+        "explanation": "L'autrice, auteure d'un livre sur Rojava, plaide pour sa thèse ; l'intérêt est signalé dans le texte mais pas pleinement mis en perspective."
+      }
+    ],
+    "verdict": {
+      "overall": "passable",
+      "editorial_note": "Il faudrait nuancer l'affirmation sur l'échec des accords de paix et signaler clairement le caractère de plaidoyer de l'essai, en l'absence de voix critiques."
+    },
+    "summary": "Aucun manquement grave n'a été relevé. Trois points de vigilance subsistent : une généralisation statistique non étayée, l'absence de voix contradictoires et un plaidoyer assumé mais très orienté."
+  },
+  "review": {
+    "dimensions": [
+      {
+        "dimension": "source_rigor",
+        "label": "Source Rigor",
+        "score": 2,
+        "rationale": "L'essai repose surtout sur l'observation de l'autrice et des témoignages choisis, sans voix extérieure ni données. Le Kroc Institute est cité, mais l'affirmation « few, if any » reste non mesurée et entre en tension avec l'appréciation du même institut sur l'accord colombien.",
+        "lesson": "Vérifier qui parle : repérer si les sources viennent toutes du camp de l'auteur ou si des voix indépendantes sont citées."
+      },
+      {
+        "dimension": "factual_accuracy",
+        "label": "Factual Accuracy",
+        "score": 3,
+        "rationale": "Les faits vérifiables sont exacts : le bilan guatémaltèque (confiance 90) et l'accord colombien (confiance 85) correspondent aux sources officielles. En revanche, « few, if any » est présenté comme un fait établi avec une confiance de 35, et l'offensive de 2026 est décrite sans attribution.",
+        "lesson": "Distinguer les chiffres sourcés des généralisations posées comme faits, et tester les secondes en priorité."
+      },
+      {
+        "dimension": "reasoning_structure",
+        "label": "Reasoning Structure",
+        "score": 2,
+        "rationale": "La chaîne argumentative passe de l'échec des accords à la nécessité de sortir du capitalisme sans examiner d'autres explications. L'étape où la limite ou la défaite sert de confirmation (« it makes it more urgent to understand ») rend la thèse infalsifiable, et deux cas très différents fondent un modèle universel.",
+        "lesson": "Se demander quel fait pourrait donner tort à la thèse ; si aucun ne le peut, l'argument est fragile."
+      },
+      {
+        "dimension": "approach_transparency",
+        "label": "Approach Transparency",
+        "score": 3,
+        "rationale": "L'autrice déclare son but : « make the case for cooperatives to be on the agenda », et son origine kurde. Les hypothèses implicites ne sont pas explicitées : assimiler la paix quotidienne à l'absence durable de guerre, ou supposer que les coopératives causent le bien-être observé.",
+        "lesson": "Repérer ce qu'un plaidoyer annonce, puis chercher les hypothèses qu'il ne dit pas."
+      },
+      {
+        "dimension": "context_completeness",
+        "label": "Context & Completeness",
+        "score": 2,
+        "rationale": "Les blind_spots sont nombreux : économie pétrolière, forces armées soutenues par les États-Unis, statut du PKK, résultats chiffrés des coopératives. Le quotidien de Rojava occupe de longs passages tandis qu'ECOMÚN, seul cas en situation de paix, tient en deux paragraphes.",
+        "lesson": "Comparer l'espace donné à chaque cas avec son poids dans la démonstration, et chercher ce qui manque pour juger."
+      },
+      {
+        "dimension": "treatment_fairness",
+        "label": "Treatment Fairness",
+        "score": 2,
+        "rationale": "Les images sensorielles (« bread baked by hand, milk shared before it is sold ») installent une impression de douceur avant toute question sur les résultats. Aucune voix critique n'est donnée, et les contextes opposés de Rojava et d'ECOMÚN sont ramenés à un même pari.",
+        "lesson": "Noter quand le lexique et les images embellissent un camp, et se demander quelles voix manquent."
+      },
+      {
+        "dimension": "clarity",
+        "label": "Clarity",
+        "score": 4,
+        "rationale": "La thèse est formulée nettement et les cas servent d'exemples concrets pour une notion abstraite. Le titre pose cependant un présupposé (« real ») et promet un mode d'emploi (« How to build ») que le corps du texte ne livre pas, et le lexique emprunte à la sociologie critique.",
+        "lesson": "Comparer la promesse du titre avec ce que le texte démontre réellement."
+      },
+      {
+        "dimension": "angle_originality",
+        "label": "Angle & Originality",
+        "score": 4,
+        "rationale": "Penser la paix par l'organisation économique et le rapport au temps, à partir d'un terrain peu couvert, apporte un angle neuf. Le steel_man montre toutefois que l'argument se distingue peu d'un plaidoyer sans données indépendantes.",
+        "lesson": "Apprécier l'originalité d'un angle, puis chercher ce qui le confirme hors du texte."
+      }
+    ],
+    "verdict": {
+      "quality": "adequate",
+      "reading_recommendation": "with_reservations",
+      "for_whom": "Étudiant ou professionnel des relations internationales ou de l'économie sociale, qui connaît le dossier kurde et cherche un plaidoyer à confronter aux études comparatives sur la paix.",
+      "payoff": "Le lecteur découvre une manière originale de penser la paix par l'économie et le quotidien. Il peut aussi s'exercer à distinguer un témoignage de terrain d'une preuve.",
+      "signature_move": "L'essai ancre une thèse générale dans un récit personnel et des scènes sensorielles de terrain, ce qui tient lieu de démonstration faute de voix indépendantes ni de données.",
+      "main_blind_side": "Aucune voix critique ni donnée chiffrée n'éprouve les coopératives, ce qui montre que l'essai est écrit pour convaincre plutôt que pour tester sa thèse.",
+      "further_resource": {
+        "title": "Why Civil Resistance Works",
+        "source": "Erica Chenoweth et Maria J. Stephan, Columbia University Press",
+        "media_type": "book",
+        "why_explore": "Un travail comparatif fondé sur des données, qui montre comment éprouver une thèse sur la paix et la violence au-delà de cas choisis.",
+        "url": null
+      },
+      "summary": "Lecture avec réserves : l'essai offre un angle original sur la paix, mais sa thèse repose sur deux cas observés par l'autrice sans voix indépendante ni données chiffrées. Elle convient à qui connaît le dossier kurde et veut la confronter à d'autres sources."
+    }
+  },
+  "blend": {
+    "patterns": [
+      {
+        "text": "Le recul militaire de Rojava est lu comme une confirmation de la menace du modèle : un même fait sert la thèse quelle que soit son issue. Ce renversement rend la thèse infalsifiable et s'appuie sur des faits non attribués (offensive de 2026), ce que le score de structure du raisonnement sanctionne.",
+        "layers": [
+          "logic",
+          "probe",
+          "review"
+        ],
+        "references": [
+          "lr_2",
+          "bias_0",
+          "claim_3",
+          "obs_2"
+        ]
+      },
+      {
+        "text": "L'hypothèse implicite que les coopératives causent le bien-être observé n'est jamais testée : aucune voix critique ni donnée chiffrée n'est apportée. Cette absence est signalée comme omission en éthique et pèse sur la rigueur des sources.",
+        "layers": [
+          "logic",
+          "ethics",
+          "review"
+        ],
+        "references": [
+          "ia_2",
+          "bs_0",
+          "bs_2",
+          "pr_3"
+        ]
+      },
+      {
+        "text": "Les images sensorielles (pain, lait, assemblées) installent l'espoir avant toute mesure des résultats. Elles occupent la place d'une démonstration que les angles morts économiques empêchent de faire.",
+        "layers": [
+          "rhetoric",
+          "probe",
+          "logic",
+          "review"
+        ],
+        "references": [
+          "er_1",
+          "bias_1",
+          "bs_2",
+          "pr_3"
+        ]
+      },
+      {
+        "text": "La généralisation « few, if any » est posée comme fait établi alors que le Kroc Institute, cité par l'autrice, juge l'accord colombien très complet. Cette tension entre prémisse, source et mise en avant du Guatemala fragilise l'ensemble de la chaîne et se retrouve dans l'alerte éthique sur les statistiques.",
+        "layers": [
+          "logic",
+          "probe",
+          "ethics"
+        ],
+        "references": [
+          "pr_0",
+          "claim_0",
+          "claim_2",
+          "pr_2"
+        ]
+      },
+      {
+        "text": "Le plaidoyer assumé, qui oriente le texte vers l'inscription des coopératives dans les négociations PKK-Turquie, façonne aussi ses choix de cadrage : deux cas opposés ramenés à un même pari, quotidien de Rojava détaillé, ECOMÚN réduit. Le conflit d'intérêts signalé en éthique devient ainsi un principe d'organisation du texte, non une simple mention.",
+        "layers": [
+          "rhetoric",
+          "probe",
+          "ethics",
+          "logic"
+        ],
+        "references": [
+          "cb_0",
+          "bias_2",
+          "lr_3",
+          "obs_0"
+        ]
+      },
+      {
+        "text": "L'extension de la paix des zones de guerre à la « vie quotidienne de tous » repose sur l'assimilation de deux sens de la paix et sur la transposition d'un contexte militant volontaire. Le focus formule cette thèse et les hypothèses implicites montrent qu'elle n'est ni étayée ni vérifiable.",
+        "layers": [
+          "logic",
+          "probe"
+        ],
+        "references": [
+          "ia_1",
+          "ia_3",
+          "focus",
+          "lr_3"
+        ]
+      },
+      {
+        "text": "Les éléments qui expliqueraient l'autonomie de Rojava autrement que par les coopératives (pétrole, forces armées) et le statut du PKK sont omis, alors que le mouvement kurde est valorisé. Cette omission sélective profite au modèle défendu et réduit l'équité de traitement.",
+        "layers": [
+          "logic",
+          "rhetoric",
+          "review"
+        ],
+        "references": [
+          "bs_1",
+          "bs_3",
+          "obs_4",
+          "cb_1"
+        ]
+      }
+    ]
+  },
+  "distill": {
+    "points": [
+      {
+        "text": "Le recul militaire de Rojava est lu comme **une confirmation de la menace** que représente le modèle : **un même fait sert la thèse quelle que soit son issue**. La thèse devient infalsifiable et repose sur des faits non attribués.",
+        "references": [
+          "lr_2",
+          "bias_0",
+          "claim_3",
+          "obs_2"
+        ]
+      },
+      {
+        "text": "La généralisation « few, if any » est posée comme acquise alors que **le Kroc Institute, cité par l'autrice, juge l'accord colombien très complet**. Cette tension entre prémisse et source fragilise la chaîne d'arguments et rejoint l'alerte éthique sur les statistiques.",
+        "references": [
+          "pr_0",
+          "claim_0",
+          "claim_2",
+          "pr_2"
+        ]
+      },
+      {
+        "text": "**Le lien entre coopératives et bien-être n'est jamais testé** : ni voix critique, ni donnée chiffrée. Les images sensorielles (pain, lait, assemblées) **occupent la place de la démonstration** et installent l'espoir avant toute mesure.",
+        "references": [
+          "ia_2",
+          "bs_0",
+          "bs_2",
+          "pr_3",
+          "er_1",
+          "bias_1"
+        ]
+      },
+      {
+        "text": "Le plaidoyer assumé pour inscrire les coopératives dans les négociations PKK-Turquie **organise les choix de cadrage** : deux cas opposés ramenés à un même pari, Rojava détaillé, ECOMÚN réduit. Le conflit d'intérêts agit ici comme principe de construction du texte.",
+        "references": [
+          "cb_0",
+          "bias_2",
+          "lr_3",
+          "obs_0"
+        ]
+      },
+      {
+        "text": "Les explications **alternatives de l'autonomie de Rojava** (pétrole, forces armées) et le statut du PKK sont omises. **Cette omission sélective profite au modèle défendu** et réduit l'équité de traitement.",
+        "references": [
+          "bs_1",
+          "bs_3",
+          "obs_4",
+          "cb_1"
+        ]
+      }
+    ],
+    "open_questions": [
+      "Quelle part de l'autonomie de Rojava revient aux coopératives, par rapport au pétrole et aux forces armées ?",
+      "Le bien-être observé dans les coopératives est-il mesurable, et dépasse-t-il celui de communautés comparables sans coopératives ?",
+      "Un modèle né dans un contexte militant volontaire peut-il produire la paix au quotidien dans d'autres sociétés ?"
+    ]
+  },
+  "guide": {
+    "pre_reading": [
+      "Repérez dès le départ que l'autrice écrit pour défendre une cause : lisez le texte comme un plaidoyer, pas comme une enquête neutre.",
+      "Gardez en tête la question « qu'est-ce qui pourrait donner tort à cette thèse ? » et notez si le texte l'envisage.",
+      "Distinguez au fil de la lecture ce qui relève du récit personnel et des scènes de terrain de ce qui relève de données ou de sources extérieures."
+    ],
+    "watch_out": {
+      "items": [
+        {
+          "id": "",
+          "text": "Le titre présente comme acquise une paix « réelle » et promet un mode d'emploi, alors que le texte défend surtout une idée à partir de deux cas. Comparez la promesse du titre avec ce que le texte démontre.",
+          "references": [
+            "cb_0",
+            "pr_3"
+          ]
+        },
+        {
+          "id": "",
+          "text": "Un même événement, qu'il tourne à l'avantage ou au désavantage du modèle défendu, est lu comme une confirmation de la thèse. Demandez-vous ce qui pourrait la contredire.",
+          "references": [
+            "lr_2",
+            "bias_0",
+            "claim_3"
+          ]
+        },
+        {
+          "id": "",
+          "text": "Les scènes sensorielles de la vie quotidienne donnent une impression de douceur et d'espoir, mais aucune donnée ni voix critique ne mesure les résultats. Une belle scène n'est pas une preuve que les coopératives produisent ce bien-être.",
+          "references": [
+            "er_1",
+            "bias_1",
+            "ia_2",
+            "bs_2"
+          ]
+        },
+        {
+          "id": "",
+          "text": "La généralisation sur l'échec des accords de paix est présentée comme un fait établi, alors qu'elle n'est pas mesurée et que l'une des sources citées par l'autrice la nuance. Vérifiez ce qui est sourcé et ce qui est simplement affirmé.",
+          "references": [
+            "pr_0",
+            "claim_0",
+            "claim_2"
+          ]
+        },
+        {
+          "id": "",
+          "text": "Les autres explications possibles de l'autonomie de Rojava, comme les ressources économiques et les appuis militaires, restent dans l'ombre. Les deux cas, très différents, sont ramenés à un même pari.",
+          "references": [
+            "bs_1",
+            "bs_3",
+            "obs_4",
+            "cb_1"
+          ]
+        }
+      ]
+    },
+    "after_reading": [
+      "Interrogez-vous sur ce qui, dans ce texte, relève de l'observation de terrain et ce qui relève d'une preuve, et cherchez des sources indépendantes pour la seconde catégorie.",
+      "Retenez que l'angle économique et quotidien de la paix est original, mais qu'il reste une hypothèse à confronter à des études comparatives.",
+      "Face à un plaidoyer, repérez le but affiché de l'auteur et demandez-vous quelles voix ou quels faits auraient pu éprouver sa thèse."
+    ],
+    "title_note": "Le titre pose comme évidente l'existence d'une paix « réelle » et annonce une méthode de construction que le corps du texte ne détaille pas.",
+    "perspective": {
+      "framing": "L'essai part d'un récit personnel de l'autrice pour défendre les coopératives comme voie vers la paix, en s'appuyant sur le quotidien de Rojava et sur le cas d'ECOMÚN. Le ton est engagé et sensible, et le propos s'inscrit dans un plaidoyer pour inscrire ces coopératives dans les négociations PKK-Turquie.",
+      "blind_spots": "Le texte laisse de côté les facteurs économiques et militaires qui peuvent expliquer l'autonomie de Rojava, ainsi que les résultats chiffrés des coopératives. Aucune voix critique n'est convoquée pour éprouver la thèse.",
+      "balance": "Un essai de plaidoyer, écrit depuis une position assumée, n'a pas vocation à présenter toutes les thèses ni à fournir une étude comparative complète. Les limites relevées sont réelles, mais elles pèsent surtout sur la manière de lire le texte : comme un point de vue argumenté, à confronter à d'autres sources."
+    }
+  },
+  "core_elements": {
+    "elements": [
+      {
+        "statement": "L'autrice soutient qu'une paix durable exige des économies coopératives, fondées sur une logique non capitaliste, pour les zones de guerre comme pour tous.",
+        "kind": "affirmation",
+        "centrality": 5,
+        "seeds": {
+          "source": "premisse",
+          "index": 1,
+          "excerpt": "Le capitalisme est une source structurelle de violence, et les accords actuels le laissent intact.",
+          "strength": 0.8,
+          "nature": "inference"
+        }
+      },
+      {
+        "statement": "Le Rojava sert de cas central : assemblées, coopératives et temps libéré décrits comme une paix vécue au quotidien malgré la guerre.",
+        "kind": "angle",
+        "centrality": 4,
+        "seeds": {
+          "source": "blind_spot",
+          "index": 2,
+          "excerpt": "Les résultats économiques des coopératives (revenus, production, survie) ne sont pas chiffrés.",
+          "strength": 0.7,
+          "nature": "specification"
+        }
+      },
+      {
+        "statement": "Les accords de paix dominants, dont celui du Guatemala, arrêtent la violence directe sans traiter les inégalités structurelles (terre, pauvreté).",
+        "kind": "enjeu",
+        "centrality": 4,
+        "seeds": {
+          "source": "premisse",
+          "index": 2,
+          "excerpt": "Le Guatemala illustre l'échec du modèle dominant de paix.",
+          "strength": 0.7,
+          "nature": "illustration"
+        }
+      },
+      {
+        "statement": "Les limites d'ECOMÚN et l'offensive de 2026 contre le Rojava sont lues comme des preuves de la menace que pose le modèle.",
+        "kind": "biais",
+        "centrality": 3,
+        "seeds": {
+          "source": "logical_reasoning",
+          "index": 2,
+          "excerpt": "Les limites d'ECOMÚN et la défaite de Rojava sont lues comme des signes que le modèle est réel et menaçant.",
+          "strength": 0.8,
+          "nature": "inference"
+        }
+      },
+      {
+        "statement": "L'autrice, kurde et partie prenante, plaide pour inscrire les coopératives dans les négociations entre le PKK et la Turquie.",
+        "kind": "angle",
+        "centrality": 3,
+        "seeds": {
+          "source": "context",
+          "index": 3,
+          "excerpt": "Le texte est signé et assumé comme un plaidoyer",
+          "strength": 0.9,
+          "nature": "illustration"
+        }
+      }
+    ]
+  }
+}

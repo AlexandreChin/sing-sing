@@ -1,0 +1,145 @@
+{
+  "facts_vs_opinions": {
+    "claims_and_sources": [
+      {
+        "quote": "Since the end of the Cold War, more than 30 comprehensive peace agreements have been signed around the world but few, if any, have succeeded in building a durable peace.",
+        "presentation": "presented_as_established_fact",
+        "proves": {
+          "type": "observation",
+          "label": "Sourçage",
+          "strength": 0.6,
+          "nature": "nuance"
+        },
+        "explanation": "Le nombre d'accords correspond aux bases de données du Kroc Institute, mais « few, if any » n'est pas mesuré ni comparé à d'autres types d'accords.",
+        "external_sources": [
+          {
+            "name": "Kroc Institute, Peace Accords Matrix",
+            "supports": "neutral",
+            "evidence_type": "academic"
+          },
+          {
+            "name": "Travaux comparatifs sur la durabilité des accords de paix (Fortna, Walter)",
+            "supports": "contradicts",
+            "evidence_type": "academic"
+          }
+        ],
+        "confidence": 35
+      },
+      {
+        "quote": "Between 1960 and 1996, civil war had ravaged the country, killing more than 200,000 people and displacing more than a million",
+        "presentation": "presented_as_established_fact",
+        "proves": {
+          "type": "emotional_register",
+          "label": "empathie",
+          "strength": 0.5,
+          "nature": "illustration"
+        },
+        "explanation": "Le bilan correspond à celui de la Commission pour l'éclaircissement historique, soit environ 200 000 morts ou disparus.",
+        "external_sources": [
+          {
+            "name": "Commission pour l'éclaircissement historique (CEH), Guatemala : mémoire du silence, 1999",
+            "supports": "validates",
+            "evidence_type": "official_data"
+          },
+          {
+            "name": "Nations unies, rapports sur le Guatemala",
+            "supports": "validates",
+            "evidence_type": "official_data"
+          }
+        ],
+        "confidence": 90
+      },
+      {
+        "quote": "The accord, signed after more than half a century of armed conflict, was described by the Kroc Institute for International Peace Studies at the University of Notre Dame in Indiana as the most comprehensive of the 34 agreements signed worldwide since the end of the Cold War.",
+        "presentation": "attributed_to_source",
+        "proves": {
+          "type": "observation",
+          "label": "Sourçage",
+          "strength": 0.7,
+          "nature": "nuance"
+        },
+        "explanation": "L'appréciation est attribuée au Kroc Institute, qui juge l'accord très complet ; elle côtoie pourtant l'idée d'un modèle dominant défaillant.",
+        "external_sources": [
+          {
+            "name": "Kroc Institute, Peace Accords Matrix, suivi de l'accord colombien de 2016",
+            "supports": "validates",
+            "evidence_type": "academic"
+          }
+        ],
+        "confidence": 85
+      },
+      {
+        "quote": "At the beginning of 2026, Syrian government forces, jihadist groups and Turkish-backed militias launched a large-scale offensive on Kurdish-administered territories",
+        "presentation": "presented_as_established_fact",
+        "proves": {
+          "type": "observation",
+          "label": "Chronologie",
+          "strength": 0.7,
+          "nature": "illustration"
+        },
+        "explanation": "Les faits sont décrits sans source ni attribution, et leur qualification (« jihadist groups », « capitulation ») reste celle de l'autrice.",
+        "external_sources": [
+          {
+            "name": "Presse internationale sur l'offensive de janvier 2026 et le cessez-le-feu avec les FDS",
+            "supports": "neutral",
+            "evidence_type": "media"
+          },
+          {
+            "name": "Déclarations des FDS et du gouvernement syrien",
+            "supports": "neutral",
+            "evidence_type": "party_statement"
+          }
+        ],
+        "confidence": null
+      }
+    ]
+  },
+  "biases_and_focus": {
+    "biases_and_rhetoric": [
+      {
+        "quote": "This development does not invalidate what Rojava built – on the contrary, it makes it more urgent to understand.",
+        "item_type": "fallacy",
+        "label": "Un échec lu comme une confirmation",
+        "effect": "Remarquez comment le recul militaire devient un argument en faveur du modèle, si bien qu'aucun fait ne semble pouvoir l'infirmer.",
+        "proves": {
+          "type": "observation",
+          "label": "Chronologie",
+          "strength": 0.9,
+          "nature": "illustration"
+        }
+      },
+      {
+        "quote": "And it answers with bread baked by hand, milk shared before it is sold, assembly meetings where people still have time and energy to decide.",
+        "item_type": "bias",
+        "label": "Images sensorielles apaisantes",
+        "effect": "Remarquez comment le pain et le lait installent une impression de douceur avant toute question sur les résultats économiques.",
+        "proves": {
+          "type": "emotional_register",
+          "label": "espoir",
+          "strength": 0.8,
+          "nature": "illustration"
+        }
+      },
+      {
+        "quote": "What Rojava and ECOMÚN have in common is not their context – one is a revolution in the midst of war; the other is a post-conflict process within a capitalist state – but their wager: that peace is built from below",
+        "item_type": "fallacy",
+        "label": "Deux cas très différents ramenés à un même modèle",
+        "effect": "Remarquez comment des contextes opposés servent ensemble à soutenir une thèse présentée comme valable partout.",
+        "proves": {
+          "type": "cui_bono",
+          "label": "Le plaidoyer pour inscrire les coopératives dans les négociations PKK-Turquie",
+          "strength": 0.6,
+          "nature": "illustration"
+        }
+      }
+    ],
+    "focus": {
+      "quote": "real peace requires building economies that operate on an entirely different logic from that of capital – not just in postwar communities but more widely, because we all need more peace in our daily lives.",
+      "proves": {
+        "type": "observation",
+        "label": "Positionnement"
+      },
+      "analysis": "La phrase pose la thèse centrale et l'étend des zones de guerre à tout le monde. Elle suppose que la paix au sens de la vie quotidienne et la paix au sens de l'arrêt des conflits relèvent d'une même logique économique. Elle ne dit pas sur quelles données repose ce passage du cas particulier à la règle générale : qu'est-ce qui permettrait de le vérifier ?"
+    }
+  }
+}

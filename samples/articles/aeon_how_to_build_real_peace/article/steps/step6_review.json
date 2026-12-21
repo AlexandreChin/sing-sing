@@ -1,0 +1,78 @@
+{
+  "review": {
+    "dimensions": [
+      {
+        "dimension": "source_rigor",
+        "label": "Source Rigor",
+        "score": 2,
+        "rationale": "L'essai repose surtout sur l'observation de l'autrice et des témoignages choisis, sans voix extérieure ni données. Le Kroc Institute est cité, mais l'affirmation « few, if any » reste non mesurée et entre en tension avec l'appréciation du même institut sur l'accord colombien.",
+        "lesson": "Vérifier qui parle : repérer si les sources viennent toutes du camp de l'auteur ou si des voix indépendantes sont citées."
+      },
+      {
+        "dimension": "factual_accuracy",
+        "label": "Factual Accuracy",
+        "score": 3,
+        "rationale": "Les faits vérifiables sont exacts : le bilan guatémaltèque (confiance 90) et l'accord colombien (confiance 85) correspondent aux sources officielles. En revanche, « few, if any » est présenté comme un fait établi avec une confiance de 35, et l'offensive de 2026 est décrite sans attribution.",
+        "lesson": "Distinguer les chiffres sourcés des généralisations posées comme faits, et tester les secondes en priorité."
+      },
+      {
+        "dimension": "reasoning_structure",
+        "label": "Reasoning Structure",
+        "score": 2,
+        "rationale": "La chaîne argumentative passe de l'échec des accords à la nécessité de sortir du capitalisme sans examiner d'autres explications. L'étape où la limite ou la défaite sert de confirmation (« it makes it more urgent to understand ») rend la thèse infalsifiable, et deux cas très différents fondent un modèle universel.",
+        "lesson": "Se demander quel fait pourrait donner tort à la thèse ; si aucun ne le peut, l'argument est fragile."
+      },
+      {
+        "dimension": "approach_transparency",
+        "label": "Approach Transparency",
+        "score": 3,
+        "rationale": "L'autrice déclare son but : « make the case for cooperatives to be on the agenda », et son origine kurde. Les hypothèses implicites ne sont pas explicitées : assimiler la paix quotidienne à l'absence durable de guerre, ou supposer que les coopératives causent le bien-être observé.",
+        "lesson": "Repérer ce qu'un plaidoyer annonce, puis chercher les hypothèses qu'il ne dit pas."
+      },
+      {
+        "dimension": "context_completeness",
+        "label": "Context & Completeness",
+        "score": 2,
+        "rationale": "Les blind_spots sont nombreux : économie pétrolière, forces armées soutenues par les États-Unis, statut du PKK, résultats chiffrés des coopératives. Le quotidien de Rojava occupe de longs passages tandis qu'ECOMÚN, seul cas en situation de paix, tient en deux paragraphes.",
+        "lesson": "Comparer l'espace donné à chaque cas avec son poids dans la démonstration, et chercher ce qui manque pour juger."
+      },
+      {
+        "dimension": "treatment_fairness",
+        "label": "Treatment Fairness",
+        "score": 2,
+        "rationale": "Les images sensorielles (« bread baked by hand, milk shared before it is sold ») installent une impression de douceur avant toute question sur les résultats. Aucune voix critique n'est donnée, et les contextes opposés de Rojava et d'ECOMÚN sont ramenés à un même pari.",
+        "lesson": "Noter quand le lexique et les images embellissent un camp, et se demander quelles voix manquent."
+      },
+      {
+        "dimension": "clarity",
+        "label": "Clarity",
+        "score": 4,
+        "rationale": "La thèse est formulée nettement et les cas servent d'exemples concrets pour une notion abstraite. Le titre pose cependant un présupposé (« real ») et promet un mode d'emploi (« How to build ») que le corps du texte ne livre pas, et le lexique emprunte à la sociologie critique.",
+        "lesson": "Comparer la promesse du titre avec ce que le texte démontre réellement."
+      },
+      {
+        "dimension": "angle_originality",
+        "label": "Angle & Originality",
+        "score": 4,
+        "rationale": "Penser la paix par l'organisation économique et le rapport au temps, à partir d'un terrain peu couvert, apporte un angle neuf. Le steel_man montre toutefois que l'argument se distingue peu d'un plaidoyer sans données indépendantes.",
+        "lesson": "Apprécier l'originalité d'un angle, puis chercher ce qui le confirme hors du texte."
+      }
+    ],
+    "verdict": {
+      "quality": "adequate",
+      "reading_recommendation": "with_reservations",
+      "for_whom": "Étudiant ou professionnel des relations internationales ou de l'économie sociale, qui connaît le dossier kurde et cherche un plaidoyer à confronter aux études comparatives sur la paix.",
+      "payoff": "Le lecteur découvre une manière originale de penser la paix par l'économie et le quotidien. Il peut aussi s'exercer à distinguer un témoignage de terrain d'une preuve.",
+      "signature_move": "L'essai ancre une thèse générale dans un récit personnel et des scènes sensorielles de terrain, ce qui tient lieu de démonstration faute de voix indépendantes ni de données.",
+      "main_blind_side": "Aucune voix critique ni donnée chiffrée n'éprouve les coopératives, ce qui montre que l'essai est écrit pour convaincre plutôt que pour tester sa thèse.",
+      "further_resource": {
+        "title": "Why Civil Resistance Works",
+        "source": "Erica Chenoweth et Maria J. Stephan, Columbia University Press",
+        "media_type": "book",
+        "why_explore": "Un travail comparatif fondé sur des données, qui montre comment éprouver une thèse sur la paix et la violence au-delà de cas choisis.",
+        "url": null
+      },
+      "summary": "Lecture avec réserves : l'essai offre un angle original sur la paix, mais sa thèse repose sur deux cas observés par l'autrice sans voix indépendante ni données chiffrées. Elle convient à qui connaît le dossier kurde et veut la confronter à d'autres sources."
+    }
+  }
+}

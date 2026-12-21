@@ -1,0 +1,70 @@
+{
+  "step": "hook",
+  "options": [
+    {
+      "id": "a",
+      "slot": "a",
+      "reason": "Met en avant l'affirmation la plus audacieuse, appuyée sur le cas du Rojava, qui invite à regarder de près ce que l'exemple montre.",
+      "fields": {
+        "title": "To build anticapitalist peace, Rojava shows, negative peace is **not indispensable**.",
+        "signature": "Azize Aslan",
+        "article_title": "How to build real peace",
+        "article_ref": "Aeon · essai",
+        "tagline": "Suivre son idée de la paix :\n**à vous de trancher**."
+      },
+      "edited": false,
+      "flags": [
+        "repeats much of option b — ask for another angle, not another wording",
+        "repeats much of option c — ask for another angle, not another wording"
+      ]
+    },
+    {
+      "id": "b",
+      "slot": "a",
+      "reason": "Phrase courte qui résume la thèse : ce qui compte pour la paix, c'est la façon dont la vie économique et collective est organisée, ce qui annonce l'axe sur la logique du capital.",
+      "fields": {
+        "title": "peace is not a state reached by signing a document",
+        "signature": "Azize Aslan, sociologue",
+        "article_title": "How to build real peace",
+        "article_ref": "Aeon · essai",
+        "tagline": "Pourquoi si peu d'accords de paix\n**durent** ?"
+      },
+      "edited": true,
+      "flags": []
+    },
+    {
+      "id": "c",
+      "slot": "a",
+      "reason": "Image concrète tirée du récit sur les assemblées du soir au Rojava, point d'entrée vivant vers le moment de l'article.",
+      "fields": {
+        "title": "Almost no one chose to **stay at home**.",
+        "signature": "Azize Aslan",
+        "article_title": "How to build real peace",
+        "article_ref": "Aeon · essai",
+        "tagline": "Suivre son idée de la paix :\n**à vous de trancher**."
+      },
+      "edited": false,
+      "flags": [
+        "repeats much of option a — ask for another angle, not another wording",
+        "repeats much of option b — ask for another angle, not another wording"
+      ]
+    }
+  ],
+  "rejected": [],
+  "recommended": [
+    "a"
+  ],
+  "picked": [
+    "b"
+  ],
+  "fragment": {
+    "hook": {
+      "title": "peace is not a state reached by signing a document",
+      "signature": "Azize Aslan, sociologue",
+      "article_title": "How to build real peace",
+      "article_ref": "Aeon · essai",
+      "tagline": "Pourquoi si peu d'accords de paix\n**durent** ?"
+    }
+  },
+  "remarks": []
+}

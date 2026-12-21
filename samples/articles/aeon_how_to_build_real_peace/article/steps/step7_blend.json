@@ -1,0 +1,105 @@
+{
+  "blend": {
+    "patterns": [
+      {
+        "text": "Le recul militaire de Rojava est lu comme une confirmation de la menace du modèle : un même fait sert la thèse quelle que soit son issue. Ce renversement rend la thèse infalsifiable et s'appuie sur des faits non attribués (offensive de 2026), ce que le score de structure du raisonnement sanctionne.",
+        "layers": [
+          "logic",
+          "probe",
+          "review"
+        ],
+        "references": [
+          "lr_2",
+          "bias_0",
+          "claim_3",
+          "obs_2"
+        ]
+      },
+      {
+        "text": "L'hypothèse implicite que les coopératives causent le bien-être observé n'est jamais testée : aucune voix critique ni donnée chiffrée n'est apportée. Cette absence est signalée comme omission en éthique et pèse sur la rigueur des sources.",
+        "layers": [
+          "logic",
+          "ethics",
+          "review"
+        ],
+        "references": [
+          "ia_2",
+          "bs_0",
+          "bs_2",
+          "pr_3"
+        ]
+      },
+      {
+        "text": "Les images sensorielles (pain, lait, assemblées) installent l'espoir avant toute mesure des résultats. Elles occupent la place d'une démonstration que les angles morts économiques empêchent de faire.",
+        "layers": [
+          "rhetoric",
+          "probe",
+          "logic",
+          "review"
+        ],
+        "references": [
+          "er_1",
+          "bias_1",
+          "bs_2",
+          "pr_3"
+        ]
+      },
+      {
+        "text": "La généralisation « few, if any » est posée comme fait établi alors que le Kroc Institute, cité par l'autrice, juge l'accord colombien très complet. Cette tension entre prémisse, source et mise en avant du Guatemala fragilise l'ensemble de la chaîne et se retrouve dans l'alerte éthique sur les statistiques.",
+        "layers": [
+          "logic",
+          "probe",
+          "ethics"
+        ],
+        "references": [
+          "pr_0",
+          "claim_0",
+          "claim_2",
+          "pr_2"
+        ]
+      },
+      {
+        "text": "Le plaidoyer assumé, qui oriente le texte vers l'inscription des coopératives dans les négociations PKK-Turquie, façonne aussi ses choix de cadrage : deux cas opposés ramenés à un même pari, quotidien de Rojava détaillé, ECOMÚN réduit. Le conflit d'intérêts signalé en éthique devient ainsi un principe d'organisation du texte, non une simple mention.",
+        "layers": [
+          "rhetoric",
+          "probe",
+          "ethics",
+          "logic"
+        ],
+        "references": [
+          "cb_0",
+          "bias_2",
+          "lr_3",
+          "obs_0"
+        ]
+      },
+      {
+        "text": "L'extension de la paix des zones de guerre à la « vie quotidienne de tous » repose sur l'assimilation de deux sens de la paix et sur la transposition d'un contexte militant volontaire. Le focus formule cette thèse et les hypothèses implicites montrent qu'elle n'est ni étayée ni vérifiable.",
+        "layers": [
+          "logic",
+          "probe"
+        ],
+        "references": [
+          "ia_1",
+          "ia_3",
+          "focus",
+          "lr_3"
+        ]
+      },
+      {
+        "text": "Les éléments qui expliqueraient l'autonomie de Rojava autrement que par les coopératives (pétrole, forces armées) et le statut du PKK sont omis, alors que le mouvement kurde est valorisé. Cette omission sélective profite au modèle défendu et réduit l'équité de traitement.",
+        "layers": [
+          "logic",
+          "rhetoric",
+          "review"
+        ],
+        "references": [
+          "bs_1",
+          "bs_3",
+          "obs_4",
+          "cb_1"
+        ]
+      }
+    ]
+  }
+}

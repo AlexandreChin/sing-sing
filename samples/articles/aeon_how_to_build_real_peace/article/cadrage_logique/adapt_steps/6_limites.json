@@ -1,0 +1,88 @@
+{
+  "step": "limites",
+  "options": [
+    {
+      "id": "a",
+      "slot": "a",
+      "reason": "Part de la terre non redistribuée (slide 3) : le repère FAO permet de vérifier si une réforme agraire accompagne les coopératives, pour qui doute qu'elles suffisent.",
+      "fields": {
+        "title": "Les objections **possibles**",
+        "lead": "Deux réserves possibles sur **l'inscription des coopératives** aux accords, pour que la paix se vive chaque jour.",
+        "card1": "Des coopératives **fragiles** | Les coopératives peuvent rester petites et dépendre d'une aide extérieure pour durer. | **Alliance coopérative internationale** : suivi de la survie et de la taille des coopératives, selon les pays",
+        "card2": "La **terre** reste à partager | Les accords peuvent créer des coopératives sans dire qui obtient la terre. | **FAO** : études sur la répartition des terres et les réformes agraires après des guerres civiles",
+        "lens": "Angles morts",
+        "question": "Qui possède la terre où naissent ces coopératives ?",
+        "here": "Les quatre axes citent coopératives et assemblées, pas la terre."
+      },
+      "edited": false,
+      "flags": []
+    },
+    {
+      "id": "b",
+      "slot": "a",
+      "reason": "Part du mécanisme des assemblées : permet de vérifier si la décision collective tient face aux prix, pour qui se demande si le marché est vraiment écarté.",
+      "fields": {
+        "title": "Les objections **possibles**",
+        "lead": "Deux réserves sur **le pouvoir de décider**, pour que la paix dure.",
+        "card1": "Décider ne protège pas des **armes** | Des habitants qui décident peuvent être écrasés par une offensive. | **Rojava** : offensive de janvier 2026 et cessez-le-feu, cités par l'autrice",
+        "card2": "Une coopérative reste dans le **marché** | Elle vend ses produits et dépend d'un État : décide-t-elle vraiment ? | **ECOMÚN** : coopératives dans le marché, sous contrôle de l'État, note l'autrice",
+        "lens": "Causalité",
+        "question": "Peut-on décider sans posséder ses moyens de production ?",
+        "here": "Elle cite le manque de réforme agraire, sans dire ce qu'il change."
+      },
+      "edited": true,
+      "flags": [
+        "limites.card1: the clue shares no word with the claim or the detail — it must let one check what the detail says, not name a source of the same theme"
+      ]
+    },
+    {
+      "id": "c",
+      "slot": "a",
+      "reason": "Part de l'axe « Pour tous » : Mondragon permet de vérifier si des coopératives durent hors contexte militant, pour qui doute de la portée universelle.",
+      "fields": {
+        "title": "Les objections **possibles**",
+        "lead": "Deux réserves possibles sur **l'extension à tous** de la logique des coopératives, au-delà des zones de guerre.",
+        "card1": "Un cas **militant** | La participation observée peut venir de l'engagement de volontaires en révolution. | **Études sur Mondragon** : coopératives ouvrières en économie de marché, durée et participation",
+        "card2": "Une **vie ordinaire** | Pour un salarié épuisé, une assemblée chaque soir peut ajouter une charge. | **Insee** : enquêtes sur l'emploi du temps, travail et temps libre des actifs",
+        "lens": "Angles morts",
+        "question": "Qui a le temps d'une assemblée après le travail ?",
+        "here": "La slide étend la logique à tous, sans dire à qui."
+      },
+      "edited": false,
+      "flags": [
+        "limites.card2: the clue shares no word with the claim or the detail — it must let one check what the detail says, not name a source of the same theme"
+      ]
+    }
+  ],
+  "rejected": [],
+  "recommended": [
+    "a"
+  ],
+  "picked": [
+    "b"
+  ],
+  "fragment": {
+    "limites": {
+      "title": "Les objections **possibles**",
+      "lead": "Deux réserves sur **le pouvoir de décider**, pour que la paix dure.",
+      "cards": [
+        {
+          "claim": "Décider ne protège pas des **armes**",
+          "detail": "Des habitants qui décident peuvent être écrasés par une offensive.",
+          "clue": "**Rojava** : offensive de janvier 2026 et cessez-le-feu, cités par l'autrice"
+        },
+        {
+          "claim": "Une coopérative reste dans le **marché**",
+          "detail": "Elle vend ses produits et dépend d'un État : décide-t-elle vraiment ?",
+          "clue": "**ECOMÚN** : coopératives dans le marché, sous contrôle de l'État, note l'autrice"
+        }
+      ],
+      "reflex": {
+        "lens": "Causalité",
+        "question": "Peut-on décider sans posséder ses moyens de production ?",
+        "here": "Elle cite le manque de réforme agraire, sans dire ce qu'il change."
+      }
+    }
+  },
+  "remarks": []
+}

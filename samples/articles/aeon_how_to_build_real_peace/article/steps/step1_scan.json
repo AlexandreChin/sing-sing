@@ -1,0 +1,257 @@
+{
+  "article_type": "opinion",
+  "key_claims": [
+    {
+      "quote": "Since the end of the Cold War, more than 30 comprehensive peace agreements have been signed around the world but few, if any, have succeeded in building a durable peace.",
+      "source": null,
+      "type": "statistical"
+    },
+    {
+      "quote": "But peace, as currently practised, doesn’t break the cycle of injustice that leads to war in the first place.",
+      "source": null,
+      "type": "factual"
+    },
+    {
+      "quote": "real peace requires building economies that operate on an entirely different logic from that of capital – not just in postwar communities but more widely, because we all need more peace in our daily lives.",
+      "source": null,
+      "type": "factual"
+    },
+    {
+      "quote": "Between 1960 and 1996, civil war had ravaged the country, killing more than 200,000 people and displacing more than a million – more than a 10th of the total population.",
+      "source": null,
+      "type": "statistical"
+    },
+    {
+      "quote": "‘Guatemala has become a substantially more violent country since the end of the internal armed conflict.’",
+      "source": "Caroline Moser et Cathy McIlwaine, chercheuses de la Banque mondiale",
+      "type": "attributed"
+    },
+    {
+      "quote": "no equitable land redistribution took place after the 1996 accords.",
+      "source": null,
+      "type": "factual"
+    },
+    {
+      "quote": "The accord, signed after more than half a century of armed conflict, was described by the Kroc Institute for International Peace Studies at the University of Notre Dame in Indiana as the most comprehensive of the 34 agreements signed worldwide since the end of the Cold War.",
+      "source": "Kroc Institute for International Peace Studies",
+      "type": "attributed"
+    },
+    {
+      "quote": "a federation comprising approximately 6,200 peace-agreement signatories and 154 organisations across 26 of Colombia’s 33 administrative divisions.",
+      "source": null,
+      "type": "statistical"
+    },
+    {
+      "quote": "To build anticapitalist peace, Rojava shows, negative peace is not indispensable. The form of social organisation is what matters.",
+      "source": null,
+      "type": "factual"
+    },
+    {
+      "quote": "By then, half a million hectares of land had been communalised with collective-use rights, and cooperatives had sprung up in every town.",
+      "source": null,
+      "type": "statistical"
+    },
+    {
+      "quote": "At the beginning of 2026, Syrian government forces, jihadist groups and Turkish-backed militias launched a large-scale offensive on Kurdish-administered territories",
+      "source": null,
+      "type": "factual"
+    },
+    {
+      "quote": "ECOMÚN operates under a fundamental contradiction: the accord did not guarantee the anticapitalist transformation that genuine peace would have required.",
+      "source": "dirigeants d'ECOMÚN, selon l'autrice",
+      "type": "attributed"
+    },
+    {
+      "quote": "‘We have fostered connections between people,’ Juan Camilo Londoño, ECOMÚN’s executive director, told me. ‘There are even organisations that are not signatories but have joined ECOMÚN.’",
+      "source": "Juan Camilo Londoño",
+      "type": "testimonial"
+    },
+    {
+      "quote": "‘Despite the deaths and the hardship of the war, I never cried,’ he told me. ‘But the day the war ended, I cried – because I didn’t know how to live in peace: I had no home, no job, no trade. And I asked myself: what now?’",
+      "source": "ancien combattant guatémaltèque",
+      "type": "testimonial"
+    }
+  ],
+  "key_quotes": [
+    "Peace, as currently practised, doesn’t break the cycle of injustice that leads to war in the first place",
+    "real peace requires building economies that operate on an entirely different logic from that of capital – not just in postwar communities but more widely, because we all need more peace in our daily lives.",
+    "To build anticapitalist peace, Rojava shows, negative peace is not indispensable. The form of social organisation is what matters.",
+    "This is the characteristic hypocrisy of state multiculturalism: erasing real power while preserving folklore.",
+    "The project must sustain itself within the capitalist market even as it attempts to transcend it",
+    "What self-management it achieves is real, but limited.",
+    "Peace is not a state reached by signing a document but a way of living together each day",
+    "Cooperatives are not the only possible answer to that question, but they do propose something that the dominant peacebuilding paradigm – and the economic system that sustains it – systematically refuses to admit"
+  ],
+  "key_actors": [
+    {
+      "name": "Azize Aslan",
+      "role": "Autrice, sociologue et professeure associée, d'origine kurde, chercheuse de terrain au Guatemala, en Colombie et en Syrie du Nord"
+    },
+    {
+      "name": "Johan Galtung",
+      "role": "Sociologue, fondateur des études sur la paix, théoricien de la paix négative et positive"
+    },
+    {
+      "name": "Abdullah Öcalan",
+      "role": "Cofondateur du PKK, auteur de la théorie du confédéralisme démocratique"
+    },
+    {
+      "name": "Juan Camilo Londoño",
+      "role": "Directeur exécutif d'ECOMÚN"
+    },
+    {
+      "name": "ECOMÚN",
+      "role": "Fédération de coopératives de signataires de l'accord de paix colombien"
+    },
+    {
+      "name": "FARC-EP",
+      "role": "Ancienne guérilla colombienne, signataire de l'accord de 2016"
+    },
+    {
+      "name": "Administration autonome démocratique du Nord et de l'Est de la Syrie (Rojava)",
+      "role": "Entité d'autogouvernement kurde fondée sur assemblées, communes et coopératives"
+    },
+    {
+      "name": "Forces démocratiques syriennes (SDF)",
+      "role": "Force armée de l'administration kurde, contrainte de se replier en 2026"
+    },
+    {
+      "name": "PKK",
+      "role": "Parti des travailleurs du Kurdistan, en négociation avec l'État turc"
+    },
+    {
+      "name": "Caroline Moser et Cathy McIlwaine",
+      "role": "Chercheuses de la Banque mondiale citées sur la violence au Guatemala"
+    },
+    {
+      "name": "Kroc Institute for International Peace Studies",
+      "role": "Institut universitaire qui a évalué l'accord colombien"
+    }
+  ],
+  "authority_anchors": [
+    {
+      "entity": "Johan Galtung",
+      "used_for": "Poser la distinction entre paix négative et positive, puis la dépasser par une paix « anticapitaliste »"
+    },
+    {
+      "entity": "Caroline Moser et Cathy McIlwaine (Banque mondiale)",
+      "used_for": "Appuyer l'idée que le Guatemala est devenu plus violent après l'accord de 1996"
+    },
+    {
+      "entity": "Kroc Institute for International Peace Studies, Université de Notre Dame",
+      "used_for": "Établir le caractère exceptionnel de l'accord colombien de 2016"
+    },
+    {
+      "entity": "International Cooperative Alliance",
+      "used_for": "Définir les coopératives par la démocratie, l'autonomie et la solidarité"
+    },
+    {
+      "entity": "Karl Marx",
+      "used_for": "Qualifier le travail aliéné et la violence invisible du capitalisme"
+    },
+    {
+      "entity": "Abdullah Öcalan",
+      "used_for": "Fonder le rôle des coopératives et des femmes dans l'économie communale"
+    },
+    {
+      "entity": "Juan Camilo Londoño (ECOMÚN)",
+      "used_for": "Attester des liens créés entre signataires et communautés locales"
+    }
+  ],
+  "notable_omissions": [
+    "Aucune donnée chiffrée sur les résultats économiques des coopératives (revenus, production, survie des entreprises) à Rojava ou à ECOMÚN.",
+    "Aucune voix critique ou extérieure : habitants désabusés, opposants, ou observateurs indépendants des deux expériences.",
+    "Les tensions et contraintes internes de l'administration de Rojava (pouvoir des partis, sécurité, rôle de l'économie pétrolière, conscription) ne sont pas abordées.",
+    "Pas de comparaison avec des processus de paix réputés plus réussis ni avec des coopératives en économie de marché (Mondragon, par exemple).",
+    "Le lien causal entre coopératives et paix durable n'est pas étayé par des données comparatives : les deux cas sont l'un en guerre, l'autre limité par l'État.",
+    "Le rôle des autres causes de la violence en Colombie et au Guatemala (narcotrafic, groupes armés, institutions) n'est pas discuté.",
+    "Les propos de l'autrice sur le rôle d'Öcalan, dirigeant du PKK emprisonné et classé organisation terroriste par la Turquie, l'UE et les États-Unis, ne sont pas mis en regard de ce statut."
+  ],
+  "rhetorical_patterns": [
+    "Récit personnel d'ouverture (exil, enfance) qui ancre la thèse dans l'expérience vécue et le témoignage.",
+    "Structure en deux études de cas (Rojava, Colombie) présentées comme des preuves d'une thèse posée dès le départ.",
+    "Opposition binaire entre « paradigme dominant » de la paix et « paix anticapitaliste », la première étant décrite comme homogène.",
+    "Reprise de la question de l'ex-combattant (« What now? ») en début et en fin de texte pour boucler le propos.",
+    "Élargissement progressif : de zones de guerre à la vie quotidienne de tous (travailleur urbain, professionnel endetté), la thèse devenant universelle.",
+    "Aveux de limites (contradictions d'ECOMÚN, offensive de 2026) intégrés comme preuves supplémentaires : l'échec de Rojava « rend plus urgent » de le comprendre.",
+    "Vocabulaire valorisant pour les coopératives (« émancipatoire », « richesse sociale », « pédagogie de la paix ») et péjoratif pour le système adverse (« hypocrisie caractéristique », « folklore »).",
+    "Images concrètes et sensorielles en conclusion (pain cuit à la main, lait partagé) pour clore sur l'émotion."
+  ],
+  "context": {
+    "contexts": [
+      {
+        "id": "",
+        "text": "Le conflit kurde en Turquie dure depuis près de quarante ans ; des pourparlers de paix entre l'État turc et le PKK ont échoué en 2015 et ont repris ces deux dernières années."
+      },
+      {
+        "id": "",
+        "text": "L'accord de paix colombien de 2016 avec les FARC-EP prévoyait la réincorporation collective des ex-combattants, notamment via des coopératives."
+      },
+      {
+        "id": "",
+        "text": "Début 2026, une offensive des forces gouvernementales syriennes et de groupes alliés a repoussé les SDF, et un cessez-le-feu de janvier a imposé l'intégration individuelle de leurs combattants dans l'armée syrienne."
+      },
+      {
+        "id": "",
+        "text": "L'essai paraît dans Aeon, dans le cadre de débats sur la reconstruction après-guerre et les alternatives au modèle de paix libéral."
+      }
+    ],
+    "who_is_speaking": [
+      "Aeon est un magazine numérique d'essais à but non lucratif, consacré aux idées, à la philosophie, à la science et à la culture, avec un ton d'essai long et réflexif.",
+      "Azize Aslan est professeure associée en politique et économie à Mexico, d'origine kurde, et autrice d'un livre sur l'économie anticapitaliste au Rojava (2023).",
+      "L'autrice se décrit comme sociologue des mouvements sociaux révolutionnaires, et elle est partie prenante : elle a vécu les persécutions kurdes et souhaite voir les coopératives à l'ordre du jour des négociations PKK-Turquie.",
+      "Le texte est signé et assumé comme un plaidoyer : l'autrice écrit vouloir « faire valoir » la place des coopératives dans un éventuel accord."
+    ],
+    "important_facts": [
+      {
+        "id": "",
+        "text": "Le PKK est classé organisation terroriste par la Turquie, l'Union européenne et les États-Unis, et Abdullah Öcalan est emprisonné en Turquie depuis 1999."
+      },
+      {
+        "id": "",
+        "text": "Le Guatemala a connu en 2016 une procédure historique pour génocide contre l'ex-président Ríos Montt, dont la condamnation de 2013 a été annulée peu après pour vice de procédure."
+      },
+      {
+        "id": "",
+        "text": "Le Rojava a aussi reposé sur une économie pétrolière et sur des forces armées (SDF) soutenues par les États-Unis, des éléments qui pèsent sur son autonomie économique."
+      },
+      {
+        "id": "",
+        "text": "Des travaux comparatifs sur les accords de paix, dont ceux du Kroc Institute, associent les accords détaillés et bien appliqués à une paix plus durable, sans examiner le rôle des coopératives."
+      }
+    ],
+    "key_terms": [
+      {
+        "term": "Paix négative / paix positive",
+        "definition": "Concepts de Johan Galtung : la paix négative est l'absence de violence directe, la paix positive suppose aussi la justice et la fin des injustices structurelles."
+      },
+      {
+        "term": "DDR (désarmement, démobilisation, réinsertion)",
+        "definition": "Programme de l'ONU où les anciens combattants rendent leurs armes, quittent leurs structures et reçoivent une aide pour retrouver une vie civile."
+      },
+      {
+        "term": "Confédéralisme démocratique",
+        "definition": "Théorie d'Öcalan d'une organisation sociale par le bas, fondée sur des assemblées locales, l'écologie et l'égalité des sexes, sans État-nation."
+      },
+      {
+        "term": "Rojava",
+        "definition": "Nom kurde de la région autonome du nord-est de la Syrie, administrée depuis 2014 par une structure d'assemblées et de coopératives."
+      },
+      {
+        "term": "ECOMÚN",
+        "definition": "Fédération colombienne de coopératives d'anciens combattants des FARC et de communautés voisines, née après l'accord de 2016."
+      },
+      {
+        "term": "Travail aliéné",
+        "definition": "Notion de Marx : un travail qui n'exprime pas les capacités de la personne et qui lui échappe, faisant d'elle une marchandise."
+      },
+      {
+        "term": "Violence structurelle",
+        "definition": "Dommage causé non par un acte direct mais par l'organisation de la société (pauvreté, inégalités, discriminations)."
+      }
+    ]
+  },
+  "article_metadata": {
+    "title": "Titre : How to build real peace"
+  }
+}

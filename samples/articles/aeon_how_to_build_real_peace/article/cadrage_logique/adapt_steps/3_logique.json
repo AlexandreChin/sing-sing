@@ -1,0 +1,92 @@
+{
+  "step": "logique",
+  "options": [
+    {
+      "id": "a",
+      "slot": "a",
+      "reason": "Fil du cas à la cause : un accord qui laisse la terre au marché, un marché qui prive les gens de décision, donc une autre économie.",
+      "fields": {
+        "title": "Quand la paix **échoue**",
+        "lead": "Sans traiter les revendications de fond, la paix ne dure pas",
+        "card1": "Revendications | Les insurgés exigeaient une répartition équitable des terres, trop concentrées. | **Guatemala** : inégalité des terres et discrimination des Mayas",
+        "card2": "**Fond** non traité | L'accord ne traite pas le fond des revendications : les propriétaires restent. | **Guatemala** : aucune redistribution équitable des terres après 1996",
+        "card3": "Paix **fragile** | Sans réponse aux revendications, l'injustice demeure : la paix ne peut durer. | **Guatemala** : plus de violence après 1996, selon la Banque mondiale",
+        "lens": "Angles morts",
+        "question": "Était-ce la seule revendication ?",
+        "here": "Il cite une commission sur les crimes, sans la lier aux demandes."
+      },
+      "edited": true,
+      "flags": []
+    },
+    {
+      "id": "b",
+      "slot": "a",
+      "reason": "Fil du temps : la paix signée laisse le travail épuisant, qui prive de parole, d'où l'idée d'une économie où l'on décide ensemble.",
+      "fields": {
+        "title": "Du papier **à la vie**",
+        "lead": "Selon l'article, la paix est **un quotidien**, pas un papier.",
+        "card1": "La paix **signée** | Les accords arrêtent les armes, mais **ne changent pas** ce qui a causé la guerre. | **Guatemala** : plus de violence après l'accord (Banque mondiale)",
+        "card2": "Le **temps** confisqué | Le travail épuise les gens et les **exclut** des décisions collectives. | **Marx** : le travail aliéné ; l'urbain qui rentre de nuit",
+        "card3": "Décider **ensemble** | La paix durable passe par des économies où les gens **décident** ensemble. | **ECOMÚN** : coopératives mêlant ex-combattants et paysans",
+        "lens": "Logique",
+        "question": "Décider ensemble du travail suffit-il à faire la paix ?",
+        "here": "Le texte passe du travail épuisant à la paix sans mécanisme."
+      },
+      "edited": false,
+      "flags": []
+    },
+    {
+      "id": "c",
+      "slot": "a",
+      "reason": "Fil de l'échec au remède : accords limités, cause attribuée au capitalisme, puis coopératives comme réponse.",
+      "fields": {
+        "title": "Du constat **à la voie**",
+        "lead": "Selon l'article, la paix exige **une autre économie**.",
+        "card1": "Accords **limités** | Sur plus de **30 accords** depuis la guerre froide, peu ont bâti une paix durable. | **Kroc Institute** : l'accord colombien jugé très complet",
+        "card2": "Une **racine** commune | L'autrice voit dans le **capitalisme** la source d'injustice qu'ils laissent. | **Galtung** : paix négative et paix positive",
+        "card3": "Des **coopératives** | Des coopératives liées aux mouvements sociaux sont un moyen de bâtir **cette paix**. | **Rojava** et **ECOMÚN** : deux cas observés par l'autrice",
+        "lens": "Logique",
+        "question": "Le capitalisme explique-t-il seul l'échec des accords ?",
+        "here": "L'échec des accords est attribué au capitalisme, sans autre cause."
+      },
+      "edited": false,
+      "flags": []
+    }
+  ],
+  "rejected": [],
+  "recommended": [
+    "a"
+  ],
+  "picked": [
+    "a"
+  ],
+  "fragment": {
+    "logique": {
+      "title": "Quand la paix **échoue**",
+      "lead": "Sans traiter les revendications de fond, la paix ne dure pas",
+      "cards": [
+        {
+          "tag": "Revendications",
+          "claim": "Les insurgés exigeaient une répartition équitable des terres, trop concentrées.",
+          "clue": "**Guatemala** : inégalité des terres et discrimination des Mayas"
+        },
+        {
+          "tag": "**Fond** non traité",
+          "claim": "L'accord ne traite pas le fond des revendications : les propriétaires restent.",
+          "clue": "**Guatemala** : aucune redistribution équitable des terres après 1996"
+        },
+        {
+          "tag": "Paix **fragile**",
+          "claim": "Sans réponse aux revendications, l'injustice demeure : la paix ne peut durer.",
+          "clue": "**Guatemala** : plus de violence après 1996, selon la Banque mondiale"
+        }
+      ],
+      "reflex": {
+        "lens": "Angles morts",
+        "question": "Était-ce la seule revendication ?",
+        "here": "Il cite une commission sur les crimes, sans la lier aux demandes."
+      }
+    }
+  },
+  "remarks": []
+}

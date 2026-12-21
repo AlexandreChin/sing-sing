@@ -1,0 +1,69 @@
+{
+  "emotional_register": [
+    {
+      "id": "",
+      "emotion": "empathie",
+      "how": "Le récit d'exil d'enfance et le cri de l'ex-combattant (« What now? ») ancrent la thèse dans des vies concrètes, reprises en ouverture et en clôture.",
+      "effect": "Le lecteur est disposé à juger les accords de paix actuels à l'aune de cette souffrance et à accueillir l'alternative proposée.",
+      "seeds": {
+        "source": "context",
+        "index": 0,
+        "excerpt": "Le conflit kurde en Turquie dure depuis près de quarante ans",
+        "strength": 0.7,
+        "nature": "illustration"
+      }
+    },
+    {
+      "id": "",
+      "emotion": "espoir",
+      "how": "Des images sensorielles (pain cuit à la main, lait partagé, assemblées en fin de journée) closent le texte sur un quotidien apaisé.",
+      "effect": "Le lecteur est porté à voir les coopératives comme une réponse désirable, avant d'en examiner les résultats.",
+      "seeds": {
+        "source": "blind_spot",
+        "index": 2,
+        "excerpt": "Les résultats économiques des coopératives (revenus, production, survie) ne sont pas chiffrés.",
+        "strength": 0.6,
+        "nature": "specification"
+      }
+    }
+  ],
+  "cui_bono": [
+    {
+      "id": "",
+      "beneficiary": "Le plaidoyer pour inscrire les coopératives dans les négociations PKK-Turquie",
+      "explanation": "Le cadrage présente les accords existants comme insuffisants et les coopératives comme leur complément naturel. L'argument sert directement la demande formulée par l'autrice.",
+      "seeds": {
+        "source": "context",
+        "index": 3,
+        "excerpt": "Le texte est signé et assumé comme un plaidoyer",
+        "strength": 0.8,
+        "nature": "illustration"
+      }
+    },
+    {
+      "id": "",
+      "beneficiary": "Le mouvement kurde du confédéralisme démocratique",
+      "explanation": "Rojava est décrit surtout par ses réussites quotidiennes, et son recul militaire est lu comme la preuve d'une menace pour l'ordre établi. Le modèle d'Öcalan en sort valorisé.",
+      "seeds": {
+        "source": "important_fact",
+        "index": 2,
+        "excerpt": "Le Rojava a aussi reposé sur une économie pétrolière et sur des forces armées (SDF)",
+        "strength": 0.6,
+        "nature": "specification"
+      }
+    }
+  ],
+  "cadrage": {
+    "title_analysis": [
+      {
+        "label": "Présupposé",
+        "observation": "L'adjectif « real » suppose que la paix actuelle est factice, avant toute démonstration."
+      },
+      {
+        "label": "Promesse",
+        "observation": "« How to build » annonce un mode d'emploi, alors que le corps décrit deux expériences partielles."
+      }
+    ],
+    "body": "L'article adopte l'angle d'un plaidoyer à la première personne, fondé sur l'expérience de terrain de l'autrice et sur deux études de cas, Rojava et ECOMÚN. Il place au centre l'organisation économique et le rapport au temps, et lit la paix comme une manière de vivre au quotidien plutôt que comme l'arrêt des combats. Le registre est militant et réflexif, avec un lexique issu de la sociologie critique et du marxisme. L'autrice parle en chercheuse d'origine kurde, engagée dans la cause qu'elle décrit."
+  }
+}

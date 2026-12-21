@@ -1,0 +1,104 @@
+{
+  "step": "leviers",
+  "options": [
+    {
+      "id": "a",
+      "slot": "a",
+      "reason": "Suit le plan : comparer, mesurer, écouter. Chaque piste répond à une limite (marché, assemblées épuisantes) en apportant ce qui manque : des comparaisons, des chiffres, d'autres témoins.",
+      "fields": {
+        "title": "Trois **pistes** à tester",
+        "lead": "Des façons de **vérifier** ce que l'article décrit sans le mesurer",
+        "lever1": "**Comparer** des accords | Des chercheurs suivent des accords avec et sans coopératives, sur la même durée",
+        "lever2": "**Mesurer** les coopératives | Un organisme relève prix, revenus et survie des coopératives chaque année",
+        "lever3": "Écouter d'autres **voix** | Des enquêteurs indépendants interrogent aussi ceux qui quittent les assemblées",
+        "lever1_note": "",
+        "lever2_note": "source | OIT : rapports sur les coopératives",
+        "lever3_note": "",
+        "lens": "Équilibre",
+        "question": "Qui fait la comparaison et choisit les témoins ?",
+        "here": "Chercheurs, organisme, enquêteurs : la slide ne dit pas qui choisit."
+      },
+      "edited": false,
+      "flags": [
+        "leviers.lead shares no key word with the axis (« La distance à prendre avec la logique du capital »)"
+      ]
+    },
+    {
+      "id": "b",
+      "slot": "a",
+      "reason": "Chaque levier répond à une limite : la négociation commune aux prix du marché, les mandats tournants à la fatigue des assemblées, le registre à la question de qui reste.",
+      "fields": {
+        "title": "Qui doit **agir**",
+        "lead": "Pour que la décision passe aux gens, chacun a son rôle :",
+        "lever1": "Les **habitants** | Créent assemblées et coopératives, ensemble, à leur échelle",
+        "lever2": "Les **institutions** | Reconnaissent, financent et protègent ces structures",
+        "lever3": "Les **négociateurs de paix** | Les inscrivent dans l'accord, comme en Colombie en 2016",
+        "lever1_note": "",
+        "lever2_note": "",
+        "lever3_note": "",
+        "lens": "Angles morts",
+        "question": "Qui pousse les pouvoirs en place à les accepter ?",
+        "here": "Le texte propose de négocier, sans dire avec quel rapport de force."
+      },
+      "edited": true,
+      "flags": [
+        "leviers.lead shares no key word with the axis (« La distance à prendre avec la logique du capital »)"
+      ]
+    },
+    {
+      "id": "c",
+      "slot": "a",
+      "reason": "Négociation (terre dans l'accord), partage direct (achats garantis) et mesure (résultats publiés) : trois natures de levier qui agissent là où les coopératives seules ne règlent ni la terre ni les prix.",
+      "fields": {
+        "title": "Trois leviers **en aval**",
+        "lead": "Agir sur la **terre** et les **débouchés**, une fois les coopératives créées",
+        "lever1": "Fixer l'**accès à la terre** | L'accord liste quelles parcelles vont à qui, avec une date de remise",
+        "lever2": "Garantir des **achats** | Un fonds public achète une part de la production des coopératives",
+        "lever3": "Publier les **résultats** | Les coopératives affichent chaque année ventes et présence aux assemblées",
+        "lever1_note": "",
+        "lever2_note": "",
+        "lever3_note": "",
+        "lens": "Équilibre",
+        "question": "Qui finance le fonds et attribue les parcelles ?",
+        "here": "Parcelles et fonds sont décrits sans dire qui les décide."
+      },
+      "edited": false,
+      "flags": [
+        "leviers.lead shares no key word with the axis (« La distance à prendre avec la logique du capital »)"
+      ]
+    }
+  ],
+  "rejected": [],
+  "recommended": [
+    "a"
+  ],
+  "picked": [
+    "b"
+  ],
+  "fragment": {
+    "leviers": {
+      "title": "Qui doit **agir**",
+      "lead": "Pour que la décision passe aux gens, chacun a son rôle :",
+      "levers": [
+        {
+          "title": "Les **habitants**",
+          "detail": "Créent assemblées et coopératives, ensemble, à leur échelle"
+        },
+        {
+          "title": "Les **institutions**",
+          "detail": "Reconnaissent, financent et protègent ces structures"
+        },
+        {
+          "title": "Les **négociateurs de paix**",
+          "detail": "Les inscrivent dans l'accord, comme en Colombie en 2016"
+        }
+      ],
+      "reflex": {
+        "lens": "Angles morts",
+        "question": "Qui pousse les pouvoirs en place à les accepter ?",
+        "here": "Le texte propose de négocier, sans dire avec quel rapport de force."
+      }
+    }
+  },
+  "remarks": []
+}

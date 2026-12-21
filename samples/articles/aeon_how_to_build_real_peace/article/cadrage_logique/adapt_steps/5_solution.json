@@ -1,0 +1,105 @@
+{
+  "step": "solution",
+  "options": [
+    {
+      "id": "a",
+      "slot": "a",
+      "reason": "Reprend la solution de l'article dans son ordre, avec une ligne sur la prise de décision et une sur l'extension, sans trancher.",
+      "fields": {
+        "title": "Une autre **économie**",
+        "lead": "La guerre naît d'injustices économiques ; la paix doit les traiter.",
+        "row1": "Le constat | Ceux qui possèdent décident de l'économie, pas ceux qui travaillent",
+        "row2": "Le lien avec la paix | Cette injustice entretient les causes de la guerre ; la corriger rend la paix durable",
+        "row3": "Les coopératives | Nées de luttes sociales, elles donnent la décision à ceux qui travaillent",
+        "row4": "Dans la paix elle-même | Organiser l'économie avec ceux qui travaillent fait partie de la paix",
+        "row5": "Aussi en temps de paix | Valable pour le salarié épuisé, la personne endettée, celle qui soigne",
+        "lens": "Angles morts",
+        "question": "Où les travailleurs décident, y a-t-il moins de guerre ?",
+        "here": "Aucun chiffre ne compare ces zones à d'autres."
+      },
+      "edited": true,
+      "flags": []
+    },
+    {
+      "id": "b",
+      "slot": "a",
+      "reason": "Reprend les trois critères de l'autrice et montre que la solution touche à la logique du capital, la variable de l'axe.",
+      "fields": {
+        "title": "Cinq axes, **autre logique**",
+        "lead": "Pour bâtir une économie **qui ne suit pas la logique du capital**.",
+        "row1": "Coopératives | Inscrites dans de **larges luttes sociales**",
+        "row2": "Collectif | Viser **les besoins de tous**, pas le capital",
+        "row3": "Dominations | S'attaquer au **patriarcat, au racisme** et à l'État",
+        "row4": "Temps | Finir tôt pour **aller aux assemblées** du soir",
+        "row5": "Accords | **Mettre les coopératives** à l'ordre du jour d'un accord",
+        "lens": "Causalité",
+        "question": "Ces axes sortent-ils de la logique du marché ?",
+        "here": "Le texte note qu'en Colombie, les coopératives restent dans le marché."
+      },
+      "edited": false,
+      "flags": []
+    },
+    {
+      "id": "c",
+      "slot": "a",
+      "reason": "Regroupe la solution par pratiques concrètes des deux cas, avec le soin et la réincorporation, moins par thèse.",
+      "fields": {
+        "title": "Quatre axes, **deux cas**",
+        "lead": "Pour **recréer du lien** entre des groupes que la guerre a dressés.",
+        "row1": "Mélanger les groupes | Des coopératives **d'ex-combattants et de paysans**, autochtones, afro-colombiens",
+        "row2": "Réincorporer | Les signataires **restent un collectif** au lieu d'une réinsertion individuelle",
+        "row3": "Reprendre la terre | Des terres **en usage collectif**, des savoir-faire retrouvés",
+        "row4": "Partager le soin | **Socialiser le travail domestique**, surtout féminin, par des coopératives",
+        "row5": "",
+        "lens": "Causalité",
+        "question": "Les coopératives expliquent-elles seules cette paix ?",
+        "here": "Les axes viennent de deux cas ; d'autres facteurs ne sont pas examinés."
+      },
+      "edited": false,
+      "flags": [
+        "solution.lead shares no key word with the axis (« La distance à prendre avec la logique du capital »)"
+      ]
+    }
+  ],
+  "rejected": [],
+  "recommended": [
+    "b"
+  ],
+  "picked": [
+    "a"
+  ],
+  "fragment": {
+    "solution": {
+      "title": "Une autre **économie**",
+      "lead": "La guerre naît d'injustices économiques ; la paix doit les traiter.",
+      "rows": [
+        {
+          "label": "Le constat",
+          "text": "Ceux qui possèdent décident de l'économie, pas ceux qui travaillent"
+        },
+        {
+          "label": "Le lien avec la paix",
+          "text": "Cette injustice entretient les causes de la guerre ; la corriger rend la paix durable"
+        },
+        {
+          "label": "Les coopératives",
+          "text": "Nées de luttes sociales, elles donnent la décision à ceux qui travaillent"
+        },
+        {
+          "label": "Dans la paix elle-même",
+          "text": "Organiser l'économie avec ceux qui travaillent fait partie de la paix"
+        },
+        {
+          "label": "Aussi en temps de paix",
+          "text": "Valable pour le salarié épuisé, la personne endettée, celle qui soigne"
+        }
+      ],
+      "reflex": {
+        "lens": "Angles morts",
+        "question": "Où les travailleurs décident, y a-t-il moins de guerre ?",
+        "here": "Aucun chiffre ne compare ces zones à d'autres."
+      }
+    }
+  },
+  "remarks": []
+}

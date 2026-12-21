@@ -1,0 +1,65 @@
+{
+  "guide": {
+    "pre_reading": [
+      "Repérez dès le départ que l'autrice écrit pour défendre une cause : lisez le texte comme un plaidoyer, pas comme une enquête neutre.",
+      "Gardez en tête la question « qu'est-ce qui pourrait donner tort à cette thèse ? » et notez si le texte l'envisage.",
+      "Distinguez au fil de la lecture ce qui relève du récit personnel et des scènes de terrain de ce qui relève de données ou de sources extérieures."
+    ],
+    "watch_out": {
+      "items": [
+        {
+          "text": "Le titre présente comme acquise une paix « réelle » et promet un mode d'emploi, alors que le texte défend surtout une idée à partir de deux cas. Comparez la promesse du titre avec ce que le texte démontre.",
+          "references": [
+            "cb_0",
+            "pr_3"
+          ]
+        },
+        {
+          "text": "Un même événement, qu'il tourne à l'avantage ou au désavantage du modèle défendu, est lu comme une confirmation de la thèse. Demandez-vous ce qui pourrait la contredire.",
+          "references": [
+            "lr_2",
+            "bias_0",
+            "claim_3"
+          ]
+        },
+        {
+          "text": "Les scènes sensorielles de la vie quotidienne donnent une impression de douceur et d'espoir, mais aucune donnée ni voix critique ne mesure les résultats. Une belle scène n'est pas une preuve que les coopératives produisent ce bien-être.",
+          "references": [
+            "er_1",
+            "bias_1",
+            "ia_2",
+            "bs_2"
+          ]
+        },
+        {
+          "text": "La généralisation sur l'échec des accords de paix est présentée comme un fait établi, alors qu'elle n'est pas mesurée et que l'une des sources citées par l'autrice la nuance. Vérifiez ce qui est sourcé et ce qui est simplement affirmé.",
+          "references": [
+            "pr_0",
+            "claim_0",
+            "claim_2"
+          ]
+        },
+        {
+          "text": "Les autres explications possibles de l'autonomie de Rojava, comme les ressources économiques et les appuis militaires, restent dans l'ombre. Les deux cas, très différents, sont ramenés à un même pari.",
+          "references": [
+            "bs_1",
+            "bs_3",
+            "obs_4",
+            "cb_1"
+          ]
+        }
+      ]
+    },
+    "after_reading": [
+      "Interrogez-vous sur ce qui, dans ce texte, relève de l'observation de terrain et ce qui relève d'une preuve, et cherchez des sources indépendantes pour la seconde catégorie.",
+      "Retenez que l'angle économique et quotidien de la paix est original, mais qu'il reste une hypothèse à confronter à des études comparatives.",
+      "Face à un plaidoyer, repérez le but affiché de l'auteur et demandez-vous quelles voix ou quels faits auraient pu éprouver sa thèse."
+    ],
+    "title_note": "Le titre pose comme évidente l'existence d'une paix « réelle » et annonce une méthode de construction que le corps du texte ne détaille pas.",
+    "perspective": {
+      "framing": "L'essai part d'un récit personnel de l'autrice pour défendre les coopératives comme voie vers la paix, en s'appuyant sur le quotidien de Rojava et sur le cas d'ECOMÚN. Le ton est engagé et sensible, et le propos s'inscrit dans un plaidoyer pour inscrire ces coopératives dans les négociations PKK-Turquie.",
+      "blind_spots": "Le texte laisse de côté les facteurs économiques et militaires qui peuvent expliquer l'autonomie de Rojava, ainsi que les résultats chiffrés des coopératives. Aucune voix critique n'est convoquée pour éprouver la thèse.",
+      "balance": "Un essai de plaidoyer, écrit depuis une position assumée, n'a pas vocation à présenter toutes les thèses ni à fournir une étude comparative complète. Les limites relevées sont réelles, mais elles pèsent surtout sur la manière de lire le texte : comme un point de vue argumenté, à confronter à d'autres sources."
+    }
+  }
+}
