@@ -1,5 +1,5 @@
 {
-  "caption": "Pourquoi si peu d'accords de paix durent-ils ? Pour la sociologue Azize Aslan, parce qu'ils laissent l'économie aux seuls propriétaires.\n\nDans « How to build real peace », publié par Aeon, elle défend qu'une paix durable exige des économies fondées sur une autre logique que celle du capital, dont les coopératives seraient un des moyens. Elle s'appuie sur le Guatemala, le Rojava et les coopératives d'ECOMÚN en Colombie.\n\nCe carrousel suit le raisonnement de l'autrice, le teste sur l'exemple de Rojava, sort de l'article pour en examiner les limites, puis dit qui doit agir. L'arbitrage : réformer le capitalisme sans toucher à la propriété, ou rompre avec lui. Chaque voie a ses atouts et ses coûts.\n\nOn sélectionne, on éclaire, vous jugez. Enregistrez et partagez ce carrousel pour en discuter.\n\n#Paix #Coopératives #Économie #LectureCritique",
+  "caption": "Pourquoi si peu d'accords de paix durent-ils ? Pour la sociologue Azize Aslan, parce qu'ils laissent l'économie aux seuls propriétaires.\n\nDans « How to build real peace », publié par Aeon, elle défend qu'une paix durable exige des économies fondées sur une autre logique que celle du capital, dont les coopératives seraient un des moyens. Elle s'appuie sur le Guatemala, le Rojava et les coopératives d'ECOMÚN en Colombie.\n\nCe carrousel suit le raisonnement de l'autrice, le teste sur l'exemple de Rojava, sort de l'article pour en examiner les limites, puis dit ce qu'il faut pour que ça tienne. L'arbitrage : réformer le capitalisme sans toucher à la propriété, ou rompre avec lui. Chaque voie a ses atouts et ses coûts.\n\nOn sélectionne, on éclaire, vous jugez. Enregistrez et partagez ce carrousel pour en discuter.\n\n#Paix #Coopératives #Économie #LectureCritique",
   "axe": {
     "title": "Rompre avec le capital ou le transformer de l'intérieur",
     "variable": "La distance à prendre avec la logique du capital",
@@ -14,7 +14,7 @@
     "signature": "Azize Aslan, sociologue",
     "article_title": "How to build real peace",
     "article_ref": "Aeon · essai",
-    "tagline": "Pourquoi si peu d'accords de paix\n**durent** ?"
+    "tagline": "Peut-on bâtir une paix durable\nsans toucher à **qui possède** ?"
   },
   "constat": null,
   "these": null,
@@ -148,29 +148,29 @@
     }
   },
   "leviers": {
-    "title": "Qui doit **agir**",
-    "lead": "Pour que la décision passe aux gens, chacun a son rôle :",
+    "title": "Pour que ça **tienne**",
+    "lead": "Pour que la décision reste aux gens, il faut trois appuis :",
     "levers": [
       {
-        "title": "Les **habitants**",
-        "detail": "Créent assemblées et coopératives, ensemble, à leur échelle",
+        "title": "Une **protection**",
+        "detail": "Garanties de sécurité et reconnaissance, inscrites dans l'accord",
         "note": null
       },
       {
-        "title": "Les **institutions**",
-        "detail": "Reconnaissent, financent et protègent ces structures",
+        "title": "Des **revenus** propres",
+        "detail": "Terre, outils ou financement stable : l'assemblée ne dépend pas d'un tiers",
         "note": null
       },
       {
-        "title": "Les **négociateurs de paix**",
-        "detail": "Les inscrivent dans l'accord, comme en Colombie en 2016",
+        "title": "Un contrôle **collectif**",
+        "detail": "Assemblées et règles qui gardent la décision à ceux qui sont concernés",
         "note": null
       }
     ],
     "reflex": {
-      "lens": "Angles morts",
-      "question": "Qui pousse les pouvoirs en place à les accepter ?",
-      "here": "Le texte propose de négocier, sans dire avec quel rapport de force."
+      "lens": "Équilibre",
+      "question": "Qui garantit ces appuis une fois l'accord signé ?",
+      "here": "Damas n'a offert qu'une reconnaissance culturelle aux Kurdes."
     }
   },
   "boussole": {

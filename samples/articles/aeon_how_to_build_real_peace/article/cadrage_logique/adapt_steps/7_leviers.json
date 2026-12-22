@@ -28,17 +28,17 @@
       "slot": "a",
       "reason": "Chaque levier répond à une limite : la négociation commune aux prix du marché, les mandats tournants à la fatigue des assemblées, le registre à la question de qui reste.",
       "fields": {
-        "title": "Qui doit **agir**",
-        "lead": "Pour que la décision passe aux gens, chacun a son rôle :",
-        "lever1": "Les **habitants** | Créent assemblées et coopératives, ensemble, à leur échelle",
-        "lever2": "Les **institutions** | Reconnaissent, financent et protègent ces structures",
-        "lever3": "Les **négociateurs de paix** | Les inscrivent dans l'accord, comme en Colombie en 2016",
+        "title": "Pour que ça **tienne**",
+        "lead": "Pour que la décision reste aux gens, il faut trois appuis :",
+        "lever1": "Une **protection** | Garanties de sécurité et reconnaissance, inscrites dans l'accord",
+        "lever2": "Des **revenus** propres | Terre, outils ou financement stable : l'assemblée ne dépend pas d'un tiers",
+        "lever3": "Un contrôle **collectif** | Assemblées et règles qui gardent la décision à ceux qui sont concernés",
         "lever1_note": "",
         "lever2_note": "",
         "lever3_note": "",
-        "lens": "Angles morts",
-        "question": "Qui pousse les pouvoirs en place à les accepter ?",
-        "here": "Le texte propose de négocier, sans dire avec quel rapport de force."
+        "lens": "Équilibre",
+        "question": "Qui garantit ces appuis une fois l'accord signé ?",
+        "here": "Damas n'a offert qu'une reconnaissance culturelle aux Kurdes."
       },
       "edited": true,
       "flags": [
@@ -77,26 +77,26 @@
   ],
   "fragment": {
     "leviers": {
-      "title": "Qui doit **agir**",
-      "lead": "Pour que la décision passe aux gens, chacun a son rôle :",
+      "title": "Pour que ça **tienne**",
+      "lead": "Pour que la décision reste aux gens, il faut trois appuis :",
       "levers": [
         {
-          "title": "Les **habitants**",
-          "detail": "Créent assemblées et coopératives, ensemble, à leur échelle"
+          "title": "Une **protection**",
+          "detail": "Garanties de sécurité et reconnaissance, inscrites dans l'accord"
         },
         {
-          "title": "Les **institutions**",
-          "detail": "Reconnaissent, financent et protègent ces structures"
+          "title": "Des **revenus** propres",
+          "detail": "Terre, outils ou financement stable : l'assemblée ne dépend pas d'un tiers"
         },
         {
-          "title": "Les **négociateurs de paix**",
-          "detail": "Les inscrivent dans l'accord, comme en Colombie en 2016"
+          "title": "Un contrôle **collectif**",
+          "detail": "Assemblées et règles qui gardent la décision à ceux qui sont concernés"
         }
       ],
       "reflex": {
-        "lens": "Angles morts",
-        "question": "Qui pousse les pouvoirs en place à les accepter ?",
-        "here": "Le texte propose de négocier, sans dire avec quel rapport de force."
+        "lens": "Équilibre",
+        "question": "Qui garantit ces appuis une fois l'accord signé ?",
+        "here": "Damas n'a offert qu'une reconnaissance culturelle aux Kurdes."
       }
     }
   },
