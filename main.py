@@ -667,6 +667,49 @@ async def cmd_check(args: argparse.Namespace) -> None:
         sys.exit(1)
 
 
+async def cmd_plan_review(args: argparse.Namespace) -> None:
+    """cadrage_logique: review the plan and its axe (report only), or apply the findings the author kept."""
+    fmt = Path(args.fmt_dir)
+    if fmt.name != CADRAGE_FORMAT:
+        print(f"plan-review: only {CADRAGE_FORMAT} writes a plan; {fmt.name!r} has none", file=sys.stderr)
+        sys.exit(2)
+    from agent import cadrage_adapt_agent as agent
+    from tools import plan_review as pr
+    steps_dir = fmt / "adapt_steps"
+    plan_file = agent.plan_path(steps_dir)
+    if not plan_file.exists():
+        print(f"plan-review: no plan at {plan_file}: run `produce` first", file=sys.stderr)
+        sys.exit(1)
+    if args.apply:
+        try:
+            res = pr.apply_review(plan_file)
+        except pr.PlanReviewError as e:
+            print(f"plan-review: {e}", file=sys.stderr)
+            sys.exit(1)
+        pr.write_applied(plan_file, res)
+        from agent.carousel_steps.store import log_choice
+        log_choice(fmt, {"step": "plan", "event": "plan_review", "applied": res.done, "edited": res.edited,
+                         "refused": res.refused, "stale": res.stale, "axe_kept": [f for f, _ in res.axe]})
+        print(f"Plan : {len(res.done)} constat(s) appliqué(s), {len(res.edited)} appliqué(s) avec votre texte, "
+              f"{len(res.refused)} refusé(s), {len(res.stale)} laissé(s) (le texte avait changé). {plan_file}")
+        for name in res.stale:
+            print(f"  ⚠  {name} : le texte actuel n'est plus celui de la revue ; rien n'a été remplacé.", file=sys.stderr)
+        if res.axe:
+            print("Axe : rien n'est appliqué ici. Commandes à lancer, puis supprimez plan.md pour le faire réécrire "
+                  "(les étapes suivantes sont reprises) :")
+            for field, text in res.axe:
+                print(f'  python main.py fix {fmt} axe.{field} "{text}" --no-render --no-read')
+        return
+    article = args.source and Path(args.source).read_text(encoding="utf-8") or _load_fmt_dir(args.fmt_dir)[2]
+    try:
+        md = await asyncio.to_thread(agent.review_the_plan, steps_dir, article, args.no_api)
+    except agent.ChoiceError as e:
+        print(f"plan-review: {e}", file=sys.stderr)
+        sys.exit(1)
+    print(f"Revue du plan écrite dans {md}. Rien n'est modifié. Supprimez un constat pour le refuser, réécrivez sa "
+          f"Suggestion pour la modifier, puis `python main.py plan-review {fmt} --apply`.")
+
+
 async def cmd_review(args: argparse.Namespace) -> None:
     """Review a finished carousel (any archetype, or slides mixed from several): report only."""
     from tools.deck_critic import review, to_markdown
@@ -920,6 +963,16 @@ def _build_parser() -> argparse.ArgumentParser:
     p.add_argument("--no-api", action="store_true",
                    help="--reader: use the local claude CLI instead of the API")
     p.set_defaults(func=cmd_check)
+
+    p = sub.add_parser("plan-review", help="cadrage_logique: review the plan and its axe (logic, flow, titles and leads); "
+                                           "report only, then --apply keeps the findings you left")
+    p.add_argument("fmt_dir", help="the cadrage_logique folder (holding plan.md and adapt_steps/)")
+    p.add_argument("--source", help="the source article .txt (default: the one beside the analysis)")
+    p.add_argument("--no-api", action="store_true", help="use the local claude CLI instead of the API")
+    p.add_argument("--apply", action="store_true",
+                   help="write into plan.md the findings left in review/plan_review.md (a deleted block is refused); "
+                        "axe findings are printed as `fix` commands, never applied")
+    p.set_defaults(func=cmd_plan_review)
 
     p = sub.add_parser("review", help="review a finished carousel of any archetype: value, flow, relevance, language, "
                                       "accuracy, repetition (report only)")

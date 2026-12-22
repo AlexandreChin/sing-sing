@@ -45,6 +45,7 @@ python main.py fix    <fmt_dir> <field> "<text>"      # rewrite one deck field, 
 # cadrage_logique only: `fix` then rebuilds adapt.json + extract.json and re-renders into <fmt_dir> (--no-render batches several
 # fixes), and `choose`/`fix` run the cold reader on the slide (advisory ⚠, one call; --no-read skips it, --no-api for the local CLI)
 python main.py locate <fmt_dir> "<quote>"             # cadrage_logique: the <step>.<field> that holds a passage of a slide
+python main.py plan-review <fmt_dir> [--apply] [--source <article.txt>] [--no-api]   # cadrage_logique: review of the axe and plan.md (report only); --apply writes the findings left in review/plan_review.md
 python main.py check  <extract.json> [--reader] [--no-api]
 
 # Find source material (free-to-read French news feeds)
@@ -88,6 +89,7 @@ agent/
   trois_regards_adapt_agent.py         adapt() for trois_regards: its own guided steps (prompts/trois_regards_steps/), choose/more/fix; one pick per prism slot
   cadrage_pick_read.py                 the cold reader on one cadrage slide at each pick/fix (text from the step's fields, only the earlier slides, advisory ⚠)
   cadrage_clue_check.py                the clues of the limites cards read against their card at each pick/fix (one call, advisory ⚠; `--no-read` skips it)
+  (the plan review: tools/plan_review.py, generic; `review_the_plan` and its extra rules in cadrage_adapt_agent.py, run when plan.md is written)
   cadrage_pre_review.py                the pre-review of a rendered cadrage deck (rules + stage 4 reader, repairs, `locate`), run by `produce --render`
   tells.py                             the author's refused wording (ai_tells.yml): read by `review` and, for `hard: true` entries, by cadrage generation
   trois_regards_prisms.py              PRISMS: the 7 prisms (name, definition, lens icon)
@@ -160,7 +162,7 @@ input hash: a hand-edited or chosen step is kept and the later ones rerun.
 Fields no slide shows (watch_out, strengths, distill_points, payoff, interest, the
 *_next_slide_hook…) are no longer produced; they stay in the model as empty defaults so older decks load.
 
-**Reviewing a carousel** (`review`, staged `--stage 1..5`, pre-review, `--learn`, `--cold-read`): archetype-agnostic, reads the rendered `html/NN_*.html`, report only, nothing is changed. Full rules, stages and file formats: **read `docs/review.md` before editing `tools/deck_critic.py`, `tools/deck_review_*.py`, `tools/deck_cold_read.py`, `agent/cadrage_pre_review.py` or the `agent/prompts/deck_critic/` prompts.**
+**Reviewing a carousel** (`review`, staged `--stage 1..5`, pre-review, `--learn`, `--cold-read`): archetype-agnostic, reads the rendered `html/NN_*.html`, report only, nothing is changed. Full rules, stages and file formats: **read `docs/review.md` before editing `tools/deck_critic.py`, `tools/deck_review_*.py`, `tools/plan_review.py`, `tools/deck_cold_read.py`, `agent/cadrage_pre_review.py` or the `agent/prompts/deck_critic/` prompts.**
 
 
 **Instructions (editorial angle):** `--instructions`/`--instructions-file` on `analyze` or `produce`

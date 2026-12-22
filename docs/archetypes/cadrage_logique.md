@@ -33,7 +33,7 @@ Moved verbatim from CLAUDE.md.
   pipeline only checks that the file exists and is not empty. Every later step receives its text as a `PLAN` block, its hash is in
   every later step's stamp (editing it reruns the steps after `axe`, as editing a step does), `choose`/`--more` refuse a step
   after the axe when there is no plan, and `0_shared.md` tells each step to write for its own row, never to take up another
-  slide's idea, and to keep the article's degree of certainty. Delete `plan.md` to have it written again; a folder written
+  slide's idea, and to keep the article's degree of certainty. The table has a draft `Titre` and `Lead` for each slide (slide 1: `—`, slide 8: the final question as title), which each step takes up for its own slide; `plan_errors` requires the two columns. When the plan is written, the plan review (`tools/plan_review.py`, see `docs/review.md`) writes `review/plan_review.md` beside it: findings on the axe, the links between slides and the titles and leads, to keep, delete or rewrite, then `plan-review <fmt_dir> --apply`. Delete `plan.md` to have it written again; a folder written
   before the plan stops after its axe and rebuilds the later steps once a plan is in place. The hook's picture: an `image.*` beside the analysis draws a card; a `background.*` beside it (e.g. `article/background.png`) draws
   the full-bleed photo on slide 1 and again on slide 9, as in the approved IMF deck. The signed hook (signature, the article's card,
   tagline) has its own height budget (`HOOK_TAIL_SIGNED`, `hook_metrics(…, tail, slot_min, char_w)`), guarded by the worst-case render tests. Same guided semantics as the other

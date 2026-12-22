@@ -38,6 +38,7 @@ from agent.lenses import CANONICAL_LENSES
 from agent.tells import load_hard_tells
 from models.cadrage_presentation import CadragePresentation
 from models.full_analysis import ArticleFullAnalysis
+from tools.plan_review import parse_table
 
 _PROMPTS = Path(__file__).parent / "prompts" / "cadrage_steps"
 
@@ -795,6 +796,12 @@ def plan_errors(text: str) -> list[str]:
     rows = re.findall(r"^\|\s*(\d+)\s*\|", text, re.M)
     if rows != [str(n) for n in range(1, 9)]:
         errors.append(f"plan: the table must have one row for each of slides 1 to 8, in order (found {rows})")
+    table = parse_table(text)
+    for col in ("Titre", "Lead"):
+        if not any(h.lower() == col.lower() for h in table.header):
+            errors.append(f"plan: the table needs a « {col} » column (a draft title and lead for each slide)")
+    if table.header and len(table.rows) != len(rows):
+        errors.append("plan: every row of the table needs one cell per column (use « — » for none)")
     return errors
 
 
@@ -840,7 +847,42 @@ def _ensure_plan(full, fragments: dict[str, dict], article_text: str | None, no_
     if steps_dir is None:
         return text
     plan_path(steps_dir).write_text(text, encoding="utf-8")
+    try:
+        print(f"Revue du plan : {review_the_plan(steps_dir, article_text, no_api)}", file=sys.stderr, flush=True)
+    except Exception as e:    # advisory: the plan is written, the author can still read and correct it
+        print(f"  ⚠  la revue du plan a échoué : {e}", file=sys.stderr)
     raise AwaitingPlan(plan_path(steps_dir))
+
+
+# ── The review of the plan ──────────────────────────────────────────────────
+# The generic review (`tools/plan_review.py`) reads the axe and the plan as text; what is specific to this deck goes in
+# as extra rules. It writes `review/plan_review.md` beside the plan and applies nothing: the author keeps, edits or
+# deletes each finding, then `plan-review --apply`. A failure is reported, never raised.
+
+PLAN_REVIEW_RULES = """\
+- The last slide is the reader's choice between the axe's two positions. Its title is the plan's final question: it states both positions in neutral words of equal weight and ends in « ? ». A final question that favours one position, or a last slide that settles the choice, is a finding.
+- Slides up to the fifth stay within what the source says; the sixth and the seventh rest on general knowledge and lead to the last slide's question. A slide marked « hors cadre » must not report its ideas as the source's.
+- The axe's premise is meant to settle between the two positions: do not flag that it does. Flag it only if it is stated as a fact when it is only the speaker's claim.
+- The first slide's title is a sentence of the source chosen at a later step: leave it out of the review.
+"""
+
+
+def _axe_items(steps_dir: Path) -> list[tuple[str, str]]:
+    sf, _ = _load(steps_dir, STEP_BY_NAME["axe"])
+    axe = (sf.fragment or {}).get("axe", {}) if sf is not None else {}
+    return [(k, str(v)) for k, v in axe.items() if str(v).strip()]
+
+
+def review_the_plan(steps_dir: Path, article_text: str | None, no_api: bool) -> Path:
+    """Review the plan on disk against the picked axe and write the report beside it."""
+    from tools.plan_review import run_review, write_review
+    plan = read_plan(steps_dir)
+    if plan is None:
+        raise ChoiceError(f"no plan to review: run `produce` to write {plan_path(steps_dir)}")
+    axe = _axe_items(steps_dir)
+    review = run_review(plan, axe, article_text, PLAN_REVIEW_RULES, no_api)
+    title = plan.splitlines()[0].removeprefix("# Plan — ").strip() if plan.strip() else "plan"
+    return write_review(plan_path(steps_dir), review, plan, axe, title, axe_fix_prefix="fix axe.")
 
 
 def _stamp(base: str, before: list[dict], plan: str | None) -> str:
@@ -997,6 +1039,9 @@ def adapt(full: ArticleFullAnalysis, no_api: bool = False, article_text: str | N
         return None
     except AwaitingPlan as e:
         print(f"Awaiting the plan: read and correct {e.path}, then rerun the same command", file=sys.stderr)
+        if (review := e.path.parent / "review" / "plan_review.md").exists():
+            print(f"  its review is in {review}: delete a finding to refuse it, then "
+                  f"`python main.py plan-review {e.path.parent} --apply`", file=sys.stderr)
         return None
 
 
